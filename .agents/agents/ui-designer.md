@@ -14,3 +14,7 @@
   1. Remove the previous purple/neon-lime/aura glassmorphism scheme (`#CFA8FA`, `#D5F45A`, `.aura-bg`, `.aura-bg-light`).
   2. Keep the existing mobile Pixel 7 layout (`max-w-[430px]`), routes, 5-tab navigation, and page/component structure intact.
   3. Maintain WCAG AA contrast across Light and Dark modes, clean typography, 44px+ touch targets, and zero build errors (`npm run build`).
+
+## Memory Protocol
+- Log UI design-system decisions and edited file summaries in `c:\Users\lalit\study app\memory\agents\ui-designer.md`.
+- Never edit `memory/LATEST_UPDATE.md`; only the Main Orchestrator updates `memory/LATEST_UPDATE.md` after each iteration.

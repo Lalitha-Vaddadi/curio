@@ -6,7 +6,7 @@
     "workspace": "vaddadilalithawork",
     "repository": "Lalitha-Vaddadi/curio",
     "repositoryId": "c89836ca-1c3b-4902-bc26-3a88b866c3e2",
-    "indexedCommitSha": "1a3ae90b3a2494d37a36678576875ccb3de8cb88",
+    "indexedCommitSha": "f39d2c6",
     "cloudStats": {
       "n_nodes": 564,
       "n_edges": 2026,
@@ -14,8 +14,8 @@
     }
   },
   "stats": {
-    "files": 286,
-    "nodes": 824,
+    "files": 287,
+    "nodes": 825,
     "edges": 719,
     "communities": 8
   },
@@ -745,6 +745,7 @@
       ".agents/agents/ui-designer/ui-ux-pro-max/scripts/validate_data.py::main",
       "file:.agents/agents/ui-designer/ui-ux-pro-max/SKILL.md",
       "file:.agents/agents/ui-designer.md",
+      "file:.agents/rules/memory-orchestrator.md",
       "file:.agents/skills/playwright-cli/references/element-attributes.md",
       "file:.agents/skills/playwright-cli/references/playwright-tests.md",
       "file:.agents/skills/playwright-cli/references/pr-attachments.md",
@@ -3547,6 +3548,14 @@
       "label": "ui-designer.md",
       "type": "file",
       "file": ".agents/agents/ui-designer.md",
+      "community": "agents_skills",
+      "ext": ".md"
+    },
+    {
+      "id": "file:.agents/rules/memory-orchestrator.md",
+      "label": "memory-orchestrator.md",
+      "type": "file",
+      "file": ".agents/rules/memory-orchestrator.md",
       "community": "agents_skills",
       "ext": ".md"
     },

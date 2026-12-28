@@ -18,3 +18,7 @@ Audit database queries, ORM models, business logic services, AI Tutor integratio
 ## Output Contract
 Return ONLY concise, verified `file:line` findings with:
 `[Category] | [Severity] | [file:line] | [Verified Loophole or Verified Safe + Disproval check] | [Minimal Fix]`.
+
+## Memory Protocol
+- Write scoped domain findings to `c:\Users\lalit\study app\memory\agents\backend-auditor.md`.
+- Never edit `memory/LATEST_UPDATE.md`; only the Main Orchestrator updates `memory/LATEST_UPDATE.md` after each iteration.

@@ -14,3 +14,7 @@ Acts as the coordination & verification layer above the 4 domain auditors (`secu
    - Frontend video upload -> API upload router -> Storage service -> Public serving / S3
    - Frontend AI Tutor input -> API `/tutor` -> AI Tutor service -> Outbound LLM HTTP call
 4. **Minimal Token Discipline**: Keep the consolidated ledger crisp, structured, and free of speculation or unverified claims.
+
+## Memory Protocol
+- Consolidate verified cross-layer notes into `c:\Users\lalit\study app\memory\agents\supervisor-coordinator.md` when asked to persist findings.
+- Hand final results to the Main Orchestrator, which alone updates `memory/LATEST_UPDATE.md` after each iteration.

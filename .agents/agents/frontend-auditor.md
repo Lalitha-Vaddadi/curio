@@ -16,3 +16,7 @@ Audit React components, hooks, API client, service worker, URL rendering, and Vi
 ## Output Contract
 Return ONLY concise, verified `file:line` findings with:
 `[Category] | [Severity] | [file:line] | [Verified Loophole or Verified Safe + Disproval check] | [Minimal Fix]`.
+
+## Memory Protocol
+- Write scoped domain findings to `c:\Users\lalit\study app\memory\agents\frontend-auditor.md`.
+- Never edit `memory/LATEST_UPDATE.md`; only the Main Orchestrator updates `memory/LATEST_UPDATE.md` after each iteration.
