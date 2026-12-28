@@ -5,31 +5,49 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: {
-          DEFAULT: '#F5F3EE',
-          dark: '#0B0A0F',
+        cover: {
+          DEFAULT: '#121211',
         },
-        surface: {
-          DEFAULT: '#FFFFFF',
-          dark: '#16141C',
+        paper: {
+          DEFAULT: '#FAF7F0',
+          card: '#FFFEFA',
+          border: '#D6CFC0',
+          dark: '#141517',
+          darkCard: '#1D1F24',
+          darkBorder: '#2F323C',
         },
         ink: {
-          DEFAULT: '#141218',
-          muted: '#6E697A',
-          dark: '#FFFFFF',
-          darkMuted: '#A7A0B5',
+          DEFAULT: '#141413',
+          muted: '#545149',
+          dark: '#F5F2EA',
+          darkMuted: '#A8A49B',
         },
-        accent: {
-          DEFAULT: '#C084FC',
-          hover: '#A855F7',
-          lime: '#D5F45A',
-          plum: '#CFA8FA',
-          soft: '#F2E8FF',
-          darkSoft: '#251D35',
+        highlighter: {
+          DEFAULT: '#FACC15',
+          bright: '#FDE047',
+        },
+        cobalt: {
+          DEFAULT: '#1D4ED8',
+          hover: '#2563EB',
+          light: '#60A5FA',
+        },
+        vermilion: {
+          DEFAULT: '#DC2626',
+          light: '#F87171',
+        },
+        emeraldPen: {
+          DEFAULT: '#15803D',
+          light: '#4ADE80',
+        },
+        terracotta: {
+          DEFAULT: '#EA580C',
+          light: '#FB923C',
         },
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },

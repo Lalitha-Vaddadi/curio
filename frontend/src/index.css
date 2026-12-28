@@ -9,106 +9,112 @@
   }
 
   body {
-    background-color: #07060a;
-    color: #ffffff;
+    background-color: #121211;
+    color: #141413;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  html:not(.dark) body {
-    background-color: #e8e2f4;
-    color: #141218;
+  html.dark body {
+    background-color: #0b0b0c;
+    color: #f5f2ea;
   }
 }
 
-/* Dark atmospheric top aura matching Inspiration Images 1 & 2 */
-.aura-bg {
-  background:
-    radial-gradient(120% 55% at 15% 0%, rgba(214, 152, 255, 0.36) 0%, rgba(183, 86, 178, 0.16) 35%, rgba(11, 10, 15, 0) 70%),
-    radial-gradient(90% 45% at 85% 4%, rgba(251, 176, 146, 0.28) 0%, rgba(154, 91, 219, 0.12) 40%, rgba(11, 10, 15, 0) 75%),
-    #0b0a0f;
-  color: #ffffff;
+/* Warm Cream Dot-Grid Notebook Paper (Light Default) */
+.notebook-paper {
+  background-color: #faf7f0;
+  background-image: radial-gradient(rgba(20, 20, 19, 0.16) 1.15px, transparent 1.15px);
+  background-size: 18px 18px;
+  color: #141413;
 }
 
-/* Crisp warm editorial light mode with soft lavender & peach top aura */
-.aura-bg-light {
-  background:
-    radial-gradient(120% 42% at 15% 0%, rgba(196, 155, 255, 0.28) 0%, rgba(244, 241, 250, 0) 65%),
-    radial-gradient(95% 38% at 88% 2%, rgba(253, 186, 140, 0.24) 0%, rgba(244, 241, 250, 0) 60%),
-    #f4f1fa;
-  color: #141218;
+/* Dark Chalkboard Dot-Grid Notebook Paper */
+html.dark .notebook-paper {
+  background-color: #141517;
+  background-image: radial-gradient(rgba(245, 242, 234, 0.14) 1.15px, transparent 1.15px);
+  background-size: 18px 18px;
+  color: #f5f2ea;
 }
 
-/* Subtle notebook grid for Library folders (Inspiration Image 3) */
+/* Library Graph / Dot Margin Grid */
 .library-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgba(20, 20, 19, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-html:not(.dark) .library-grid-bg {
+html.dark .library-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(20, 18, 24, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 18, 24, 0.06) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgba(245, 242, 234, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 242, 234, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Theme-aware cards, sheets, inputs, and buttons (explicit properties for guaranteed Light Mode contrast) */
+/* Tactile Stationery Index Cards */
 .glass-card {
-  background-color: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  backdrop-filter: blur(20px);
-}
-html:not(.dark) .glass-card {
-  background-color: #ffffff;
-  border: 1px solid #d7cfe8;
-  color: #141218;
-  box-shadow: 0 6px 22px rgba(24, 18, 42, 0.07);
+  background-color: #fffefa;
+  border: 1.5px solid #d6cfc0;
+  color: #141413;
+  box-shadow: 0 3px 0 rgba(20, 20, 19, 0.07), 0 8px 20px rgba(20, 20, 19, 0.05);
 }
 
+html.dark .glass-card {
+  background-color: #1d1f24;
+  border: 1.5px solid #2f323c;
+  color: #f5f2ea;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Bottom Sheets & Drawers */
 .sheet-panel {
-  background-color: #17151e;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-}
-html:not(.dark) .sheet-panel {
-  background-color: #ffffff;
-  border: 1px solid #d7cfe8;
-  color: #141218;
-  box-shadow: 0 -10px 35px rgba(20, 18, 24, 0.16);
+  background-color: #faf7f0;
+  border: 1.5px solid #d6cfc0;
+  color: #141413;
+  box-shadow: 0 -10px 35px rgba(18, 18, 17, 0.28);
 }
 
+html.dark .sheet-panel {
+  background-color: #191b20;
+  border: 1.5px solid #2f323c;
+  color: #f5f2ea;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Crisp Notebook Form Inputs */
 .input-field {
   width: 100%;
-  border-radius: 1rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
-  background-color: rgba(0, 0, 0, 0.35);
+  border-radius: 0.9rem;
+  border: 1.5px solid #d6cfc0;
+  background-color: #ffffff;
   padding: 0.75rem 1rem;
   font-size: 1rem;
-  color: #ffffff;
+  color: #141413;
   outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .input-field::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: #787368;
 }
 .input-field:focus {
-  border-color: #d5f45a;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
-html:not(.dark) .input-field {
-  border: 1.5px solid #c9bfdf;
-  background-color: #f8f6fc;
-  color: #141218;
+html.dark .input-field {
+  border: 1.5px solid #2f323c;
+  background-color: #121317;
+  color: #f5f2ea;
 }
-html:not(.dark) .input-field::placeholder {
-  color: #6b637d;
+html.dark .input-field::placeholder {
+  color: #7f7b72;
 }
-html:not(.dark) .input-field:focus {
-  border-color: #6d28d9;
-  background-color: #ffffff;
+html.dark .input-field:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.15);
 }
 
+/* Tactile Round Stationery Icon Button */
 .icon-btn {
   display: flex;
   height: 2.5rem;
@@ -116,49 +122,76 @@ html:not(.dark) .input-field:focus {
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  backdrop-filter: blur(16px);
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  border: 1.5px solid #d6cfc0;
+  background-color: #fffefa;
+  color: #141413;
+  box-shadow: 0 2px 0 rgba(20, 20, 19, 0.08);
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
 .icon-btn:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: #f3ede0;
+  border-color: #1e1e1c;
 }
 
-html:not(.dark) .icon-btn {
-  border: 1px solid #d5cde6;
-  background-color: #ffffff;
-  color: #141218;
-  box-shadow: 0 2px 8px rgba(20, 18, 24, 0.08);
+html.dark .icon-btn {
+  border: 1.5px solid #2f323c;
+  background-color: #1d1f24;
+  color: #f5f2ea;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
-html:not(.dark) .icon-btn:hover {
-  background-color: #f3effa;
+html.dark .icon-btn:hover {
+  background-color: #272a31;
+  border-color: #464a58;
 }
 
+/* Muted Paper Tab / Chip */
 .pill-muted {
-  background-color: rgba(255, 255, 255, 0.11);
-  color: rgba(255, 255, 255, 0.88);
-  transition: background-color 0.15s ease;
+  background-color: #efe9dc;
+  border: 1px solid #d6cfc0;
+  color: #2c2b27;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .pill-muted:hover {
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: #e5decb;
+  border-color: #bfb6a3;
 }
 
-html:not(.dark) .pill-muted {
-  background-color: #e6dff4;
-  border: 1px solid #d3c9e8;
-  color: #1d1829;
+html.dark .pill-muted {
+  background-color: #22252b;
+  border: 1px solid #323640;
+  color: #e6e2d8;
 }
-html:not(.dark) .pill-muted:hover {
-  background-color: #d9d0ec;
+html.dark .pill-muted:hover {
+  background-color: #2c3038;
 }
 
+/* Secondary Graphite / Chalk Text */
 .text-muted {
-  color: rgba(255, 255, 255, 0.65);
+  color: #545149;
 }
-html:not(.dark) .text-muted {
-  color: #524b66;
+html.dark .text-muted {
+  color: #a8a49b;
+}
+
+/* Highlighter Marker Underline Accent */
+.highlighter-mark {
+  background: linear-gradient(180deg, transparent 58%, rgba(250, 204, 21, 0.55) 58%);
+  padding: 0 2px;
+}
+
+/* Primary Highlighter CTA Helper */
+.btn-highlighter {
+  background-color: #facc15;
+  color: #141413;
+  border: 1.5px solid rgba(20, 20, 19, 0.18);
+  box-shadow: 0 2px 0 rgba(20, 20, 19, 0.16);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+.btn-highlighter:hover {
+  background-color: #fde047;
+}
+.btn-highlighter:active {
+  transform: translateY(1px);
 }
 
 .no-scrollbar::-webkit-scrollbar {

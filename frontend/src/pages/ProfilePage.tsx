@@ -164,7 +164,6 @@ export function ProfilePage() {
 
   return (
     <div className="space-y-4 pt-1">
-      {/* Top Bar matching Image 2 Right Screen */}
       <header className="flex items-center justify-between">
         <button
           type="button"
@@ -175,32 +174,31 @@ export function ProfilePage() {
           <ArrowLeft className="h-5 w-5" />
         </button>
 
-        <span className="flex items-center gap-1.5 text-sm font-bold">
+        <span className="flex items-center gap-1.5 font-mono text-sm font-bold">
           @{user.username}
-          {user.email_verified && <CheckCircle2 className="h-4 w-4 text-emerald-500 dark:text-[#D5F45A]" />}
+          {user.email_verified && <CheckCircle2 className="h-4 w-4 text-[#15803D] dark:text-[#4ADE80]" />}
         </span>
 
         <button
           type="button"
           onClick={() => setShowEditSheet(true)}
-          className="rounded-full bg-[#141218] px-4 py-1.5 text-xs font-extrabold text-white shadow dark:bg-white dark:text-black"
+          className="rounded-full bg-[#141413] px-4 py-1.5 text-xs font-extrabold text-[#FAF7F0] shadow dark:bg-[#F5F2EA] dark:text-[#141413]"
         >
           Edit Profile
         </button>
       </header>
 
-      {/* Email Verification Prompt when email provider is active or dev code exists */}
       {!user.email_verified && (emailDeliveryConfigured || devVerificationCode) && (
         <form
           onSubmit={handleVerifySubmit}
-          className="space-y-3 rounded-[26px] border border-amber-500/40 bg-amber-500/10 p-4 backdrop-blur-xl"
+          className="space-y-3 rounded-[22px] border-[1.5px] border-[#EA580C]/45 bg-[#EA580C]/10 p-4"
         >
-          <div className="flex items-center gap-2 text-sm font-bold text-amber-700 dark:text-amber-200">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#9A3412] dark:text-[#FDBA74]">
             <MailCheck className="h-4 w-4" />
             <span>Verify your email ({user.email})</span>
           </div>
           {devVerificationCode && (
-            <p className="text-xs font-semibold text-emerald-700 dark:text-[#D5F45A]">
+            <p className="text-xs font-semibold text-[#15803D] dark:text-[#4ADE80]">
               Dev verification code: <span className="font-mono">{devVerificationCode}</span>
             </p>
           )}
@@ -217,7 +215,7 @@ export function ProfilePage() {
             />
             <button
               type="submit"
-              className="rounded-xl bg-[#D5F45A] px-4 py-2 text-xs font-extrabold text-[#111115]"
+              className="btn-highlighter rounded-xl px-4 py-2 text-xs font-extrabold"
             >
               Verify
             </button>
@@ -233,18 +231,18 @@ export function ProfilePage() {
               Resend
             </button>
           </div>
-          {verifyErr && <p className="text-xs text-rose-500">{verifyErr}</p>}
-          {verifyMsg && <p className="text-xs text-emerald-600 dark:text-emerald-300">{verifyMsg}</p>}
+          {verifyErr && <p className="text-xs text-[#DC2626] dark:text-[#F87171]">{verifyErr}</p>}
+          {verifyMsg && <p className="text-xs text-[#15803D] dark:text-[#4ADE80]">{verifyMsg}</p>}
         </form>
       )}
 
-      {/* Instagram-Style Frosted Profile Card */}
-      <div className="glass-card relative overflow-hidden rounded-[32px] shadow-2xl">
+      {/* Notebook Index Profile Card */}
+      <div className="glass-card relative overflow-hidden rounded-[28px]">
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-35 blur-2xl"
+          className="pointer-events-none absolute inset-x-0 top-0 h-44 opacity-45"
           style={{
             background:
-              'radial-gradient(circle at 70% 25%, rgba(207,168,250,0.85), rgba(213,244,90,0.35), transparent 70%)',
+              'radial-gradient(circle at 75% 15%, rgba(250,204,21,0.22), rgba(29,78,216,0.1), transparent 70%)',
           }}
         />
 
@@ -254,13 +252,13 @@ export function ProfilePage() {
               <img
                 src={user.avatar_url}
                 alt={user.display_name}
-                className="h-16 w-16 rounded-full border-2 border-black/10 object-cover dark:border-white/30"
+                className="h-16 w-16 rounded-full border-2 border-[#D6CFC0] object-cover dark:border-[#2F323C]"
               />
               <div>
                 <h1 className="text-[26px] font-extrabold leading-none tracking-tight">
                   {user.display_name}
                 </h1>
-                <p className="mt-1 text-xs font-medium opacity-60">@{user.username}</p>
+                <p className="text-muted mt-1 font-mono text-xs font-medium">@{user.username}</p>
               </div>
             </div>
 
@@ -269,7 +267,7 @@ export function ProfilePage() {
                 type="button"
                 onClick={() => setShowStatsSheet(true)}
                 aria-label="Learning stats"
-                className="icon-btn h-9 w-9 text-[#7E3AF2] dark:text-[#CFA8FA]"
+                className="icon-btn h-9 w-9 text-[#1D4ED8] dark:text-[#60A5FA]"
               >
                 <BarChart3 className="h-4 w-4" />
               </button>
@@ -285,33 +283,33 @@ export function ProfilePage() {
                 type="button"
                 onClick={logout}
                 aria-label="Sign out"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500/15 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#DC2626]/12 text-[#DC2626] dark:bg-[#DC2626]/20 dark:text-[#F87171]"
               >
                 <LogOut className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          {user.bio && <p className="text-sm leading-snug opacity-80">{user.bio}</p>}
+          {user.bio && <p className="text-sm leading-snug opacity-85">{user.bio}</p>}
 
-          <div className="grid grid-cols-3 gap-2 border-y border-black/10 py-3.5 text-left dark:border-white/10">
+          <div className="grid grid-cols-3 gap-2 border-y border-[#D6CFC0] py-3.5 text-left dark:border-[#2F323C]">
             <div>
-              <p className="text-[22px] font-extrabold leading-none">{user.followers_count}</p>
-              <p className="mt-1 text-xs opacity-60">Followers</p>
+              <p className="font-mono text-[22px] font-extrabold leading-none">{user.followers_count}</p>
+              <p className="text-muted mt-1 text-xs">Followers</p>
             </div>
             <div>
-              <p className="text-[22px] font-extrabold leading-none">{user.following_count}</p>
-              <p className="mt-1 text-xs opacity-60">Following</p>
+              <p className="font-mono text-[22px] font-extrabold leading-none">{user.following_count}</p>
+              <p className="text-muted mt-1 text-xs">Following</p>
             </div>
             <div>
-              <p className="text-[22px] font-extrabold leading-none">{creations.length}</p>
-              <p className="mt-1 text-xs opacity-60">Creations</p>
+              <p className="font-mono text-[22px] font-extrabold leading-none">{creations.length}</p>
+              <p className="text-muted mt-1 text-xs">Creations</p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-1.5">
             {displayTags.map((tag) => (
-              <span key={tag} className="pill-muted rounded-full px-3 py-1 text-xs font-semibold">
+              <span key={tag} className="pill-muted rounded-full px-3 py-1 font-mono text-xs font-semibold">
                 {tag}
               </span>
             ))}
@@ -322,7 +320,7 @@ export function ProfilePage() {
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="inline-flex items-center gap-1 rounded-full bg-[#D5F45A] px-3.5 py-1.5 text-xs font-extrabold text-[#111115]"
+              className="btn-highlighter inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-extrabold"
             >
               <Plus className="h-3.5 w-3.5" />
               Post Reel
@@ -335,11 +333,11 @@ export function ProfilePage() {
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-black/20 py-8 text-center hover:border-[#7E3AF2] dark:border-white/20 dark:hover:border-[#D5F45A]"
+              className="flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-[#D6CFC0] py-8 text-center hover:border-[#1D4ED8] dark:border-[#2F323C] dark:hover:border-[#FACC15]"
             >
-              <Plus className="mb-2 h-6 w-6 text-[#7E3AF2] dark:text-[#D5F45A]" />
+              <Plus className="mb-2 h-6 w-6 text-[#1D4ED8] dark:text-[#FACC15]" />
               <p className="text-sm font-bold">Create your first Reel</p>
-              <p className="mt-0.5 text-xs opacity-60">Share a concept or upload a short video</p>
+              <p className="text-muted mt-0.5 text-xs">Share a concept or upload a short video</p>
             </button>
           ) : (
             <div className="grid grid-cols-3 gap-2">
@@ -348,13 +346,13 @@ export function ProfilePage() {
                   key={post.id}
                   type="button"
                   onClick={() => setReelOpenLessonId(post.id)}
-                  className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-black/10 bg-black text-left text-white dark:border-white/10"
+                  className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#D6CFC0] bg-[#141517] text-left text-white dark:border-[#2F323C]"
                 >
                   <ReelVideoCanvas lesson={post} active={false} compact />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
                   <div className="absolute bottom-1.5 left-1.5 right-1.5 space-y-0.5">
                     <p className="line-clamp-1 text-[11px] font-bold">{post.title}</p>
-                    <div className="flex items-center gap-2 text-[10px] font-bold text-white/80">
+                    <div className="flex items-center gap-2 font-mono text-[10px] font-bold text-white/80">
                       <span className="inline-flex items-center gap-0.5">
                         <Eye className="h-2.5 w-2.5" />
                         {formatCompactCount(post.view_count)}
@@ -374,20 +372,20 @@ export function ProfilePage() {
             <button
               type="button"
               onClick={() => setShowStatsSheet(true)}
-              className="flex w-full items-center justify-between rounded-2xl bg-black/[0.04] p-3.5 text-left dark:bg-white/[0.06]"
+              className="flex w-full items-center justify-between rounded-2xl border border-[#D6CFC0] bg-[#FAF7F0] p-3.5 text-left dark:border-[#2F323C] dark:bg-[#141517]"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#CFA8FA]/25 text-[#6D28D9] dark:text-[#CFA8FA]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1D4ED8]/12 text-[#1D4ED8] dark:bg-[#60A5FA]/15 dark:text-[#60A5FA]">
                   <Award className="h-5 w-5" />
                 </div>
                 <div>
                   <p className="text-sm font-bold">
                     {stats.knowledge.quiz_accuracy_pct}% quiz accuracy • {stats.retention.saved_items_count} saved
                   </p>
-                  <p className="text-xs opacity-60">Tap for full stats & milestones</p>
+                  <p className="text-muted text-xs">Tap for full stats & milestones</p>
                 </div>
               </div>
-              <Sparkles className="h-4 w-4 text-[#6D28D9] dark:text-[#D5F45A]" />
+              <Sparkles className="h-4 w-4 text-[#1D4ED8] dark:text-[#FACC15]" />
             </button>
           )}
         </div>
@@ -395,8 +393,8 @@ export function ProfilePage() {
 
       {/* Edit Profile Sheet */}
       {showEditSheet && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-md">
-          <form onSubmit={handleSaveProfile} className="sheet-panel max-h-[88vh] w-full max-w-[430px] space-y-4 overflow-y-auto rounded-t-[32px] p-5 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm">
+          <form onSubmit={handleSaveProfile} className="sheet-panel max-h-[88vh] w-full max-w-[430px] space-y-4 overflow-y-auto rounded-t-[28px] p-5 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold">Edit Profile</h3>
               <button type="button" onClick={() => setShowEditSheet(false)} className="icon-btn h-9 w-9">
@@ -439,7 +437,7 @@ export function ProfilePage() {
                     type="button"
                     onClick={() => toggleInterest(cat.id)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-bold ${
-                      active ? 'bg-[#D5F45A] text-[#111115]' : 'pill-muted'
+                      active ? 'btn-highlighter' : 'pill-muted'
                     }`}
                   >
                     {cat.name.split(' ')[0]}
@@ -448,9 +446,9 @@ export function ProfilePage() {
               })}
             </div>
 
-            {saveMessage && <p className="text-sm font-bold text-emerald-600 dark:text-[#D5F45A]">{saveMessage}</p>}
+            {saveMessage && <p className="text-sm font-bold text-[#15803D] dark:text-[#4ADE80]">{saveMessage}</p>}
 
-            <button type="submit" className="w-full rounded-full bg-[#D5F45A] py-3.5 text-base font-bold text-[#111115]">
+            <button type="submit" className="btn-highlighter w-full rounded-full py-3.5 text-base font-bold">
               Save Changes
             </button>
           </form>
@@ -459,8 +457,8 @@ export function ProfilePage() {
 
       {/* Learning Stats Sheet */}
       {showStatsSheet && stats && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-md">
-          <div className="sheet-panel max-h-[85vh] w-full max-w-[430px] space-y-4 overflow-y-auto rounded-t-[32px] p-5 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm">
+          <div className="sheet-panel max-h-[85vh] w-full max-w-[430px] space-y-4 overflow-y-auto rounded-t-[28px] p-5 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold">Learning Stats</h3>
               <button type="button" onClick={() => setShowStatsSheet(false)} className="icon-btn h-9 w-9">
@@ -470,24 +468,24 @@ export function ProfilePage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="glass-card rounded-2xl p-4">
-                <p className="text-xs font-bold text-[#6D28D9] dark:text-[#CFA8FA]">Knowledge</p>
-                <p className="mt-1 text-2xl font-extrabold">{stats.knowledge.quiz_accuracy_pct}%</p>
-                <p className="text-xs opacity-60">{stats.knowledge.quizzes_completed} quizzes</p>
+                <p className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#60A5FA]">Knowledge</p>
+                <p className="mt-1 font-mono text-2xl font-extrabold">{stats.knowledge.quiz_accuracy_pct}%</p>
+                <p className="text-muted text-xs">{stats.knowledge.quizzes_completed} quizzes</p>
               </div>
               <div className="glass-card rounded-2xl p-4">
-                <p className="text-xs font-bold text-emerald-600 dark:text-[#D5F45A]">Saved</p>
-                <p className="mt-1 text-2xl font-extrabold">{stats.retention.saved_items_count}</p>
-                <p className="text-xs opacity-60">items in library</p>
+                <p className="font-mono text-xs font-bold text-[#15803D] dark:text-[#4ADE80]">Saved</p>
+                <p className="mt-1 font-mono text-2xl font-extrabold">{stats.retention.saved_items_count}</p>
+                <p className="text-muted text-xs">items in library</p>
               </div>
               <div className="glass-card rounded-2xl p-4">
-                <p className="text-xs font-bold text-amber-600 dark:text-amber-300">Focus</p>
-                <p className="mt-1 text-2xl font-extrabold">{stats.focus.total_focus_minutes}m</p>
-                <p className="text-xs opacity-60">{stats.focus.completed_sessions} sprints</p>
+                <p className="font-mono text-xs font-bold text-[#EA580C] dark:text-[#FB923C]">Focus</p>
+                <p className="mt-1 font-mono text-2xl font-extrabold">{stats.focus.total_focus_minutes}m</p>
+                <p className="text-muted text-xs">{stats.focus.completed_sessions} sprints</p>
               </div>
               <div className="glass-card rounded-2xl p-4">
-                <p className="text-xs font-bold text-sky-600 dark:text-sky-300">Explored</p>
-                <p className="mt-1 text-2xl font-extrabold">{stats.exploration.topics_explored}</p>
-                <p className="text-xs opacity-60">topics</p>
+                <p className="font-mono text-xs font-bold text-[#DC2626] dark:text-[#F87171]">Explored</p>
+                <p className="mt-1 font-mono text-2xl font-extrabold">{stats.exploration.topics_explored}</p>
+                <p className="text-muted text-xs">topics</p>
               </div>
             </div>
 
@@ -498,7 +496,9 @@ export function ProfilePage() {
                   <span
                     key={ach.key}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-bold ${
-                      ach.unlocked ? 'bg-[#D5F45A] text-[#111115]' : 'pill-muted opacity-55'
+                      ach.unlocked
+                        ? 'border border-[#141413]/15 bg-[#FACC15] text-[#141413]'
+                        : 'pill-muted opacity-55'
                     }`}
                   >
                     {ach.unlocked ? '✓ ' : ''}{ach.title}

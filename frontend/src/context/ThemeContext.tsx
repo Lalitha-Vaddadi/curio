@@ -5,23 +5,24 @@ interface ThemeContextValue {
   toggleDark: () => void
 }
 
-const ThemeContext = createContext<ThemeContextValue>({ dark: true, toggleDark: () => {} })
+const ThemeContext = createContext<ThemeContextValue>({ dark: false, toggleDark: () => {} })
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [dark, setDark] = useState<boolean>(() => {
-    const saved = localStorage.getItem('lumenfeed_theme')
+    const saved = localStorage.getItem('curio_theme')
+    if (saved === 'dark') return true
     if (saved === 'light') return false
-    return true // Default to atmospheric dark UI matching inspiration images 1 & 2
+    return false // Default to Warm Cream Dot Notebook (Light Mode)
   })
 
   useEffect(() => {
     const root = document.documentElement
     if (dark) {
       root.classList.add('dark')
-      localStorage.setItem('lumenfeed_theme', 'dark')
+      localStorage.setItem('curio_theme', 'dark')
     } else {
       root.classList.remove('dark')
-      localStorage.setItem('lumenfeed_theme', 'light')
+      localStorage.setItem('curio_theme', 'light')
     }
   }, [dark])
 

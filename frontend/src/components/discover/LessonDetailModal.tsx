@@ -59,7 +59,7 @@ function HeroVisualPlayer({ lesson }: { lesson: LessonCard }) {
 
   let content: React.ReactNode = (
     <div className="flex h-full flex-col justify-center px-6 text-center">
-      <span className="mx-auto rounded-full bg-black/25 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/90">
+      <span className="mx-auto rounded-full bg-black/25 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-white/90">
         {lesson.topic_name}
       </span>
       <p className="mt-3 text-lg font-bold leading-snug text-white drop-shadow">
@@ -73,10 +73,10 @@ function HeroVisualPlayer({ lesson }: { lesson: LessonCard }) {
     const fp = ((1000 - prevalence) / 1000) * 0.01
     const posterior = ((tp / (tp + fp)) * 100).toFixed(1)
     content = (
-      <div className="mx-4 rounded-2xl bg-black/35 p-4 backdrop-blur-xl">
-        <div className="flex items-center justify-between text-xs font-bold text-white/80">
+      <div className="mx-4 rounded-2xl bg-black/40 p-4 backdrop-blur-xl">
+        <div className="flex items-center justify-between font-mono text-xs font-bold text-white/85">
           <span>Prevalence: {prevalence}/1000</span>
-          <span className="text-[#D5F45A]">True odds: {posterior}%</span>
+          <span className="text-[#FACC15]">True odds: {posterior}%</span>
         </div>
         <input
           type="range"
@@ -84,7 +84,7 @@ function HeroVisualPlayer({ lesson }: { lesson: LessonCard }) {
           max={100}
           value={prevalence}
           onChange={(e) => setPrevalence(Number(e.target.value))}
-          className="mt-3 w-full accent-[#D5F45A]"
+          className="mt-3 w-full accent-[#FACC15]"
         />
       </div>
     )
@@ -93,10 +93,10 @@ function HeroVisualPlayer({ lesson }: { lesson: LessonCard }) {
     const velPenalty = altitudeKm > 0 ? Math.max(2, Math.round(7 * Math.sqrt(20200 / Math.max(altitudeKm, 500)))) : 0
     const net = altitudeKm === 0 ? 0 : gravBonus - velPenalty
     content = (
-      <div className="mx-4 rounded-2xl bg-black/35 p-4 backdrop-blur-xl">
-        <div className="flex items-center justify-between text-xs font-bold text-white/85">
+      <div className="mx-4 rounded-2xl bg-black/40 p-4 backdrop-blur-xl">
+        <div className="flex items-center justify-between font-mono text-xs font-bold text-white/85">
           <span>{altitudeKm.toLocaleString()} km orbit</span>
-          <span className="text-[#D5F45A]">{net >= 0 ? `+${net}` : net} us/day</span>
+          <span className="text-[#FACC15]">{net >= 0 ? `+${net}` : net} us/day</span>
         </div>
         <input
           type="range"
@@ -105,17 +105,17 @@ function HeroVisualPlayer({ lesson }: { lesson: LessonCard }) {
           step={400}
           value={altitudeKm}
           onChange={(e) => setAltitudeKm(Number(e.target.value))}
-          className="mt-3 w-full accent-[#D5F45A]"
+          className="mt-3 w-full accent-[#FACC15]"
         />
       </div>
     )
   } else if (meta.kind === 'hotelling_beach') {
     const midpoint = Math.round((cartAPos + 75) / 2)
     content = (
-      <div className="mx-4 rounded-2xl bg-black/35 p-4 backdrop-blur-xl">
-        <div className="flex justify-between text-xs font-bold text-white/85">
+      <div className="mx-4 rounded-2xl bg-black/40 p-4 backdrop-blur-xl">
+        <div className="flex justify-between font-mono text-xs font-bold text-white/85">
           <span>Cart A: {cartAPos}%</span>
-          <span className="text-[#D5F45A]">Share: {midpoint}%</span>
+          <span className="text-[#FACC15]">Share: {midpoint}%</span>
         </div>
         <input
           type="range"
@@ -123,18 +123,18 @@ function HeroVisualPlayer({ lesson }: { lesson: LessonCard }) {
           max={70}
           value={cartAPos}
           onChange={(e) => setCartAPos(Number(e.target.value))}
-          className="mt-3 w-full accent-[#D5F45A]"
+          className="mt-3 w-full accent-[#FACC15]"
         />
       </div>
     )
   } else if (asset?.asset_type === 'diagram_spec' && Array.isArray(meta.nodes)) {
     content = (
-      <div className="mx-4 flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-black/30 p-4 backdrop-blur-xl">
+      <div className="mx-4 flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-black/35 p-4 backdrop-blur-xl">
         {meta.nodes.map((node: string) => (
           <span
             key={node}
             className={`rounded-xl px-3 py-1.5 text-xs font-bold ${
-              node === meta.focus ? 'bg-[#D5F45A] text-[#111115]' : 'bg-white/15 text-white'
+              node === meta.focus ? 'bg-[#FACC15] text-[#141413]' : 'bg-white/15 text-white'
             }`}
           >
             {node}
@@ -146,36 +146,35 @@ function HeroVisualPlayer({ lesson }: { lesson: LessonCard }) {
     const sc = scenes[sceneIdx] || scenes[0]
     content = (
       <div className="px-6 text-center">
-        <span className="rounded-full bg-black/30 px-3 py-1 font-mono text-xs text-[#D5F45A]">{sc.time}</span>
+        <span className="rounded-full bg-black/35 px-3 py-1 font-mono text-xs text-[#FACC15]">{sc.time}</span>
         <p className="mt-3 text-lg font-bold leading-snug text-white">{sc.caption}</p>
       </div>
     )
   }
 
   return (
-    <div className={`relative h-[280px] w-full overflow-hidden rounded-b-[32px] bg-gradient-to-br ${palette.thumbBg}`}>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.28),transparent_55%)]" />
+    <div className={`relative h-[280px] w-full overflow-hidden rounded-b-[28px] bg-gradient-to-br ${palette.thumbBg}`}>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.22),transparent_55%)]" />
       <div className="relative flex h-full flex-col justify-center pb-10 pt-14">{content}</div>
 
-      {/* Frosted Scrubber Bar inspired by Image 2 Left Screen */}
-      <div className="absolute bottom-3 left-4 right-4 flex items-center gap-3 rounded-full border border-white/20 bg-black/35 px-3 py-2 backdrop-blur-xl">
+      <div className="absolute bottom-3 left-4 right-4 flex items-center gap-3 rounded-full border border-white/20 bg-black/40 px-3 py-2 backdrop-blur-xl">
         <button
           type="button"
           onClick={() => setPlaying((p) => !p)}
-          className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-extrabold text-black"
+          className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FACC15] text-xs font-extrabold text-[#141413]"
           aria-label={playing ? 'Pause' : 'Play'}
         >
           {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         </button>
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/25">
           <div
-            className="h-full rounded-full bg-white transition-all"
+            className="h-full rounded-full bg-[#FACC15] transition-all"
             style={{
               width: scenes.length > 0 ? `${((sceneIdx + 1) / scenes.length) * 100}%` : '45%',
             }}
           />
         </div>
-        <span className="text-xs font-semibold text-white/85">
+        <span className="font-mono text-xs font-semibold text-white/85">
           {Math.max(1, Math.round(lesson.duration_seconds / 60))}m
         </span>
       </div>
@@ -215,15 +214,15 @@ export function LessonDetailModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center bg-black/75 backdrop-blur-md">
-      <div className="relative flex h-full w-full max-w-[430px] flex-col overflow-y-auto bg-[#F4F1FA] pb-10 text-[#141218] dark:bg-[#0B0A0F] dark:text-white">
+    <div className="fixed inset-0 z-50 flex justify-center bg-black/75 backdrop-blur-sm">
+      <div className="notebook-paper relative flex h-full w-full max-w-[430px] flex-col overflow-y-auto pb-10">
         {/* Top Floating Buttons */}
         <div className="pointer-events-none fixed top-4 z-50 flex w-full max-w-[430px] items-center justify-between px-4">
           <button
             type="button"
             onClick={onClose}
             aria-label="Back"
-            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-xl"
+            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white backdrop-blur-xl"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
@@ -231,16 +230,14 @@ export function LessonDetailModal({
             type="button"
             onClick={() => onOpenSave(lesson)}
             aria-label="Save lesson"
-            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-xl"
+            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white backdrop-blur-xl"
           >
-            <Bookmark className={`h-5 w-5 ${lesson.is_saved ? 'fill-[#D5F45A] text-[#D5F45A]' : ''}`} />
+            <Bookmark className={`h-5 w-5 ${lesson.is_saved ? 'fill-[#FACC15] text-[#FACC15]' : ''}`} />
           </button>
         </div>
 
-        {/* Hero Visual */}
         <HeroVisualPlayer lesson={lesson} />
 
-        {/* Main Body */}
         <div className="space-y-5 px-5 pt-5">
           <div>
             <h2 className="text-[26px] font-bold leading-tight tracking-tight">{lesson.title}</h2>
@@ -249,7 +246,7 @@ export function LessonDetailModal({
             <button
               type="button"
               onClick={() => setExpandedText((e) => !e)}
-              className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-[#6D28D9] dark:text-[#CFA8FA]"
+              className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-[#1D4ED8] dark:text-[#60A5FA]"
             >
               {expandedText ? 'Hide notes' : 'Read full lesson'}
               {expandedText ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -276,15 +273,15 @@ export function LessonDetailModal({
               <img
                 src={lesson.creator.avatar_url}
                 alt={lesson.creator.display_name}
-                className="h-10 w-10 rounded-full border border-black/15 dark:border-white/15"
+                className="h-10 w-10 rounded-full border border-[#D6CFC0] dark:border-[#2F323C]"
               />
               <div>
                 <p className="text-muted text-xs">By</p>
                 <p className="text-base font-semibold leading-tight">{lesson.creator.display_name}</p>
               </div>
             </button>
-            <div className="flex items-center gap-1 text-sm font-bold text-amber-500 dark:text-amber-300">
-              <span className="capitalize opacity-85">{lesson.difficulty}</span>
+            <div className="flex items-center gap-1 font-mono text-xs font-bold text-[#EA580C] dark:text-[#FB923C]">
+              <span className="capitalize">{lesson.difficulty}</span>
               <Star className="h-4 w-4 fill-current" />
             </div>
           </div>
@@ -294,7 +291,9 @@ export function LessonDetailModal({
               type="button"
               onClick={() => onToggleLike(lesson.id)}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold ${
-                lesson.is_liked ? 'bg-rose-500/20 text-rose-600 dark:text-rose-300' : 'pill-muted'
+                lesson.is_liked
+                  ? 'border border-[#DC2626]/30 bg-[#DC2626]/15 text-[#DC2626] dark:text-[#F87171]'
+                  : 'pill-muted'
               }`}
             >
               <Heart className={`h-4 w-4 ${lesson.is_liked ? 'fill-current' : ''}`} />
@@ -311,7 +310,7 @@ export function LessonDetailModal({
             <button
               type="button"
               onClick={() => onAskTutor(lesson)}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#CFA8FA] px-4 py-2.5 text-sm font-bold text-[#140F1C]"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#1D4ED8] px-4 py-2.5 text-sm font-bold text-white shadow-sm dark:bg-[#2563EB]"
             >
               <Sparkles className="h-4 w-4" />
               Ask AI
@@ -322,7 +321,7 @@ export function LessonDetailModal({
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold">Concepts</h3>
-                <span className="text-muted text-sm">{lesson.concepts.length}</span>
+                <span className="text-muted font-mono text-xs">{lesson.concepts.length}</span>
               </div>
               {lesson.concepts.map((c) => (
                 <div
@@ -337,7 +336,7 @@ export function LessonDetailModal({
                     }}
                     className="flex min-w-0 flex-1 items-center gap-3 text-left"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#141218] text-white dark:bg-white dark:text-black">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#141413] text-[#FAF7F0] dark:bg-[#F5F2EA] dark:text-[#141413]">
                       <Layers className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
@@ -348,7 +347,7 @@ export function LessonDetailModal({
                   <button
                     type="button"
                     onClick={() => onOpenSave(lesson, c)}
-                    className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#6D28D9] dark:text-[#D5F45A]"
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#1D4ED8] dark:text-[#FACC15]"
                   >
                     Save <ChevronRight className="h-4 w-4" />
                   </button>
@@ -357,7 +356,6 @@ export function LessonDetailModal({
             </div>
           )}
 
-          {/* Embedded Quiz */}
           {lesson.quizzes.map((quiz) => (
             <KnowledgeCheckCard key={quiz.id} quiz={quiz} sourceLessonTitle={lesson.title} />
           ))}
@@ -366,7 +364,7 @@ export function LessonDetailModal({
             <button
               type="button"
               onClick={handleMarkComplete}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#D5F45A] py-3.5 text-base font-bold text-[#111115]"
+              className="btn-highlighter flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-base font-bold"
             >
               <CheckCircle2 className="h-5 w-5" />
               Complete Lesson

@@ -38,18 +38,18 @@ function FolderCard({
       onClick={() => onOpen(collection)}
       className="group relative flex w-full flex-col text-left transition-transform active:scale-[0.98]"
     >
-      {/* Folder Back + Tab (Inspired by Image 3) */}
+      {/* Folder Back + Tab */}
       <div className="relative h-8 w-full">
         <div
-          className="absolute bottom-0 left-0 h-7 w-20 rounded-t-2xl"
+          className="absolute bottom-0 left-0 h-7 w-20 rounded-t-2xl border-x border-t border-black/15"
           style={{ backgroundColor: theme.tab }}
         />
         <div
-          className="absolute bottom-0 left-0 right-0 h-4 rounded-tr-2xl"
+          className="absolute bottom-0 left-0 right-0 h-4 rounded-tr-2xl border-t border-black/10"
           style={{ backgroundColor: theme.tab }}
         />
 
-        {/* Peeking Preview Cards inside folder pocket */}
+        {/* Peeking Index Cards inside folder pocket */}
         <div className="absolute -bottom-1 left-3 right-3 flex items-end justify-center gap-1.5 px-1">
           {previewItems.length > 0 ? (
             previewItems.map((ci, idx) => {
@@ -59,14 +59,14 @@ function FolderCard({
               return (
                 <div
                   key={ci.id}
-                  className={`h-11 w-12 rounded-xl border border-white/40 bg-gradient-to-br ${pal.thumbBg} shadow-md transition-transform group-hover:-translate-y-1 ${rot}`}
+                  className={`h-11 w-12 rounded-xl border border-white/50 bg-gradient-to-br ${pal.thumbBg} shadow-md transition-transform group-hover:-translate-y-1 ${rot}`}
                 />
               )
             })
           ) : (
             <>
-              <div className="h-9 w-11 -rotate-6 rounded-xl border border-white/30 bg-white/25" />
-              <div className="h-10 w-11 rotate-6 rounded-xl border border-white/30 bg-white/35" />
+              <div className="h-9 w-11 -rotate-6 rounded-xl border border-black/15 bg-white/55" />
+              <div className="h-10 w-11 rotate-6 rounded-xl border border-black/15 bg-white/70" />
             </>
           )}
         </div>
@@ -74,18 +74,18 @@ function FolderCard({
 
       {/* Folder Front Pocket */}
       <div
-        className="relative z-10 flex h-28 flex-col justify-between rounded-[22px] p-4 shadow-[0_12px_28px_rgba(0,0,0,0.35)]"
+        className="relative z-10 flex h-28 flex-col justify-between rounded-[20px] border border-black/15 p-4 shadow-[0_4px_0_rgba(20,20,19,0.12),0_10px_22px_rgba(20,20,19,0.15)]"
         style={{ backgroundColor: theme.body, color: theme.text }}
       >
         <div>
           <h3 className="line-clamp-2 text-[17px] font-extrabold leading-tight">{collection.name}</h3>
-          <p className="mt-1 text-xs font-semibold" style={{ color: theme.subtext }}>
+          <p className="mt-1 font-mono text-xs font-semibold" style={{ color: theme.subtext }}>
             {collection.item_count} {collection.item_count === 1 ? 'item' : 'items'}
           </p>
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold opacity-80">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold opacity-85">
             {collection.visibility === 'public' ? <Globe className="h-3 w-3" /> : <Lock className="h-3 w-3" />}
             {collection.visibility}
           </span>
@@ -156,7 +156,7 @@ export function LibraryPage() {
             <button
               type="button"
               onClick={() => navigate('/profile')}
-              className="rounded-full bg-[#D5F45A] px-6 py-3 text-sm font-bold text-[#111115]"
+              className="btn-highlighter rounded-full px-6 py-3 text-sm font-bold"
             >
               Sign In
             </button>
@@ -232,25 +232,23 @@ export function LibraryPage() {
 
   return (
     <div className="library-grid-bg -mx-4 min-h-[82vh] px-4 pt-2">
-      {/* Header matching Image 3: Big "Saved" + "N folders" + "+" button */}
       <header className="flex items-center justify-between">
         <h1 className="text-[34px] font-extrabold tracking-tight">Saved</h1>
         <div className="flex items-center gap-2.5">
-          <span className="text-sm font-semibold opacity-70">
+          <span className="text-muted font-mono text-xs font-semibold">
             {collections.length} {collections.length === 1 ? 'folder' : 'folders'}
           </span>
           <button
             type="button"
             onClick={() => setShowNewModal(true)}
             aria-label="Create new folder"
-            className="icon-btn hover:bg-[#D5F45A] hover:text-[#111115]"
+            className="icon-btn hover:bg-[#FACC15] hover:text-[#141413]"
           >
             <Plus className="h-5 w-5" />
           </button>
         </div>
       </header>
 
-      {/* Clean Pill Tabs */}
       <div className="mt-4 flex gap-2">
         {[
           { id: 'folders', label: 'Folders' },
@@ -262,7 +260,7 @@ export function LibraryPage() {
             type="button"
             onClick={() => setTab(t.id as typeof tab)}
             className={`rounded-full px-4 py-2 text-sm font-bold transition ${
-              tab === t.id ? 'bg-[#D5F45A] text-[#111115] shadow-sm' : 'pill-muted'
+              tab === t.id ? 'btn-highlighter' : 'pill-muted'
             }`}
           >
             {t.label}
@@ -270,7 +268,6 @@ export function LibraryPage() {
         ))}
       </div>
 
-      {/* Main Body */}
       <div className="mt-6">
         {loading ? (
           <div className="space-y-4">
@@ -289,7 +286,7 @@ export function LibraryPage() {
                 <button
                   type="button"
                   onClick={() => setShowNewModal(true)}
-                  className="rounded-full bg-[#D5F45A] px-6 py-2.5 text-sm font-bold text-[#111115]"
+                  className="btn-highlighter rounded-full px-6 py-2.5 text-sm font-bold"
                 >
                   New Folder
                 </button>
@@ -330,7 +327,7 @@ export function LibraryPage() {
                     >
                       <div className={`h-12 w-12 shrink-0 rounded-xl bg-gradient-to-br ${pal.thumbBg}`} />
                       <div className="min-w-0">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#CFA8FA]">
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA]">
                           {si.concept ? 'Concept' : 'Lesson'}
                         </span>
                         <p className="truncate text-base font-bold">{title}</p>
@@ -347,7 +344,7 @@ export function LibraryPage() {
                         })
                       }
                       aria-label="Ask AI"
-                      className="icon-btn shrink-0 text-[#6D28D9] dark:text-[#CFA8FA]"
+                      className="icon-btn shrink-0 text-[#1D4ED8] dark:text-[#60A5FA]"
                     >
                       <Sparkles className="h-4 w-4" />
                     </button>
@@ -375,7 +372,7 @@ export function LibraryPage() {
                   className="min-w-0 flex-1 text-left"
                 >
                   <p className="truncate text-base font-bold">{item.lesson.title}</p>
-                  <p className="text-xs opacity-60">
+                  <p className="text-muted font-mono text-xs">
                     {item.completed ? 'Completed' : `${item.progress_percent}%`} • {item.lesson.topic_name}
                   </p>
                 </button>
@@ -383,7 +380,7 @@ export function LibraryPage() {
                   type="button"
                   onClick={() => void handleDeleteHistory(item.id)}
                   aria-label="Remove history"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-300"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DC2626]/12 text-[#DC2626] dark:bg-[#DC2626]/20 dark:text-[#F87171]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -395,8 +392,8 @@ export function LibraryPage() {
 
       {/* New Folder Sheet */}
       {showNewModal && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-md">
-          <form onSubmit={handleCreateCollection} className="sheet-panel w-full max-w-[430px] space-y-4 rounded-t-[32px] p-5 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm">
+          <form onSubmit={handleCreateCollection} className="sheet-panel w-full max-w-[430px] space-y-4 rounded-t-[28px] p-5 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold">New Folder</h3>
               <button type="button" onClick={() => setShowNewModal(false)} className="icon-btn h-9 w-9">
@@ -412,17 +409,18 @@ export function LibraryPage() {
               placeholder="Folder name (e.g. Astronomy)"
               className="input-field"
             />
-            <label className="flex items-center gap-2 text-sm opacity-75">
+            <label className="flex items-center gap-2 text-sm opacity-80">
               <input
                 type="checkbox"
                 checked={newColPublic}
                 onChange={(e) => setNewColPublic(e.target.checked)}
+                className="accent-[#1D4ED8]"
               />
               Public folder
             </label>
             <button
               type="submit"
-              className="w-full rounded-full bg-[#D5F45A] py-3 text-base font-bold text-[#111115]"
+              className="btn-highlighter w-full rounded-full py-3 text-base font-bold"
             >
               Create Folder
             </button>
@@ -432,8 +430,8 @@ export function LibraryPage() {
 
       {/* Folder Detail Drawer */}
       {activeFolder && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-md">
-          <div className="sheet-panel max-h-[85vh] w-full max-w-[430px] overflow-y-auto rounded-t-[32px] p-5 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-sm">
+          <div className="sheet-panel max-h-[85vh] w-full max-w-[430px] overflow-y-auto rounded-t-[28px] p-5 shadow-2xl">
             <div className="mb-4 flex items-center justify-between gap-2">
               {editingName ? (
                 <div className="flex flex-1 items-center gap-2">
@@ -446,7 +444,7 @@ export function LibraryPage() {
                   <button
                     type="button"
                     onClick={() => void handleRename(activeFolder)}
-                    className="rounded-full bg-[#D5F45A] px-3.5 py-1.5 text-xs font-bold text-[#111115]"
+                    className="btn-highlighter rounded-full px-3.5 py-1.5 text-xs font-bold"
                   >
                     Save
                   </button>
@@ -454,7 +452,7 @@ export function LibraryPage() {
               ) : (
                 <div>
                   <h3 className="text-xl font-extrabold">{activeFolder.name}</h3>
-                  <p className="text-xs opacity-60">{activeFolder.item_count} items</p>
+                  <p className="text-muted font-mono text-xs">{activeFolder.item_count} items</p>
                 </div>
               )}
 
@@ -481,7 +479,7 @@ export function LibraryPage() {
                   type="button"
                   onClick={() => void handleDeleteCollection(activeFolder.id)}
                   aria-label="Delete folder"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500/15 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#DC2626]/12 text-[#DC2626] dark:bg-[#DC2626]/20 dark:text-[#F87171]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -500,7 +498,7 @@ export function LibraryPage() {
             </div>
 
             {activeFolder.items.length === 0 ? (
-              <p className="py-8 text-center text-sm opacity-60">No items inside yet.</p>
+              <p className="text-muted py-8 text-center text-sm">No items inside yet.</p>
             ) : (
               <div className="space-y-2.5">
                 {activeFolder.items.map((ci) => {
@@ -510,7 +508,7 @@ export function LibraryPage() {
                   return (
                     <div
                       key={ci.id}
-                      className="flex items-center justify-between gap-2 rounded-2xl bg-black/[0.04] p-3.5 dark:bg-white/[0.06]"
+                      className="flex items-center justify-between gap-2 rounded-2xl border border-[#D6CFC0] bg-white p-3.5 dark:border-[#2F323C] dark:bg-[#1D1F24]"
                     >
                       <button
                         type="button"
@@ -521,7 +519,7 @@ export function LibraryPage() {
                         }}
                         className="min-w-0 flex-1 text-left"
                       >
-                        <span className="text-[11px] font-bold uppercase text-[#6D28D9] dark:text-[#CFA8FA]">
+                        <span className="font-mono text-[11px] font-bold uppercase text-[#1D4ED8] dark:text-[#60A5FA]">
                           {si.concept ? 'Concept' : 'Lesson'}
                         </span>
                         <p className="truncate text-base font-bold">{title}</p>
@@ -548,7 +546,7 @@ export function LibraryPage() {
                           type="button"
                           onClick={() => void handleRemoveFromCollection(activeFolder.id, si.id)}
                           aria-label="Remove"
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-500/15 text-rose-600 dark:bg-white/10 dark:text-rose-300"
+                          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#DC2626]/12 text-[#DC2626] dark:bg-[#DC2626]/20 dark:text-[#F87171]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>

@@ -95,7 +95,7 @@ export function CreatorProfilePage() {
         <button type="button" onClick={() => navigate(-1)} aria-label="Back" className="icon-btn">
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <span className="text-sm font-bold">@{username}</span>
+        <span className="font-mono text-sm font-bold">@{username}</span>
         <div className="w-10" />
       </header>
 
@@ -104,17 +104,17 @@ export function CreatorProfilePage() {
       ) : error || !data ? (
         <ErrorState message={error || 'Profile unavailable'} onRetry={() => void loadCreator()} />
       ) : (
-        <div className="glass-card relative overflow-hidden rounded-[32px] p-5 shadow-2xl">
+        <div className="glass-card relative overflow-hidden rounded-[28px] p-5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3.5">
               <img
                 src={data.creator.avatar_url}
                 alt={data.creator.display_name}
-                className="h-16 w-16 rounded-full border-2 border-black/15 dark:border-white/30"
+                className="h-16 w-16 rounded-full border-2 border-[#D6CFC0] dark:border-[#2F323C]"
               />
               <div>
                 <h1 className="text-[26px] font-extrabold leading-tight">{data.creator.display_name}</h1>
-                <p className="text-xs opacity-60">@{data.creator.username}</p>
+                <p className="text-muted font-mono text-xs">@{data.creator.username}</p>
               </div>
             </div>
 
@@ -123,7 +123,7 @@ export function CreatorProfilePage() {
                 type="button"
                 onClick={() => void handleToggleFollow()}
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold ${
-                  data.creator.is_following ? 'pill-muted' : 'bg-[#D5F45A] text-[#111115]'
+                  data.creator.is_following ? 'pill-muted' : 'btn-highlighter'
                 }`}
               >
                 {data.creator.is_following ? <UserCheck className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
@@ -132,27 +132,27 @@ export function CreatorProfilePage() {
             )}
           </div>
 
-          {data.bio && <p className="mt-3 text-sm opacity-75">{data.bio}</p>}
+          {data.bio && <p className="mt-3 text-sm opacity-80">{data.bio}</p>}
 
-          <div className="mt-4 grid grid-cols-3 gap-2 border-y border-black/10 py-3 text-left dark:border-white/10">
+          <div className="mt-4 grid grid-cols-3 gap-2 border-y border-[#D6CFC0] py-3 text-left dark:border-[#2F323C]">
             <div>
-              <p className="text-xl font-extrabold">{data.creator.follower_count}</p>
-              <p className="text-xs opacity-55">Followers</p>
+              <p className="font-mono text-xl font-extrabold">{data.creator.follower_count}</p>
+              <p className="text-muted text-xs">Followers</p>
             </div>
             <div>
-              <p className="text-xl font-extrabold">{data.lessons.length}</p>
-              <p className="text-xs opacity-55">Creations</p>
+              <p className="font-mono text-xl font-extrabold">{data.lessons.length}</p>
+              <p className="text-muted text-xs">Creations</p>
             </div>
             <div>
-              <p className="text-xl font-extrabold">{data.public_collections.length}</p>
-              <p className="text-xs opacity-55">Folders</p>
+              <p className="font-mono text-xl font-extrabold">{data.public_collections.length}</p>
+              <p className="text-muted text-xs">Folders</p>
             </div>
           </div>
 
           {data.creator.expertise_areas.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {data.creator.expertise_areas.map((area) => (
-                <span key={area} className="pill-muted rounded-full px-3 py-1 text-xs font-semibold">
+                <span key={area} className="pill-muted rounded-full px-3 py-1 font-mono text-xs font-semibold">
                   @{area.toLowerCase().replace(/\s+/g, '')}
                 </span>
               ))}
@@ -175,13 +175,13 @@ export function CreatorProfilePage() {
                   key={lesson.id}
                   type="button"
                   onClick={() => setReelOpenLessonId(lesson.id)}
-                  className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-black text-left text-white"
+                  className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#D6CFC0] bg-[#141517] text-left text-white dark:border-[#2F323C]"
                 >
                   <ReelVideoCanvas lesson={lesson} active={false} compact />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
                   <div className="absolute bottom-1.5 left-1.5 right-1.5 space-y-0.5">
                     <p className="line-clamp-1 text-[11px] font-bold">{lesson.title}</p>
-                    <div className="flex items-center gap-2 text-[10px] font-bold text-white/80">
+                    <div className="flex items-center gap-2 font-mono text-[10px] font-bold text-white/80">
                       <span className="inline-flex items-center gap-0.5">
                         <Eye className="h-2.5 w-2.5" />
                         {formatCompactCount(lesson.view_count)}

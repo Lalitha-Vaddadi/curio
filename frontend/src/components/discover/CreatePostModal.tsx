@@ -114,14 +114,14 @@ export function CreatePostModal({ open, onClose, onCreated }: CreatePostModalPro
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-sm">
       <form
         onSubmit={handleSubmit}
-        className="sheet-panel max-h-[90vh] w-full max-w-[430px] space-y-3.5 overflow-y-auto rounded-t-[32px] p-5 shadow-2xl"
+        className="sheet-panel max-h-[90vh] w-full max-w-[430px] space-y-3.5 overflow-y-auto rounded-t-[28px] p-5 shadow-2xl"
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Film className="h-5 w-5 text-[#6D28D9] dark:text-[#D5F45A]" />
+            <Film className="h-5 w-5 text-[#1D4ED8] dark:text-[#FACC15]" />
             <h3 className="text-lg font-bold">Create Reel / Lesson</h3>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className="icon-btn h-9 w-9">
@@ -167,12 +167,12 @@ export function CreatePostModal({ open, onClose, onCreated }: CreatePostModalPro
               <button
                 type="button"
                 onClick={loadTopics}
-                className="input-field flex items-center justify-center gap-1 py-2.5 text-xs font-bold text-rose-500"
+                className="input-field flex items-center justify-center gap-1 py-2.5 text-xs font-bold text-[#DC2626] dark:text-[#F87171]"
               >
                 <RefreshCw className="h-3.5 w-3.5" /> Retry topics
               </button>
             ) : topics.length === 0 ? (
-              <div className="input-field py-2.5 text-xs text-amber-500">No topics found</div>
+              <div className="input-field py-2.5 text-xs text-[#EA580C]">No topics found</div>
             ) : (
               <select
                 value={topicId}
@@ -221,8 +221,8 @@ export function CreatePostModal({ open, onClose, onCreated }: CreatePostModalPro
           />
         </div>
 
-        <div className="space-y-2 rounded-2xl border border-dashed border-black/20 p-3 dark:border-white/20">
-          <label className="flex cursor-pointer items-center justify-center gap-2 text-xs font-bold text-[#6D28D9] dark:text-[#CFA8FA]">
+        <div className="space-y-2 rounded-2xl border border-dashed border-[#D6CFC0] p-3 dark:border-[#2F323C]">
+          <label className="flex cursor-pointer items-center justify-center gap-2 text-xs font-bold text-[#1D4ED8] dark:text-[#60A5FA]">
             <Upload className="h-4 w-4" />
             <span>{uploading ? 'Uploading video...' : 'Upload MP4 / WebM video (optional)'}</span>
             <input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={handleFileUpload} className="hidden" />
@@ -236,12 +236,12 @@ export function CreatePostModal({ open, onClose, onCreated }: CreatePostModalPro
           />
         </div>
 
-        {error && <p className="text-sm font-medium text-rose-500">{error}</p>}
+        {error && <p className="text-sm font-medium text-[#DC2626] dark:text-[#F87171]">{error}</p>}
 
         <button
           type="submit"
           disabled={submitting || uploading || topicsLoading || !topicId}
-          className="w-full rounded-full bg-[#D5F45A] py-3.5 text-base font-bold text-[#111115] disabled:opacity-40"
+          className="btn-highlighter w-full rounded-full py-3.5 text-base font-bold disabled:opacity-40"
         >
           {submitting ? 'Publishing...' : 'Publish Reel'}
         </button>

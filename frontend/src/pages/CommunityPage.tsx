@@ -60,12 +60,11 @@ export function CommunityPage() {
 
   return (
     <div className="space-y-6 pt-1">
-      {/* Header matching Image 2 Center Screen */}
       <header className="flex items-center justify-between">
         <button
           type="button"
           onClick={() => navigate('/profile')}
-          className="h-11 w-11 overflow-hidden rounded-full border-2 border-black/15 dark:border-white/20"
+          className="h-11 w-11 overflow-hidden rounded-full border-[1.5px] border-[#D6CFC0] dark:border-[#2F323C]"
         >
           <img
             src={user?.avatar_url || 'https://api.dicebear.com/9.x/initials/svg?seed=LF'}
@@ -74,15 +73,15 @@ export function CommunityPage() {
           />
         </button>
 
-        {/* Segmented Frosted Toggle */}
-        <div className="pill-muted flex rounded-full border border-black/10 p-1 backdrop-blur-xl dark:border-white/15">
+        {/* Segmented Notebook Tab Toggle */}
+        <div className="pill-muted flex rounded-full p-1">
           <button
             type="button"
             onClick={() => setSegment('creators')}
             className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${
               segment === 'creators'
-                ? 'bg-[#D5F45A] text-[#111115] shadow-sm'
-                : 'opacity-65'
+                ? 'bg-[#FACC15] text-[#141413] shadow-sm'
+                : 'opacity-70'
             }`}
           >
             Creators
@@ -92,8 +91,8 @@ export function CommunityPage() {
             onClick={() => setSegment('collections')}
             className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${
               segment === 'collections'
-                ? 'bg-[#D5F45A] text-[#111115] shadow-sm'
-                : 'opacity-65'
+                ? 'bg-[#FACC15] text-[#141413] shadow-sm'
+                : 'opacity-70'
             }`}
           >
             Collections
@@ -114,11 +113,11 @@ export function CommunityPage() {
         <ErrorState message={error} onRetry={() => void loadCommunity()} />
       ) : segment === 'creators' ? (
         <>
-          {/* Featured Hero Creator Card (Image 2 Center Card) */}
+          {/* Featured Hero Creator Card */}
           {spotlight && (
             <div
               onClick={() => navigate(`/creators/${spotlight.username}`)}
-              className="relative cursor-pointer overflow-hidden rounded-[30px] bg-gradient-to-br from-[#CFA8FA] via-[#B477D9] to-[#4A2563] p-5 text-white shadow-xl"
+              className="relative cursor-pointer overflow-hidden rounded-[26px] border-[1.5px] border-[#141413]/20 bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#0F172A] p-5 text-white shadow-xl"
             >
               <div className="flex items-center justify-between">
                 <div className="flex -space-x-2">
@@ -127,11 +126,11 @@ export function CommunityPage() {
                       key={c.id}
                       src={c.avatar_url}
                       alt={c.display_name}
-                      className="h-9 w-9 rounded-full border-2 border-[#CFA8FA]"
+                      className="h-9 w-9 rounded-full border-2 border-[#FACC15]"
                     />
                   ))}
                 </div>
-                <span className="rounded-full bg-white px-3.5 py-1 text-xs font-extrabold text-[#140F1C]">
+                <span className="rounded-full bg-[#FACC15] px-3.5 py-1 font-mono text-xs font-extrabold text-[#141413]">
                   Featured
                 </span>
               </div>
@@ -143,7 +142,7 @@ export function CommunityPage() {
                 </p>
               </div>
 
-              <div className="mt-5 flex items-center justify-between text-sm font-bold">
+              <div className="mt-5 flex items-center justify-between font-mono text-xs font-bold">
                 <span>{spotlight.follower_count} followers</span>
                 <span className="inline-flex items-center gap-1">
                   Open <ChevronRight className="h-4 w-4" />
@@ -153,20 +152,20 @@ export function CommunityPage() {
           )}
 
           {/* Superscript Count Tabs */}
-          <div className="flex items-center gap-5 border-b border-black/10 pb-2.5 dark:border-white/10">
+          <div className="flex items-center gap-5 border-b border-[#D6CFC0] pb-2.5 dark:border-[#2F323C]">
             <button
               type="button"
               onClick={() => setFilterTab('all')}
               className={`text-base font-bold ${filterTab === 'all' ? '' : 'opacity-45'}`}
             >
-              All <sup className="text-xs">{creators.length}</sup>
+              All <sup className="font-mono text-xs">{creators.length}</sup>
             </button>
             <button
               type="button"
               onClick={() => setFilterTab('following')}
               className={`text-base font-bold ${filterTab === 'following' ? '' : 'opacity-45'}`}
             >
-              Following <sup className="text-xs">{followingCount}</sup>
+              Following <sup className="font-mono text-xs">{followingCount}</sup>
             </button>
           </div>
 
@@ -179,18 +178,18 @@ export function CommunityPage() {
           ) : (
             <div className="space-y-3">
               {visibleCreators.map((cr, idx) => {
-                const pal = getLessonPalette(idx % 2 === 0 ? 'animated' : 'text_visual')
+                const pal = getLessonPalette(idx % 2 === 0 ? 'animated' : 'short_video')
                 return (
                   <div
                     key={cr.id}
-                    className="glass-card flex items-center gap-3.5 rounded-[26px] p-3.5"
+                    className="glass-card flex items-center gap-3.5 rounded-[22px] p-3.5"
                   >
                     <button
                       type="button"
                       onClick={() => navigate(`/creators/${cr.username}`)}
                       className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${pal.cardBg}`}
                     >
-                      <img src={cr.avatar_url} alt={cr.display_name} className="h-14 w-14 rounded-full border-2 border-white/70" />
+                      <img src={cr.avatar_url} alt={cr.display_name} className="h-14 w-14 rounded-full border-2 border-white/75" />
                     </button>
 
                     <div
@@ -198,7 +197,7 @@ export function CommunityPage() {
                       className="min-w-0 flex-1 cursor-pointer"
                     >
                       <h3 className="truncate text-lg font-bold">{cr.display_name}</h3>
-                      <p className="truncate text-sm opacity-60">
+                      <p className="text-muted truncate text-sm">
                         {cr.expertise_areas[0] || `@${cr.username}`} • {cr.follower_count}
                       </p>
                     </div>
@@ -208,7 +207,7 @@ export function CommunityPage() {
                       onClick={() => void handleToggleFollow(cr.id)}
                       aria-label={cr.is_following ? 'Unfollow' : 'Follow'}
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
-                        cr.is_following ? 'pill-muted' : 'bg-[#D5F45A] text-[#111115]'
+                        cr.is_following ? 'pill-muted' : 'btn-highlighter'
                       }`}
                     >
                       {cr.is_following ? <UserCheck className="h-5 w-5" /> : <UserPlus className="h-5 w-5" />}
@@ -220,7 +219,6 @@ export function CommunityPage() {
           )}
         </>
       ) : (
-        /* Public Collections */
         <div className="space-y-3">
           {publicCollections.length === 0 ? (
             <EmptyState
@@ -234,11 +232,11 @@ export function CommunityPage() {
                 key={col.id}
                 type="button"
                 onClick={() => navigate(`/creators/${col.owner_username}`)}
-                className="glass-card flex w-full items-center justify-between rounded-[24px] p-4 text-left"
+                className="glass-card flex w-full items-center justify-between rounded-[22px] p-4 text-left"
               >
                 <div>
                   <h3 className="text-lg font-bold">{col.name}</h3>
-                  <p className="text-sm opacity-60">
+                  <p className="text-muted text-sm">
                     {col.owner_display_name} • {col.item_count} items
                   </p>
                 </div>

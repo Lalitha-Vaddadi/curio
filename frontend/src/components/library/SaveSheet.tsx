@@ -108,12 +108,12 @@ export function SaveSheet({ lesson, initialConcept, onClose, onSaved, onNeedAuth
   }
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 backdrop-blur-md">
-      <div className="sheet-panel max-h-[88vh] w-full max-w-[430px] overflow-y-auto rounded-t-[32px] p-5 shadow-2xl">
+    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 backdrop-blur-sm">
+      <div className="sheet-panel max-h-[88vh] w-full max-w-[430px] overflow-y-auto rounded-t-[28px] p-5 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Bookmark className="h-5 w-5 text-[#6D28D9] dark:text-[#D5F45A]" />
-            <h3 className="text-lg font-bold">Save to Library</h3>
+            <Bookmark className="h-5 w-5 text-[#1D4ED8] dark:text-[#FACC15]" />
+            <h3 className="text-lg font-bold">Save to Notebook</h3>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className="icon-btn h-9 w-9">
             <X className="h-5 w-5" />
@@ -122,25 +122,25 @@ export function SaveSheet({ lesson, initialConcept, onClose, onSaved, onNeedAuth
 
         {!user ? (
           <div className="glass-card rounded-2xl p-5 text-center">
-            <p className="text-sm opacity-75">Sign in to save lessons and folders.</p>
+            <p className="text-muted text-sm">Sign in to save lessons and folders.</p>
             <button
               type="button"
               onClick={onNeedAuth}
-              className="mt-4 rounded-full bg-[#D5F45A] px-6 py-2.5 text-sm font-bold text-[#111115]"
+              className="btn-highlighter mt-4 rounded-full px-6 py-2.5 text-sm font-bold"
             >
               Sign In
             </button>
           </div>
         ) : result ? (
           <div className="space-y-4">
-            <div className="flex items-center gap-3 rounded-2xl bg-emerald-500/15 p-4 text-emerald-800 dark:text-emerald-100">
-              <Check className="h-5 w-5 shrink-0 text-emerald-500" />
-              <p className="text-base font-bold">Saved!</p>
+            <div className="flex items-center gap-3 rounded-2xl border border-[#15803D]/30 bg-[#15803D]/12 p-4 text-[#14532D] dark:border-[#4ADE80]/30 dark:bg-[#15803D]/20 dark:text-[#DCFCE7]">
+              <Check className="h-5 w-5 shrink-0 text-[#15803D] dark:text-[#4ADE80]" />
+              <p className="text-base font-bold">Saved to notebook!</p>
             </div>
 
             {result.suggested_related_concepts.length > 0 && (
               <div className="glass-card rounded-2xl p-4">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#6D28D9] dark:text-[#CFA8FA]">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8] dark:text-[#60A5FA]">
                   <Sparkles className="h-3.5 w-3.5" />
                   Related in your library
                 </div>
@@ -157,7 +157,7 @@ export function SaveSheet({ lesson, initialConcept, onClose, onSaved, onNeedAuth
             <button
               type="button"
               onClick={onClose}
-              className="w-full rounded-full bg-[#D5F45A] py-3 text-base font-bold text-[#111115]"
+              className="btn-highlighter w-full rounded-full py-3 text-base font-bold"
             >
               Done
             </button>
@@ -169,10 +169,10 @@ export function SaveSheet({ lesson, initialConcept, onClose, onSaved, onNeedAuth
                 <button
                   type="button"
                   onClick={() => setTargetMode('lesson')}
-                  className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-semibold ${
+                  className={`flex w-full items-center justify-between rounded-2xl border-[1.5px] px-4 py-3 text-left text-sm font-semibold ${
                     targetMode === 'lesson'
-                      ? 'border-[#6D28D9] bg-[#6D28D9]/10 text-[#6D28D9] dark:border-[#D5F45A] dark:bg-[#D5F45A]/15 dark:text-[#D5F45A]'
-                      : 'border-black/10 bg-black/[0.03] dark:border-white/10 dark:bg-white/[0.04]'
+                      ? 'border-[#141413] bg-[#FACC15]/25 text-[#141413] dark:border-[#FACC15] dark:bg-[#FACC15]/15 dark:text-[#FACC15]'
+                      : 'border-[#D6CFC0] bg-white dark:border-[#2F323C] dark:bg-[#1D1F24]'
                   }`}
                 >
                   <span className="line-clamp-1">Lesson: {lesson.title}</span>
@@ -185,10 +185,10 @@ export function SaveSheet({ lesson, initialConcept, onClose, onSaved, onNeedAuth
                   key={c.id}
                   type="button"
                   onClick={() => setTargetMode(c.id)}
-                  className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-semibold ${
+                  className={`flex w-full items-center justify-between rounded-2xl border-[1.5px] px-4 py-3 text-left text-sm font-semibold ${
                     targetMode === c.id
-                      ? 'border-[#6D28D9] bg-[#6D28D9]/10 text-[#6D28D9] dark:border-[#D5F45A] dark:bg-[#D5F45A]/15 dark:text-[#D5F45A]'
-                      : 'border-black/10 bg-black/[0.03] dark:border-white/10 dark:bg-white/[0.04]'
+                      ? 'border-[#141413] bg-[#FACC15]/25 text-[#141413] dark:border-[#FACC15] dark:bg-[#FACC15]/15 dark:text-[#FACC15]'
+                      : 'border-[#D6CFC0] bg-white dark:border-[#2F323C] dark:bg-[#1D1F24]'
                   }`}
                 >
                   <span className="flex items-center gap-2">
@@ -244,13 +244,13 @@ export function SaveSheet({ lesson, initialConcept, onClose, onSaved, onNeedAuth
               </div>
             </div>
 
-            {error && <p className="text-sm text-rose-500">{error}</p>}
+            {error && <p className="text-sm text-[#DC2626] dark:text-[#F87171]">{error}</p>}
 
             <button
               type="button"
               disabled={saving}
               onClick={handleSave}
-              className="w-full rounded-full bg-[#D5F45A] py-3.5 text-base font-bold text-[#111115] disabled:opacity-40"
+              className="btn-highlighter w-full rounded-full py-3.5 text-base font-bold disabled:opacity-40"
             >
               {saving ? 'Saving...' : 'Save'}
             </button>

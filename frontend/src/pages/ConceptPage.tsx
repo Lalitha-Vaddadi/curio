@@ -39,12 +39,12 @@ export function ConceptPage() {
         <ErrorState message={error || 'Concept not found'} />
       ) : (
         <>
-          <section className="glass-card rounded-[28px] p-5">
-            <span className="pill-muted rounded-full px-3 py-1 text-xs font-bold text-[#6D28D9] dark:text-[#CFA8FA]">
+          <section className="glass-card rounded-[24px] p-5">
+            <span className="pill-muted rounded-full px-3 py-1 font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#60A5FA]">
               {data.concept.topic_name}
             </span>
             <h1 className="mt-3 text-[28px] font-extrabold leading-tight">{data.concept.title}</h1>
-            <p className="mt-2.5 text-base leading-relaxed opacity-80">
+            <p className="mt-2.5 text-base leading-relaxed opacity-85">
               {data.concept.key_takeaway || data.concept.explanation}
             </p>
 
@@ -52,7 +52,7 @@ export function ConceptPage() {
               <button
                 type="button"
                 onClick={() => setShowSave(true)}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#D5F45A] py-3 text-sm font-bold text-[#111115]"
+                className="btn-highlighter inline-flex flex-1 items-center justify-center gap-1.5 rounded-full py-3 text-sm font-bold"
               >
                 <Bookmark className="h-4 w-4" />
                 {data.concept.is_saved ? 'Saved' : 'Save'}
@@ -60,7 +60,7 @@ export function ConceptPage() {
               <button
                 type="button"
                 onClick={() => openTutor({ conceptId: data.concept.id, conceptTitle: data.concept.title })}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#CFA8FA] py-3 text-sm font-bold text-[#140F1C]"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#1D4ED8] py-3 text-sm font-bold text-white shadow-sm dark:bg-[#2563EB]"
               >
                 <Sparkles className="h-4 w-4" />
                 Ask AI
@@ -80,7 +80,7 @@ export function ConceptPage() {
                 >
                   <div>
                     <p className="text-base font-bold">{rel.target_title}</p>
-                    <p className="text-xs capitalize opacity-55">{rel.relation_type.replace(/_/g, ' ')}</p>
+                    <p className="text-muted font-mono text-xs capitalize">{rel.relation_type.replace(/_/g, ' ')}</p>
                   </div>
                   <ChevronRight className="h-5 w-5 opacity-45" />
                 </button>

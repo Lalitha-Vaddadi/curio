@@ -101,16 +101,16 @@ export function AiTutorDrawer() {
   }
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 backdrop-blur-md">
-      <div className="sheet-panel flex h-[88vh] w-full max-w-[430px] flex-col rounded-t-[32px] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-black/10 px-5 py-4 dark:border-white/10">
+    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 backdrop-blur-sm">
+      <div className="sheet-panel flex h-[88vh] w-full max-w-[430px] flex-col rounded-t-[28px] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#D6CFC0] px-5 py-4 dark:border-[#2F323C]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#CFA8FA] text-[#140F1C]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1D4ED8] text-white dark:bg-[#2563EB]">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold">AI Tutor</h3>
-              <p className="line-clamp-1 text-xs opacity-60">
+              <h3 className="text-base font-bold">Study Tutor</h3>
+              <p className="text-muted line-clamp-1 text-xs">
                 {target.lessonTitle || target.conceptTitle || 'Ask anything'}
               </p>
             </div>
@@ -120,14 +120,14 @@ export function AiTutorDrawer() {
           </button>
         </div>
 
-        <div className="no-scrollbar flex gap-2 overflow-x-auto border-b border-black/10 px-4 py-2.5 dark:border-white/10">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto border-b border-[#D6CFC0] px-4 py-2.5 dark:border-[#2F323C]">
           {QUICK_ACTIONS.map((qa) => (
             <button
               key={qa.action}
               type="button"
               disabled={loading}
               onClick={() => sendQuestion(qa.prompt, qa.action)}
-              className="pill-muted shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold hover:bg-[#D5F45A] hover:text-[#111115]"
+              className="pill-muted shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold hover:bg-[#FACC15] hover:text-[#141413]"
             >
               {qa.label}
             </button>
@@ -136,10 +136,10 @@ export function AiTutorDrawer() {
 
         <div className="flex-1 space-y-3 overflow-y-auto p-4">
           {messages.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-black/15 p-6 text-center dark:border-white/15">
-              <Sparkles className="mx-auto mb-2 h-6 w-6 text-[#6D28D9] dark:text-[#CFA8FA]" />
+            <div className="rounded-2xl border border-dashed border-[#D6CFC0] p-6 text-center dark:border-[#2F323C]">
+              <Sparkles className="mx-auto mb-2 h-6 w-6 text-[#1D4ED8] dark:text-[#60A5FA]" />
               <p className="text-base font-bold">Contextual Study Help</p>
-              <p className="mt-1 text-sm opacity-65">Pick a chip above or ask your question below.</p>
+              <p className="text-muted mt-1 text-sm">Pick a chip above or ask your question below.</p>
             </div>
           )}
 
@@ -148,18 +148,18 @@ export function AiTutorDrawer() {
               key={idx}
               className={`rounded-2xl p-4 text-[15px] ${
                 msg.role === 'user'
-                  ? 'ml-8 bg-[#CFA8FA] font-medium text-[#140F1C]'
+                  ? 'ml-8 bg-[#1D4ED8] font-medium text-white dark:bg-[#2563EB]'
                   : 'glass-card mr-4'
               }`}
             >
               <p className="whitespace-pre-wrap leading-relaxed">{msg.text.replace(/\*\*/g, '')}</p>
 
               {msg.response && (
-                <div className="mt-3 space-y-2.5 border-t border-black/10 pt-2.5 text-xs dark:border-white/10">
+                <div className="mt-3 space-y-2.5 border-t border-[#D6CFC0] pt-2.5 text-xs dark:border-[#2F323C]">
                   {msg.response.source_supported_points.length > 0 && (
                     <div>
-                      <p className="font-bold text-emerald-600 dark:text-emerald-300">From lesson</p>
-                      <ul className="mt-1 list-disc space-y-1 pl-4 opacity-80">
+                      <p className="font-bold text-[#15803D] dark:text-[#4ADE80]">From lesson</p>
+                      <ul className="mt-1 list-disc space-y-1 pl-4 opacity-85">
                         {msg.response.source_supported_points.slice(0, 2).map((pt, i) => (
                           <li key={i}>{pt}</li>
                         ))}
@@ -168,11 +168,11 @@ export function AiTutorDrawer() {
                   )}
 
                   {msg.response.additional_explanation && (
-                    <p className="opacity-80">{msg.response.additional_explanation}</p>
+                    <p className="opacity-85">{msg.response.additional_explanation}</p>
                   )}
 
                   {msg.response.practice_prompt && (
-                    <div className="rounded-xl bg-[#CFA8FA]/20 p-2.5 text-[#4C1D95] dark:text-[#E9D5FF]">
+                    <div className="rounded-xl border border-[#FACC15]/50 bg-[#FACC15]/15 p-2.5 text-[#141413] dark:text-[#FDE047]">
                       {msg.response.practice_prompt}
                     </div>
                   )}
@@ -189,7 +189,7 @@ export function AiTutorDrawer() {
                           }}
                           className="pill-muted inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold"
                         >
-                          <BookOpen className="h-3 w-3 text-[#6D28D9] dark:text-[#D5F45A]" />
+                          <BookOpen className="h-3 w-3 text-[#1D4ED8] dark:text-[#FACC15]" />
                           {sl.title}
                         </button>
                       ))}
@@ -200,7 +200,7 @@ export function AiTutorDrawer() {
                     <button
                       type="button"
                       onClick={() => handleSaveNote(msg.text)}
-                      className="inline-flex items-center gap-1 pt-1 font-bold text-[#6D28D9] dark:text-[#D5F45A]"
+                      className="inline-flex items-center gap-1 pt-1 font-bold text-[#1D4ED8] dark:text-[#FACC15]"
                     >
                       <BookmarkPlus className="h-3.5 w-3.5" />
                       Save note
@@ -212,11 +212,11 @@ export function AiTutorDrawer() {
           ))}
 
           {loading && (
-            <div className="glass-card mr-8 animate-pulse rounded-2xl p-4 text-sm opacity-65">Thinking...</div>
+            <div className="glass-card mr-8 animate-pulse rounded-2xl p-4 text-sm opacity-70">Thinking...</div>
           )}
 
-          {error && <p className="text-sm text-rose-500">{error}</p>}
-          {savedNotice && <p className="text-sm text-emerald-600 dark:text-emerald-400">{savedNotice}</p>}
+          {error && <p className="text-sm text-[#DC2626] dark:text-[#F87171]">{error}</p>}
+          {savedNotice && <p className="text-sm text-[#15803D] dark:text-[#4ADE80]">{savedNotice}</p>}
         </div>
 
         <form
@@ -224,7 +224,7 @@ export function AiTutorDrawer() {
             e.preventDefault()
             void sendQuestion(input, 'ask')
           }}
-          className="flex items-center gap-2 border-t border-black/10 p-3.5 dark:border-white/10"
+          className="flex items-center gap-2 border-t border-[#D6CFC0] p-3.5 dark:border-[#2F323C]"
         >
           <input
             type="text"
@@ -237,7 +237,7 @@ export function AiTutorDrawer() {
             type="submit"
             disabled={!input.trim() || loading}
             aria-label="Send"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#D5F45A] text-[#111115] disabled:opacity-40"
+            className="btn-highlighter flex h-11 w-11 items-center justify-center rounded-full disabled:opacity-40"
           >
             <Send className="h-4 w-4" />
           </button>

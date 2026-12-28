@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useTheme } from '../../context/ThemeContext'
+import { SpiralBinding } from '../layout/SpiralBinding'
 
 export function SplashScreen({ onDone }: { onDone: () => void }) {
-  const { dark } = useTheme()
   const [fading, setFading] = useState(false)
 
   useEffect(() => {
@@ -16,32 +15,31 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center transition-opacity duration-300 ${
-        dark ? 'bg-[#07060A]' : 'bg-[#EAE4F5]'
-      } ${fading ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#121211] transition-opacity duration-300 ${
+        fading ? 'pointer-events-none opacity-0' : 'opacity-100'
+      }`}
     >
-      <div
-        className={`flex h-full w-full max-w-[430px] flex-col items-center justify-center px-8 text-center ${
-          dark ? 'aura-bg text-white' : 'aura-bg-light text-[#141218]'
-        }`}
-      >
-        <div
-          className={`relative mb-6 flex h-24 w-24 items-center justify-center rounded-[30px] border shadow-[0_0_60px_rgba(207,168,250,0.4)] backdrop-blur-2xl ${
-            dark ? 'border-white/20 bg-white/10' : 'border-[#D7CFE8] bg-white'
-          }`}
-        >
-          <img src="/icon.svg" alt="Curio" className="h-16 w-16 rounded-2xl" />
-        </div>
+      <div className="notebook-paper relative flex h-full w-full max-w-[430px] flex-col border-x border-[#2A2A27] shadow-[0_0_50px_rgba(0,0,0,0.65)]">
+        <SpiralBinding />
+        <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
+          <div className="glass-card relative mb-6 flex h-24 w-24 items-center justify-center rounded-[26px]">
+            <img src="/icon.svg" alt="Curio" className="h-16 w-16 rounded-2xl" />
+          </div>
 
-        <h1 className="bg-gradient-to-r from-[#7E3AF2] via-[#EC4899] to-[#84CC16] bg-clip-text text-[42px] font-extrabold tracking-tight text-transparent dark:from-white dark:via-[#CFA8FA] dark:to-[#D5F45A]">
-          Curio
-        </h1>
-        <p className="text-muted mt-2 text-base font-semibold">
-          Explore things that interest you.
-        </p>
+          <span className="mb-2 rounded-full border border-[#D6CFC0] bg-[#FACC15]/30 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-widest dark:border-[#2F323C] dark:bg-[#FACC15]/20 dark:text-[#FACC15]">
+            Dot Notebook • Vol. 01
+          </span>
 
-        <div className="mt-10 h-1.5 w-28 overflow-hidden rounded-full bg-black/10 dark:bg-white/15">
-          <div className="h-full w-2/3 animate-pulse rounded-full bg-gradient-to-r from-[#7E3AF2] to-[#D5F45A]" />
+          <h1 className="text-[44px] font-extrabold tracking-tight">
+            Curio<span className="text-[#1D4ED8] dark:text-[#FACC15]">.</span>
+          </h1>
+          <p className="text-muted mt-1.5 font-serif text-xl italic">
+            Explore things that interest you.
+          </p>
+
+          <div className="mt-10 h-1.5 w-32 overflow-hidden rounded-full bg-[#D6CFC0] dark:bg-[#2F323C]">
+            <div className="h-full w-2/3 animate-pulse rounded-full bg-[#FACC15]" />
+          </div>
         </div>
       </div>
     </div>

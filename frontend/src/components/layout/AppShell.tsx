@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { Bookmark, Compass, Download, Timer, User, Users, X } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { OfflineBanner } from '../common/States'
+import { SpiralBinding } from './SpiralBinding'
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
@@ -58,26 +59,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const visibleNav = PRIMARY_NAV_ITEMS.filter((item) => item.enabled)
 
   return (
-    <div className={`min-h-screen w-full ${dark ? 'bg-[#07060A]' : 'bg-[#EAE6F3]'}`}>
-      {/* Mobile-first Pixel 7 optimized frame (412px native, centered up to 430px on larger screens) */}
+    <div className="min-h-screen w-full bg-[#121211]">
+      {/* Mobile-first Pixel 7 optimized Dot Notebook frame (412px native, centered up to 430px) */}
       <div
-        className={`relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col overflow-x-hidden shadow-2xl ${
-          dark ? 'aura-bg text-white' : 'aura-bg-light text-[#141218]'
+        className={`notebook-paper relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col overflow-x-hidden shadow-[0_0_50px_rgba(0,0,0,0.65)] ${
+          dark ? 'border-x border-[#262830]' : 'border-x border-[#2A2A27]'
         }`}
       >
+        <SpiralBinding />
         <OfflineBanner online={online} />
 
         {installPrompt && !dismissInstall && (
-          <div className="glass-card mx-4 mt-3 flex items-center justify-between gap-2 rounded-2xl border-[#D5F45A]/50 px-3.5 py-2.5 text-xs">
+          <div className="glass-card mx-4 mt-2 flex items-center justify-between gap-2 rounded-2xl border-[#FACC15] px-3.5 py-2.5 text-xs">
             <div className="flex items-center gap-2">
               <img src="/icon.svg" alt="Curio" className="h-6 w-6 rounded-lg" />
-              <span className="font-bold">Install Curio app</span>
+              <span className="font-bold">Install Curio notebook</span>
             </div>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => void handleInstallClick()}
-                className="inline-flex items-center gap-1 rounded-full bg-[#D5F45A] px-3 py-1 font-extrabold text-[#111115]"
+                className="btn-highlighter inline-flex items-center gap-1 rounded-full px-3 py-1 font-extrabold"
               >
                 <Download className="h-3 w-3" /> Install
               </button>
@@ -85,7 +87,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setDismissInstall(true)}
                 aria-label="Dismiss install banner"
-                className="p-1 opacity-55"
+                className="p-1 opacity-55 hover:opacity-100"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -93,18 +95,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
-        <main className="flex-1 px-4 pb-28 pt-4">{children}</main>
+        <main className="flex-1 px-4 pb-28 pt-2">{children}</main>
 
-        {/* Floating Frosted Glass Pill Bottom Navigation */}
+        {/* Floating Stationery Pill Bottom Navigation */}
         <nav
           aria-label="Primary mobile navigation"
           className="fixed bottom-4 left-1/2 z-30 w-[calc(100%-2rem)] max-w-[398px] -translate-x-1/2"
         >
           <div
-            className={`flex items-center justify-between rounded-full border p-1.5 backdrop-blur-2xl ${
+            className={`flex items-center justify-between rounded-full border p-1.5 backdrop-blur-xl ${
               dark
-                ? 'border-white/15 bg-[#1B1922]/85 shadow-[0_12px_40px_rgba(0,0,0,0.65)]'
-                : 'border-black/10 bg-white/90 shadow-[0_12px_36px_rgba(20,18,24,0.14)]'
+                ? 'border-[#2F323C] bg-[#1D1F24]/95 shadow-[0_12px_36px_rgba(0,0,0,0.65)]'
+                : 'border-[#D6CFC0] bg-[#FFFEFA]/95 shadow-[0_8px_28px_rgba(18,18,17,0.18)]'
             }`}
           >
             {visibleNav.map((item) => {
@@ -118,10 +120,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className={({ isActive }) =>
                     `flex h-12 w-12 items-center justify-center rounded-full transition-all duration-200 ${
                       isActive
-                        ? 'bg-[#D5F45A] text-[#111115] shadow-md scale-105'
+                        ? 'scale-105 border border-[#141413]/20 bg-[#FACC15] text-[#141413] shadow-sm'
                         : dark
-                        ? 'text-white/75 hover:bg-white/10 hover:text-white'
-                        : 'text-[#524C61] hover:bg-black/5 hover:text-[#141218]'
+                        ? 'text-[#A8A49B] hover:bg-white/10 hover:text-[#F5F2EA]'
+                        : 'text-[#545149] hover:bg-black/5 hover:text-[#141413]'
                     }`
                   }
                 >

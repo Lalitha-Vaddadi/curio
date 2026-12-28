@@ -203,7 +203,7 @@ export function DiscoverPage() {
   return (
     <div className="space-y-5 pt-1">
       {toast && (
-        <div className="fixed left-1/2 top-5 z-[70] -translate-x-1/2 rounded-full bg-[#D5F45A] px-4 py-2 text-xs font-extrabold text-[#111115] shadow-lg">
+        <div className="btn-highlighter fixed left-1/2 top-5 z-[70] -translate-x-1/2 rounded-full px-4 py-2 text-xs font-extrabold shadow-lg">
           {toast}
         </div>
       )}
@@ -211,10 +211,10 @@ export function DiscoverPage() {
       {/* Top Brand Header: Curio + Subtitle */}
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <img src="/icon.svg" alt="Curio" className="h-10 w-10 rounded-xl shadow" />
+          <img src="/icon.svg" alt="Curio" className="h-10 w-10 rounded-xl border border-[#D6CFC0] shadow-sm dark:border-[#2F323C]" />
           <div>
             <span className="block text-xl font-extrabold leading-none tracking-tight">Curio</span>
-            <span className="text-muted mt-0.5 block text-[11px] font-medium">
+            <span className="text-muted mt-0.5 block font-serif text-[13px] italic">
               Explore things that interest you.
             </span>
           </div>
@@ -225,7 +225,7 @@ export function DiscoverPage() {
             type="button"
             onClick={() => setCreateOpen(true)}
             aria-label="Create reel"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D5F45A] text-[#111115] shadow"
+            className="btn-highlighter flex h-10 w-10 items-center justify-center rounded-full"
           >
             <Plus className="h-5 w-5" />
           </button>
@@ -241,7 +241,7 @@ export function DiscoverPage() {
             type="button"
             onClick={() => openTutor()}
             aria-label="AI Tutor"
-            className="icon-btn text-[#6D28D9] dark:text-[#CFA8FA]"
+            className="icon-btn text-[#1D4ED8] dark:text-[#60A5FA]"
           >
             <Sparkles className="h-4 w-4" />
           </button>
@@ -249,7 +249,7 @@ export function DiscoverPage() {
             type="button"
             onClick={() => navigate('/profile')}
             aria-label="Profile"
-            className="h-10 w-10 overflow-hidden rounded-full border border-black/15 dark:border-white/25"
+            className="h-10 w-10 overflow-hidden rounded-full border-[1.5px] border-[#D6CFC0] dark:border-[#2F323C]"
           >
             <img
               src={user?.avatar_url || 'https://api.dicebear.com/9.x/initials/svg?seed=LF'}
@@ -287,7 +287,7 @@ export function DiscoverPage() {
           </button>
           <button
             type="submit"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-[#D5F45A] px-3.5 py-1 text-xs font-extrabold text-[#111115]"
+            className="btn-highlighter absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full px-3.5 py-1 text-xs font-extrabold"
           >
             {searching ? '...' : 'Go'}
           </button>
@@ -297,7 +297,7 @@ export function DiscoverPage() {
       {/* Stories / Creators Row */}
       {!searchResults && creators.length > 0 && (
         <section className="space-y-2.5">
-          <p className="text-xs font-bold opacity-60">Your Creators</p>
+          <p className="text-muted font-mono text-[11px] font-bold uppercase tracking-wider">Your Creators</p>
           <div className="no-scrollbar flex gap-3.5 overflow-x-auto pb-1">
             {creators.map((cr) => (
               <button
@@ -306,15 +306,15 @@ export function DiscoverPage() {
                 onClick={() => navigate(`/creators/${cr.username}`)}
                 className="flex shrink-0 flex-col items-center gap-1.5"
               >
-                <div className="relative rounded-full bg-gradient-to-tr from-[#D5F45A] to-[#CFA8FA] p-[2.5px]">
+                <div className="relative rounded-full bg-gradient-to-tr from-[#FACC15] via-[#EA580C] to-[#1D4ED8] p-[2.5px]">
                   <img
                     src={cr.avatar_url}
                     alt={cr.display_name}
-                    className="h-14 w-14 rounded-full border-2 border-white object-cover dark:border-[#0B0A0F]"
+                    className="h-14 w-14 rounded-full border-2 border-[#FAF7F0] object-cover dark:border-[#141517]"
                   />
-                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#D5F45A] dark:border-[#0B0A0F]" />
+                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#FAF7F0] bg-[#15803D] dark:border-[#141517] dark:bg-[#4ADE80]" />
                 </div>
-                <span className="max-w-[60px] truncate text-[11px] font-semibold opacity-80">
+                <span className="max-w-[60px] truncate text-[11px] font-semibold opacity-85">
                   {cr.display_name.split(' ')[0]}
                 </span>
               </button>
@@ -341,7 +341,7 @@ export function DiscoverPage() {
                   setSelectedCategory('all')
                 }}
                 className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold ${
-                  active ? 'bg-[#D5F45A] text-[#111115] shadow-sm' : 'pill-muted'
+                  active ? 'btn-highlighter' : 'pill-muted'
                 }`}
               >
                 {t.label}
@@ -356,7 +356,7 @@ export function DiscoverPage() {
                 type="button"
                 onClick={() => setSelectedCategory(active ? 'all' : cat.slug)}
                 className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold ${
-                  active ? 'bg-[#D5F45A] text-[#111115] shadow-sm' : 'pill-muted'
+                  active ? 'btn-highlighter' : 'pill-muted'
                 }`}
               >
                 {shortCategoryName(cat.name)}
@@ -374,7 +374,7 @@ export function DiscoverPage() {
             <button
               type="button"
               onClick={() => setSearchResults(null)}
-              className="text-xs font-bold text-[#6D28D9] dark:text-[#D5F45A]"
+              className="text-xs font-bold text-[#1D4ED8] dark:text-[#FACC15]"
             >
               Back
             </button>
@@ -383,12 +383,12 @@ export function DiscoverPage() {
             <EmptyState
               icon={<Search className="h-6 w-6" />}
               title="No matching reels"
-              description="Ask AI Tutor about this topic."
+              description="Ask Study Tutor about this topic."
               action={
                 <button
                   type="button"
                   onClick={() => openTutor({ initialPrompt: searchResults.query })}
-                  className="rounded-full bg-[#D5F45A] px-5 py-2.5 text-sm font-bold text-[#111115]"
+                  className="btn-highlighter rounded-full px-5 py-2.5 text-sm font-bold"
                 >
                   Ask AI
                 </button>
@@ -401,7 +401,7 @@ export function DiscoverPage() {
                   key={lesson.id}
                   type="button"
                   onClick={() => setReelOpenLessonId(lesson.id)}
-                  className="relative aspect-[3/4] overflow-hidden rounded-[24px] bg-black text-left text-white"
+                  className="relative aspect-[3/4] overflow-hidden rounded-[22px] border border-[#D6CFC0] bg-[#141517] text-left text-white shadow-md dark:border-[#2F323C]"
                 >
                   <ReelVideoCanvas lesson={lesson} active={false} compact />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/35" />
@@ -432,7 +432,7 @@ export function DiscoverPage() {
                 setMode('for_you')
                 setSelectedCategory('all')
               }}
-              className="rounded-full bg-[#D5F45A] px-5 py-2.5 text-sm font-bold text-[#111115]"
+              className="btn-highlighter rounded-full px-5 py-2.5 text-sm font-bold"
             >
               Show All
             </button>
@@ -440,48 +440,48 @@ export function DiscoverPage() {
         />
       ) : (
         <>
-          {/* "Reels on Now" 2-up Horizontal Portrait Reel Cards (Image 2 Left Screen) */}
+          {/* "Reels on Now" 2-up Horizontal Portrait Reel Cards */}
           <section className="space-y-3">
-            <h2 className="text-base font-bold opacity-85">Reels on Now</h2>
+            <h2 className="text-base font-bold">
+              <span className="highlighter-mark">Reels on Now</span>
+            </h2>
             <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1">
               {liveReels.map((lesson) => (
                 <div
                   key={`live-${lesson.id}`}
                   onClick={() => setReelOpenLessonId(lesson.id)}
-                  className="relative aspect-[3/4.1] w-[62%] shrink-0 cursor-pointer snap-start overflow-hidden rounded-[26px] border border-black/10 bg-black text-white shadow-xl dark:border-white/15"
+                  className="relative aspect-[3/4.1] w-[62%] shrink-0 cursor-pointer snap-start overflow-hidden rounded-[24px] border-[1.5px] border-[#141413]/20 bg-[#141517] text-white shadow-lg dark:border-[#2F323C]"
                 >
                   <ReelVideoCanvas lesson={lesson} active compact />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-black/50" />
 
-                  {/* Creator Top Pill */}
                   <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-1.5">
                     <div className="flex min-w-0 items-center gap-1.5">
                       <img
                         src={lesson.creator.avatar_url}
                         alt={lesson.creator.display_name}
-                        className="h-7 w-7 rounded-full border border-white/40"
+                        className="h-7 w-7 rounded-full border border-white/45"
                       />
                       <span className="truncate text-xs font-bold">{lesson.creator.display_name}</span>
                     </div>
                   </div>
 
-                  {/* Bottom Title + Live Stats (Likes, Views, Comments) */}
                   <div className="absolute bottom-3 left-3 right-3 space-y-2">
                     <h3 className="line-clamp-2 text-base font-extrabold uppercase leading-tight tracking-tight">
                       {lesson.title}
                     </h3>
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-                      <span className="rounded-full bg-[#FF5E3A] px-2 py-0.5 text-white">REEL</span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-black/50 px-2 py-0.5 backdrop-blur">
-                        <Eye className="h-3 w-3 text-[#D5F45A]" />
+                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-bold">
+                      <span className="rounded-full bg-[#DC2626] px-2 py-0.5 text-white">REEL</span>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 backdrop-blur">
+                        <Eye className="h-3 w-3 text-[#FACC15]" />
                         {formatCompactCount(lesson.view_count)}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-black/50 px-2 py-0.5 backdrop-blur">
-                        <Heart className="h-3 w-3 text-rose-400" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 backdrop-blur">
+                        <Heart className="h-3 w-3 text-[#F87171]" />
                         {formatCompactCount(lesson.like_count)}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-black/50 px-2 py-0.5 backdrop-blur">
-                        <MessageCircle className="h-3 w-3 text-[#CFA8FA]" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 backdrop-blur">
+                        <MessageCircle className="h-3 w-3 text-[#60A5FA]" />
                         {formatCompactCount(lesson.comment_count)}
                       </span>
                     </div>
@@ -491,9 +491,9 @@ export function DiscoverPage() {
             </div>
           </section>
 
-          {/* Scrollable Instagram Feed Grid */}
+          {/* Scrollable Notebook Feed Grid */}
           <section className="space-y-3">
-            <h2 className="text-base font-bold opacity-85">Popular Posts</h2>
+            <h2 className="text-base font-bold">Popular Posts</h2>
 
             <div className="grid grid-cols-2 gap-3">
               {allLessons.map((lesson) => {
@@ -501,18 +501,18 @@ export function DiscoverPage() {
                   <div
                     key={lesson.id}
                     onClick={() => setReelOpenLessonId(lesson.id)}
-                    className="relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[22px] border border-black/10 bg-black text-white shadow-lg dark:border-white/10"
+                    className="relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[20px] border-[1.5px] border-[#D6CFC0] bg-[#141517] text-white shadow-md dark:border-[#2F323C]"
                   >
                     <ReelVideoCanvas lesson={lesson} active={false} compact />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/35" />
 
-                    <div className="absolute left-2.5 top-2.5 rounded-full bg-[#2B7FFF] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
+                    <div className="absolute left-2.5 top-2.5 rounded-full bg-[#1D4ED8] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-white">
                       {shortCategoryName(lesson.category_name)}
                     </div>
 
                     <div className="absolute bottom-2.5 left-2.5 right-2.5 space-y-1.5">
                       <p className="line-clamp-2 text-sm font-extrabold leading-tight">{lesson.title}</p>
-                      <div className="flex items-center gap-2 text-[11px] font-bold text-white/80">
+                      <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-white/85">
                         <span className="inline-flex items-center gap-0.5">
                           <Eye className="h-3 w-3" />
                           {formatCompactCount(lesson.view_count)}
@@ -546,7 +546,7 @@ export function DiscoverPage() {
         </>
       )}
 
-      {/* Full-Screen Instagram Reels Scroller + Hold & Slide Up Gesture */}
+      {/* Full-Screen Reels Scroller + Hold & Slide Up Gesture */}
       <ReelPlayerOverlay
         lessons={allLessons}
         initialLessonId={reelOpenLessonId}
@@ -567,7 +567,6 @@ export function DiscoverPage() {
         }
       />
 
-      {/* Lesson Description & Concepts Page (Your 3rd Uploaded Image) */}
       <LessonDetailModal
         lesson={detailLesson}
         onClose={() => setDetailLesson(null)}
@@ -591,7 +590,6 @@ export function DiscoverPage() {
         }}
       />
 
-      {/* Comments Drawer */}
       <CommentsSheet
         lessonId={commentsLesson?.id || null}
         onClose={() => setCommentsLesson(null)}
@@ -605,7 +603,6 @@ export function DiscoverPage() {
         }}
       />
 
-      {/* Save Sheet */}
       <SaveSheet
         lesson={saveTarget?.lesson || null}
         initialConcept={saveTarget?.concept || null}
@@ -627,7 +624,6 @@ export function DiscoverPage() {
         }}
       />
 
-      {/* Create Post / Reel Modal */}
       <CreatePostModal
         open={createOpen}
         onClose={() => setCreateOpen(false)}

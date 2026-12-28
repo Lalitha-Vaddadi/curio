@@ -74,15 +74,13 @@ export function ReelPlayerOverlay({
       }
     }
 
-    // Shuffle quiz pool once per reel-open session
     const shuffledQuizzes = [...quizPool].sort(() => Math.random() - 0.5)
 
-    // Order lessons starting from the clicked reel so scrolling downward continues smoothly
     const startIdx = Math.max(0, lessons.findIndex((l) => l.id === initialLessonId))
     const orderedLessons = [...lessons.slice(startIdx), ...lessons.slice(0, startIdx)]
 
     const slides: ReelSlide[] = []
-    let nextQuizAt = 2 + Math.floor(Math.random() * 2) // trigger after 2 or 3 reels
+    let nextQuizAt = 2 + Math.floor(Math.random() * 2)
     let qIdx = 0
 
     orderedLessons.forEach((lesson, idx) => {
@@ -97,17 +95,15 @@ export function ReelPlayerOverlay({
           sourceLessonTitle: picked.lessonTitle,
         })
         qIdx += 1
-        nextQuizAt += 3 + Math.floor(Math.random() * 2) // next quiz after 3-4 more reels
+        nextQuizAt += 3 + Math.floor(Math.random() * 2)
       }
     })
 
     return slides
   }, [initialLessonId, lessons.length])
 
-  // Sync live lesson state (likes/comments/views/follows) into memoized slides
   const lessonMap = useMemo(() => new Map(lessons.map((l) => [l.id, l])), [lessons])
 
-  // Reset scroll to top (clicked reel) on open
   useEffect(() => {
     if (!initialLessonId) return
     setActiveId(initialLessonId)
@@ -116,7 +112,6 @@ export function ReelPlayerOverlay({
     }
   }, [initialLessonId])
 
-  // Track active slide & increment views for lessons
   useEffect(() => {
     if (!initialLessonId || !containerRef.current) return
     const observer = new IntersectionObserver(
@@ -135,7 +130,6 @@ export function ReelPlayerOverlay({
                   .catch(() => {})
               }
             } else {
-              // Quiz slide is visible -> pause background video canvas
               setActiveId(null)
             }
           }
@@ -202,19 +196,19 @@ export function ReelPlayerOverlay({
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex justify-center bg-black">
-      <div className="relative h-full w-full max-w-[430px] bg-black text-white">
+    <div className="fixed inset-0 z-40 flex justify-center bg-[#121211]">
+      <div className="relative h-full w-full max-w-[430px] bg-[#121211] text-white">
         {/* Top Floating Back + Reels Label */}
         <div className="pointer-events-none fixed top-4 z-30 flex w-full max-w-[430px] items-center justify-between px-4">
           <button
             type="button"
             onClick={onClose}
             aria-label="Close reels"
-            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-xl"
+            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-xl"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <span className="rounded-full bg-black/40 px-3.5 py-1 text-xs font-bold tracking-wide backdrop-blur-md">
+          <span className="rounded-full border border-white/15 bg-black/45 px-3.5 py-1 font-mono text-xs font-bold tracking-wide backdrop-blur-md">
             Reels
           </span>
           <div className="w-11" />
@@ -223,7 +217,7 @@ export function ReelPlayerOverlay({
         {/* Hold-to-slide-up Visual Feedback Banner */}
         {holdArmed && (
           <div
-            className="pointer-events-none fixed left-1/2 top-16 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#D5F45A] px-4 py-1.5 text-xs font-extrabold text-[#111115] shadow-xl transition-transform"
+            className="pointer-events-none fixed left-1/2 top-16 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-[#141413]/20 bg-[#FACC15] px-4 py-1.5 text-xs font-extrabold text-[#141413] shadow-xl transition-transform"
             style={{ transform: `translate(-50%, ${Math.max(-24, slideDelta * 0.4)}px)` }}
           >
             <ChevronUp className="h-4 w-4 animate-bounce" />
@@ -231,7 +225,7 @@ export function ReelPlayerOverlay({
           </div>
         )}
 
-        {/* Vertical Instagram Snap Scroll Feed (Reels + Auto-Triggered Quizzes) */}
+        {/* Vertical Snap Scroll Feed (Reels + Auto-Triggered Quizzes) */}
         <div
           ref={containerRef}
           className={`h-full w-full snap-y snap-mandatory ${holdArmed ? 'overflow-hidden' : 'overflow-y-scroll'} no-scrollbar`}
@@ -244,7 +238,7 @@ export function ReelPlayerOverlay({
                   ref={(el) => {
                     itemRefs.current[slide.key] = el
                   }}
-                  className="aura-bg relative flex h-full w-full shrink-0 snap-start flex-col justify-center px-4 pb-16 pt-16"
+                  className="notebook-paper relative flex h-full w-full shrink-0 snap-start flex-col justify-center px-4 pb-16 pt-16"
                 >
                   <div className="max-h-full overflow-y-auto no-scrollbar">
                     <KnowledgeCheckCard
@@ -257,7 +251,7 @@ export function ReelPlayerOverlay({
                     <button
                       type="button"
                       onClick={() => scrollToNextSlide(slideIdx)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white backdrop-blur-md"
+                      className="pill-muted inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold"
                     >
                       <ChevronDown className="h-4 w-4" />
                       Continue Reels
@@ -284,20 +278,19 @@ export function ReelPlayerOverlay({
               >
                 <ReelVideoCanvas lesson={lesson} active={isActive} />
 
-                {/* Bottom Gradient Scrim */}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
 
-                {/* Right Vertical Instagram Action Rail */}
+                {/* Right Vertical Action Rail */}
                 <div className="absolute bottom-8 right-3 z-20 flex flex-col items-center gap-4">
                   <button
                     type="button"
                     onClick={() => void onToggleLike(lesson.id)}
                     className="flex flex-col items-center gap-1"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-black/40 backdrop-blur-md">
-                      <Heart className={`h-6 w-6 ${lesson.is_liked ? 'fill-rose-500 text-rose-500' : 'text-white'}`} />
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
+                      <Heart className={`h-6 w-6 ${lesson.is_liked ? 'fill-[#DC2626] text-[#DC2626]' : 'text-white'}`} />
                     </div>
-                    <span className="text-xs font-bold">{formatCompactCount(lesson.like_count)}</span>
+                    <span className="font-mono text-xs font-bold">{formatCompactCount(lesson.like_count)}</span>
                   </button>
 
                   <button
@@ -305,10 +298,10 @@ export function ReelPlayerOverlay({
                     onClick={() => onOpenComments(lesson)}
                     className="flex flex-col items-center gap-1"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-black/40 backdrop-blur-md">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
                       <MessageCircle className="h-6 w-6 text-white" />
                     </div>
-                    <span className="text-xs font-bold">{formatCompactCount(lesson.comment_count)}</span>
+                    <span className="font-mono text-xs font-bold">{formatCompactCount(lesson.comment_count)}</span>
                   </button>
 
                   <button
@@ -316,10 +309,10 @@ export function ReelPlayerOverlay({
                     onClick={() => onOpenSave(lesson)}
                     className="flex flex-col items-center gap-1"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-black/40 backdrop-blur-md">
-                      <Bookmark className={`h-6 w-6 ${lesson.is_saved ? 'fill-[#D5F45A] text-[#D5F45A]' : 'text-white'}`} />
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
+                      <Bookmark className={`h-6 w-6 ${lesson.is_saved ? 'fill-[#FACC15] text-[#FACC15]' : 'text-white'}`} />
                     </div>
-                    <span className="text-xs font-bold">{formatCompactCount(lesson.save_count)}</span>
+                    <span className="font-mono text-xs font-bold">{formatCompactCount(lesson.save_count)}</span>
                   </button>
 
                   <button
@@ -327,10 +320,10 @@ export function ReelPlayerOverlay({
                     onClick={() => void onShare(lesson.id)}
                     className="flex flex-col items-center gap-1"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-black/40 backdrop-blur-md">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
                       <Share2 className="h-5 w-5 text-white" />
                     </div>
-                    <span className="text-xs font-bold">{formatCompactCount(lesson.share_count)}</span>
+                    <span className="font-mono text-xs font-bold">{formatCompactCount(lesson.share_count)}</span>
                   </button>
 
                   <button
@@ -338,10 +331,10 @@ export function ReelPlayerOverlay({
                     onClick={() => onAskTutor(lesson)}
                     className="flex flex-col items-center gap-1"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#CFA8FA] text-[#140F1C] shadow-lg">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-lg">
                       <Sparkles className="h-5 w-5" />
                     </div>
-                    <span className="text-[11px] font-bold text-[#CFA8FA]">Ask AI</span>
+                    <span className="text-[11px] font-bold text-[#93C5FD]">Ask AI</span>
                   </button>
                 </div>
 
@@ -366,7 +359,7 @@ export function ReelPlayerOverlay({
                       className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
                         lesson.creator.is_following
                           ? 'bg-white/20 text-white'
-                          : 'bg-[#D5F45A] text-[#111115]'
+                          : 'bg-[#FACC15] text-[#141413]'
                       }`}
                     >
                       {lesson.creator.is_following ? (
@@ -381,11 +374,11 @@ export function ReelPlayerOverlay({
                     </button>
                   </div>
 
-                  <h2 className="text-lg font-extrabold leading-snug line-clamp-2">{lesson.title}</h2>
+                  <h2 className="line-clamp-2 text-lg font-extrabold leading-snug">{lesson.title}</h2>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-xs font-semibold backdrop-blur-md">
-                      <Eye className="h-3.5 w-3.5 text-[#D5F45A]" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 font-mono text-xs font-semibold backdrop-blur-md">
+                      <Eye className="h-3.5 w-3.5 text-[#FACC15]" />
                       {formatCompactCount(lesson.view_count)} views
                     </span>
 

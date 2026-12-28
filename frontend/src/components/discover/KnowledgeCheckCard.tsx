@@ -40,19 +40,21 @@ export function KnowledgeCheckCard({
   }
 
   return (
-    <section className="rounded-[28px] border border-[#CFA8FA]/40 bg-gradient-to-br from-[#2B1F3D]/95 to-[#15131C]/95 p-5 text-white shadow-lg backdrop-blur-xl">
+    <section className="glass-card rounded-[24px] p-5">
       <div className="mb-4 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#D5F45A] text-[#111115]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#141413]/15 bg-[#FACC15] text-[#141413]">
             <HelpCircle className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#CFA8FA]">Quick Check</p>
-            <h3 className="text-base font-bold text-white">{quiz.title}</h3>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA]">
+              Quick Check
+            </p>
+            <h3 className="text-base font-bold">{quiz.title}</h3>
           </div>
         </div>
         {result && (
-          <span className="rounded-full bg-[#D5F45A] px-3 py-1 text-xs font-extrabold text-[#111115]">
+          <span className="rounded-full border border-[#141413]/15 bg-[#FACC15] px-3 py-1 font-mono text-xs font-extrabold text-[#141413]">
             {result.correct_count}/{result.total_count}
           </span>
         )}
@@ -62,22 +64,30 @@ export function KnowledgeCheckCard({
         {quiz.questions.map((q, idx) => {
           const fb = result?.feedback.find((f) => f.question_id === q.id)
           return (
-            <div key={q.id} className="rounded-2xl bg-white/[0.06] p-4">
-              <p className="text-base font-semibold leading-snug text-white">
-                {idx + 1}. {q.prompt}
+            <div
+              key={q.id}
+              className="rounded-2xl border border-[#D6CFC0] bg-[#FAF7F0] p-4 dark:border-[#2F323C] dark:bg-[#141517]"
+            >
+              <p className="text-base font-semibold leading-snug">
+                <span className="font-mono text-sm opacity-60">{idx + 1}. </span>
+                {q.prompt}
               </p>
               <div className="mt-3 space-y-2">
                 {q.options.map((opt) => {
                   const selected = answers[q.id] === opt
-                  let optStyle = 'border-white/10 bg-white/[0.04] text-white/90 hover:border-white/30'
+                  let optStyle =
+                    'border-[#D6CFC0] bg-white hover:border-[#141413] dark:border-[#2F323C] dark:bg-[#1D1F24] dark:hover:border-white/40'
                   if (fb) {
                     if (opt === fb.correct_answer) {
-                      optStyle = 'border-emerald-400 bg-emerald-500/20 text-emerald-100'
+                      optStyle =
+                        'border-[#15803D] bg-[#15803D]/12 text-[#14532D] dark:border-[#4ADE80] dark:bg-[#15803D]/25 dark:text-[#DCFCE7]'
                     } else if (selected && !fb.is_correct) {
-                      optStyle = 'border-rose-400 bg-rose-500/20 text-rose-100'
+                      optStyle =
+                        'border-[#DC2626] bg-[#DC2626]/12 text-[#7F1D1D] dark:border-[#F87171] dark:bg-[#DC2626]/25 dark:text-[#FEE2E2]'
                     }
                   } else if (selected) {
-                    optStyle = 'border-[#D5F45A] bg-[#D5F45A]/15 text-[#D5F45A]'
+                    optStyle =
+                      'border-[#141413] bg-[#FACC15]/25 font-bold dark:border-[#FACC15] dark:bg-[#FACC15]/20 dark:text-[#FDE047]'
                   }
 
                   return (
@@ -86,14 +96,14 @@ export function KnowledgeCheckCard({
                       type="button"
                       disabled={Boolean(result)}
                       onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt }))}
-                      className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition ${optStyle}`}
+                      className={`flex w-full items-center justify-between gap-2 rounded-xl border-[1.5px] px-3.5 py-2.5 text-left text-sm font-medium transition ${optStyle}`}
                     >
                       <span>{opt}</span>
                       {fb && opt === fb.correct_answer && (
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D] dark:text-[#4ADE80]" />
                       )}
                       {fb && selected && !fb.is_correct && (
-                        <XCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                        <XCircle className="h-4 w-4 shrink-0 text-[#DC2626] dark:text-[#F87171]" />
                       )}
                     </button>
                   )
@@ -101,7 +111,7 @@ export function KnowledgeCheckCard({
               </div>
 
               {fb && (
-                <div className="mt-3 rounded-xl bg-black/30 p-3 text-sm text-white/85">
+                <div className="mt-3 rounded-xl border border-[#D6CFC0] bg-white p-3 text-sm dark:border-[#2F323C] dark:bg-[#1D1F24]">
                   <p className="font-semibold">{fb.is_correct ? 'Correct!' : fb.explanation}</p>
                   {!fb.is_correct && (
                     <button
@@ -115,7 +125,7 @@ export function KnowledgeCheckCard({
                           initialPrompt: `Why is "${fb.submitted_answer}" incorrect for "${q.prompt}"?`,
                         })
                       }
-                      className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#D5F45A]"
+                      className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8] dark:text-[#FACC15]"
                     >
                       <Sparkles className="h-3.5 w-3.5" />
                       Ask AI why
@@ -128,14 +138,14 @@ export function KnowledgeCheckCard({
         })}
       </div>
 
-      {error && <p className="mt-2 text-sm text-rose-400">{error}</p>}
+      {error && <p className="mt-2 text-sm text-[#DC2626] dark:text-[#F87171]">{error}</p>}
 
       {!result && (
         <button
           type="button"
           disabled={!allAnswered || submitting}
           onClick={handleSubmit}
-          className="mt-4 w-full rounded-full bg-[#D5F45A] py-3 text-sm font-bold text-[#111115] transition hover:brightness-95 disabled:opacity-40"
+          className="btn-highlighter mt-4 w-full rounded-full py-3 text-sm font-bold disabled:opacity-40"
         >
           {submitting ? 'Checking...' : 'Check Answers'}
         </button>

@@ -1,19 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="curioGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#CFA8FA" />
-      <stop offset="50%" stop-color="#F472B6" />
-      <stop offset="100%" stop-color="#D5F45A" />
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="#0B0A0F" />
-  <circle cx="256" cy="256" r="168" fill="url(#curioGrad)" opacity="0.2" />
+  <rect width="512" height="512" rx="112" fill="#121211" />
+  <rect x="60" y="52" width="392" height="408" rx="44" fill="#FAF7F0" stroke="#D6CFC0" stroke-width="6" />
+  <!-- Twin spiral rings on top -->
+  <g fill="#9CA3AF" stroke="#141413" stroke-width="4">
+    <rect x="136" y="28" width="18" height="44" rx="9" />
+    <rect x="206" y="28" width="18" height="44" rx="9" />
+    <rect x="288" y="28" width="18" height="44" rx="9" />
+    <rect x="358" y="28" width="18" height="44" rx="9" />
+  </g>
+  <!-- Subtle dot grid motif -->
+  <g fill="#141413" opacity="0.18">
+    <circle cx="128" cy="144" r="5" />
+    <circle cx="192" cy="144" r="5" />
+    <circle cx="256" cy="144" r="5" />
+    <circle cx="320" cy="144" r="5" />
+    <circle cx="384" cy="144" r="5" />
+    <circle cx="128" cy="368" r="5" />
+    <circle cx="192" cy="368" r="5" />
+    <circle cx="256" cy="368" r="5" />
+    <circle cx="320" cy="368" r="5" />
+    <circle cx="384" cy="368" r="5" />
+  </g>
+  <!-- Fountain-pen ink C -->
   <path
-    d="M322 174c-20-18-45-28-72-28-62 0-110 48-110 110s48 110 110 110c27 0 52-10 72-28"
+    d="M320 184c-18-16-41-25-66-25-56 0-100 44-100 100s44 100 100 100c25 0 48-9 66-25"
     fill="none"
-    stroke="url(#curioGrad)"
-    stroke-width="40"
+    stroke="#141413"
+    stroke-width="38"
     stroke-linecap="round"
   />
-  <circle cx="344" cy="256" r="24" fill="#D5F45A" />
+  <!-- Highlighter yellow dot -->
+  <circle cx="344" cy="259" r="24" fill="#FACC15" stroke="#141413" stroke-width="6" />
 </svg>
