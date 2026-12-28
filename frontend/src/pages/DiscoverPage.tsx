@@ -241,7 +241,7 @@ export function DiscoverPage() {
             type="button"
             onClick={() => openTutor()}
             aria-label="AI Tutor"
-            className="icon-btn text-[#1D4ED8] dark:text-[#60A5FA]"
+            className="icon-btn text-[#4A627A] dark:text-[#B4C5D8]"
           >
             <Sparkles className="h-4 w-4" />
           </button>
@@ -306,13 +306,13 @@ export function DiscoverPage() {
                 onClick={() => navigate(`/creators/${cr.username}`)}
                 className="flex shrink-0 flex-col items-center gap-1.5"
               >
-                <div className="relative rounded-full bg-gradient-to-tr from-[#FACC15] via-[#EA580C] to-[#1D4ED8] p-[2.5px]">
+                <div className="relative rounded-full bg-gradient-to-tr from-[#CAD8B8] to-[#B4C5D8] p-[2px]">
                   <img
                     src={cr.avatar_url}
                     alt={cr.display_name}
-                    className="h-14 w-14 rounded-full border-2 border-[#FAF7F0] object-cover dark:border-[#141517]"
+                    className="h-14 w-14 rounded-full border-2 border-[#FAF8F3] object-cover dark:border-[#141614]"
                   />
-                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#FAF7F0] bg-[#15803D] dark:border-[#141517] dark:bg-[#4ADE80]" />
+                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#FAF8F3] bg-[#6E8B64] dark:border-[#141614] dark:bg-[#9DB892]" />
                 </div>
                 <span className="max-w-[60px] truncate text-[11px] font-semibold opacity-85">
                   {cr.display_name.split(' ')[0]}
@@ -374,7 +374,7 @@ export function DiscoverPage() {
             <button
               type="button"
               onClick={() => setSearchResults(null)}
-              className="text-xs font-bold text-[#1D4ED8] dark:text-[#FACC15]"
+              className="text-xs font-bold text-[#4A627A] dark:text-[#CAD8B8]"
             >
               Back
             </button>
@@ -471,17 +471,17 @@ export function DiscoverPage() {
                       {lesson.title}
                     </h3>
                     <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-bold">
-                      <span className="rounded-full bg-[#DC2626] px-2 py-0.5 text-white">REEL</span>
+                      <span className="rounded-full bg-[#CAD8B8] px-2 py-0.5 text-[#181A17]">REEL</span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 backdrop-blur">
-                        <Eye className="h-3 w-3 text-[#FACC15]" />
+                        <Eye className="h-3 w-3 text-[#CAD8B8]" />
                         {formatCompactCount(lesson.view_count)}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 backdrop-blur">
-                        <Heart className="h-3 w-3 text-[#F87171]" />
+                        <Heart className="h-3 w-3 text-[#DFB0A6]" />
                         {formatCompactCount(lesson.like_count)}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 backdrop-blur">
-                        <MessageCircle className="h-3 w-3 text-[#60A5FA]" />
+                        <MessageCircle className="h-3 w-3 text-[#B4C5D8]" />
                         {formatCompactCount(lesson.comment_count)}
                       </span>
                     </div>
@@ -506,7 +506,7 @@ export function DiscoverPage() {
                     <ReelVideoCanvas lesson={lesson} active={false} compact />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/35" />
 
-                    <div className="absolute left-2.5 top-2.5 rounded-full bg-[#1D4ED8] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-white">
+                    <div className="absolute left-2.5 top-2.5 rounded-full border border-white/20 bg-black/55 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#E5E2D8] backdrop-blur-sm">
                       {shortCategoryName(lesson.category_name)}
                     </div>
 

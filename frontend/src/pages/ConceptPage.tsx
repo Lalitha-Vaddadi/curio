@@ -40,7 +40,7 @@ export function ConceptPage() {
       ) : (
         <>
           <section className="glass-card rounded-[24px] p-5">
-            <span className="pill-muted rounded-full px-3 py-1 font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#60A5FA]">
+            <span className="pill-muted rounded-full px-3 py-1 font-mono text-xs font-bold text-[#4A627A] dark:text-[#B4C5D8]">
               {data.concept.topic_name}
             </span>
             <h1 className="mt-3 text-[28px] font-extrabold leading-tight">{data.concept.title}</h1>
@@ -60,9 +60,9 @@ export function ConceptPage() {
               <button
                 type="button"
                 onClick={() => openTutor({ conceptId: data.concept.id, conceptTitle: data.concept.title })}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#1D4ED8] py-3 text-sm font-bold text-white shadow-sm dark:bg-[#2563EB]"
+                className="pill-muted inline-flex flex-1 items-center justify-center gap-1.5 rounded-full py-3 text-sm font-bold"
               >
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-4 w-4 text-[#5D7253] dark:text-[#CAD8B8]" />
                 Ask AI
               </button>
             </div>

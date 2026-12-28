@@ -174,8 +174,8 @@ export function FocusPage() {
             <div
               className={`flex h-11 w-11 items-center justify-center rounded-full font-mono text-xs font-extrabold ${
                 day.isToday
-                  ? 'border-[2.5px] border-[#141413] bg-[#FACC15] text-[#141413] shadow-[0_2px_0_rgba(20,20,19,0.2)] dark:border-[#FACC15] dark:bg-[#FACC15]/20 dark:text-[#FACC15]'
-                  : 'border-[1.5px] border-[#D6CFC0] bg-[#FFFEFA] text-[#545149] dark:border-[#2F323C] dark:bg-[#1D1F24] dark:text-[#A8A49B]'
+                  ? 'border-[2px] border-[#6E8B64] bg-[#CAD8B8] text-[#181A17] dark:border-[#CAD8B8] dark:bg-[#CAD8B8]/20 dark:text-[#CAD8B8]'
+                  : 'border border-[#DFD9CC] bg-[#FFFFFF] text-[#5C5950] dark:border-[#2C302C] dark:bg-[#1B1D1B] dark:text-[#A3A095]'
               }`}
             >
               {day.isToday ? `${summary?.completed_sessions || 0}/3` : day.dateNum}
@@ -192,13 +192,13 @@ export function FocusPage() {
         /* Active No-Swipe Focus Runner */
         <section className="glass-card space-y-4 rounded-[24px] p-5">
           <div className="flex items-center justify-between">
-            <span className="rounded-full border border-[#141413]/15 bg-[#FACC15] px-3 py-1 font-mono text-xs font-extrabold text-[#141413]">
+            <span className="rounded-full border border-[#AAB996] bg-[#CAD8B8] px-3 py-1 font-mono text-xs font-extrabold text-[#181A17]">
               {activeSession.duration_target_minutes}m No-Swipe
             </span>
             <button
               type="button"
               onClick={() => setConfirmExit(true)}
-              className="text-muted text-xs font-bold hover:text-[#DC2626] dark:hover:text-[#F87171]"
+              className="text-muted text-xs font-bold hover:text-[#9B5546] dark:hover:text-[#DFB0A6]"
             >
               Exit
             </button>
@@ -210,17 +210,17 @@ export function FocusPage() {
                 key={it.id}
                 className={`h-1.5 flex-1 rounded-full ${
                   it.completion_status === 'completed'
-                    ? 'bg-[#15803D] dark:bg-[#4ADE80]'
+                    ? 'bg-[#6E8B64] dark:bg-[#9DB892]'
                     : it.id === currentItem.id
-                    ? 'bg-[#FACC15]'
-                    : 'bg-[#D6CFC0] dark:bg-[#2F323C]'
+                    ? 'bg-[#CAD8B8]'
+                    : 'bg-[#DFD9CC] dark:bg-[#2C302C]'
                 }`}
               />
             ))}
           </div>
 
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#4A627A] dark:text-[#B4C5D8]">
               Lesson {currentItem.position + 1} / {activeSession.items.length}
             </p>
             <h2 className="mt-1 text-2xl font-bold leading-tight">{currentItem.lesson.title}</h2>
@@ -275,28 +275,28 @@ export function FocusPage() {
             <h2 className="text-xl font-bold">
               Schedule <span className="text-muted ml-1 font-serif text-base font-normal italic">Today</span>
             </h2>
-            <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#FACC15]">
+            <span className="font-mono text-xs font-bold text-[#5D7253] dark:text-[#CAD8B8]">
               {summary?.total_focused_minutes || 0} min total
             </span>
           </div>
 
           <div
             onClick={() => setShowPicker(true)}
-            className="relative cursor-pointer overflow-hidden rounded-[24px] border-[1.5px] border-[#141413]/20 bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#0F172A] p-4 text-white shadow-lg"
+            className="relative cursor-pointer overflow-hidden rounded-[24px] border border-[#2C302C] bg-[#1E211E] p-4 text-[#F3F1EB] shadow-md transition hover:border-[#4A5446]"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FACC15] text-[#141413]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#CAD8B8] text-[#181A17]">
                   <Rocket className="h-5 w-5" />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold">No-Swipe Sprint</h3>
-                  <p className="font-mono text-xs text-white/80">{selectedMinutes} min • 3 lessons</p>
+                  <p className="font-mono text-xs text-[#A3A095]">{selectedMinutes} min • 3 lessons</p>
                 </div>
               </div>
-              <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold">Start</span>
+              <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold text-[#F3F1EB]">Start</span>
             </div>
-            <div className="mt-4 flex items-center justify-between font-mono text-xs font-semibold text-white/85">
+            <div className="mt-4 flex items-center justify-between font-mono text-xs font-semibold text-[#C8C5BC]">
               <span>{summary?.current_streak_days || 0}d streak</span>
               <span>Tap to begin &gt;</span>
             </div>
@@ -308,7 +308,7 @@ export function FocusPage() {
             return (
               <div key={sess.id} className="glass-card relative overflow-hidden rounded-[22px] p-4">
                 <div
-                  className="pointer-events-none absolute inset-y-0 left-0 bg-[#FACC15]/25 dark:bg-[#FACC15]/15"
+                  className="pointer-events-none absolute inset-y-0 left-0 bg-[#CAD8B8]/25 dark:bg-[#CAD8B8]/12"
                   style={{ width: `${pct}%` }}
                 />
                 <div className="relative flex items-center justify-between">
@@ -316,7 +316,7 @@ export function FocusPage() {
                     <h4 className="text-base font-bold capitalize">{sess.status} Sprint</h4>
                     <p className="text-muted font-mono text-xs">{sess.duration_target_minutes} min</p>
                   </div>
-                  <span className="font-mono text-sm font-bold text-[#1D4ED8] dark:text-[#FACC15]">{pct}%</span>
+                  <span className="font-mono text-sm font-bold text-[#5D7253] dark:text-[#CAD8B8]">{pct}%</span>
                 </div>
               </div>
             )
@@ -327,7 +327,7 @@ export function FocusPage() {
               type="button"
               onClick={() => setShowPicker(true)}
               aria-label="New focus session"
-              className="icon-btn h-12 w-12 hover:bg-[#FACC15] hover:text-[#141413]"
+              className="icon-btn h-12 w-12 hover:bg-[#CAD8B8] hover:text-[#181A17]"
             >
               <Plus className="h-5 w-5" />
             </button>

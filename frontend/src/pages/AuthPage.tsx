@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Eye, EyeOff, MailCheck, Moon, Sun } from 'lucide-react'
-import { SpiralBinding } from '../components/layout/SpiralBinding'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 
@@ -85,14 +84,12 @@ export function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#121211]">
+    <div className="min-h-screen w-full bg-[#141513]">
       <div
-        className={`notebook-paper mx-auto flex min-h-screen w-full max-w-[430px] flex-col shadow-[0_0_50px_rgba(0,0,0,0.65)] ${
-          dark ? 'border-x border-[#262830]' : 'border-x border-[#2A2A27]'
+        className={`notebook-paper mx-auto flex min-h-screen w-full max-w-[430px] flex-col shadow-[0_0_50px_rgba(0,0,0,0.6)] ${
+          dark ? 'border-x border-[#262926]' : 'border-x border-[#2E302C]'
         }`}
       >
-        <SpiralBinding />
-
         <div className="flex flex-1 flex-col justify-center px-5 py-6">
           <div className="mb-7 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3.5">
@@ -111,7 +108,7 @@ export function AuthPage() {
             {mode === 'verify' ? (
               <form onSubmit={handleVerify} className="space-y-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#141413]/15 bg-[#FACC15] text-[#141413]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#AAB996] bg-[#CAD8B8] text-[#181A17]">
                     <MailCheck className="h-5 w-5" />
                   </div>
                   <div>
@@ -168,7 +165,7 @@ export function AuthPage() {
                           setError(err instanceof Error ? err.message : 'Failed to resend verification code.')
                         })
                     }}
-                    className="text-[#1D4ED8] hover:underline dark:text-[#60A5FA]"
+                    className="text-[#4A627A] hover:underline dark:text-[#B4C5D8]"
                   >
                     Resend code
                   </button>
@@ -187,7 +184,7 @@ export function AuthPage() {
                       setError(null)
                     }}
                     className={`flex-1 rounded-full py-2.5 text-sm font-bold transition ${
-                      mode === 'login' ? 'bg-[#FACC15] text-[#141413] shadow-sm' : 'opacity-70'
+                      mode === 'login' ? 'bg-[#CAD8B8] text-[#181A17] shadow-sm' : 'opacity-70'
                     }`}
                   >
                     Sign In
@@ -199,7 +196,7 @@ export function AuthPage() {
                       setError(null)
                     }}
                     className={`flex-1 rounded-full py-2.5 text-sm font-bold transition ${
-                      mode === 'register' ? 'bg-[#FACC15] text-[#141413] shadow-sm' : 'opacity-70'
+                      mode === 'register' ? 'bg-[#CAD8B8] text-[#181A17] shadow-sm' : 'opacity-70'
                     }`}
                   >
                     Sign Up

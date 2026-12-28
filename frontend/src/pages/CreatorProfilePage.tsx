@@ -107,14 +107,16 @@ export function CreatorProfilePage() {
         <div className="glass-card relative overflow-hidden rounded-[28px] p-5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3.5">
-              <img
-                src={data.creator.avatar_url}
-                alt={data.creator.display_name}
-                className="h-16 w-16 rounded-full border-2 border-[#D6CFC0] dark:border-[#2F323C]"
-              />
+              <div className="rounded-full bg-gradient-to-tr from-[#CAD8B8] to-[#B4C5D8] p-[2px]">
+                <img
+                  src={data.creator.avatar_url}
+                  alt={data.creator.display_name}
+                  className="h-16 w-16 rounded-full border-2 border-[#FFFFFF] object-cover dark:border-[#1B1D1B]"
+                />
+              </div>
               <div>
-                <h1 className="text-[26px] font-extrabold leading-tight">{data.creator.display_name}</h1>
-                <p className="text-muted font-mono text-xs">@{data.creator.username}</p>
+                <h1 className="text-[24px] font-extrabold leading-tight">{data.creator.display_name}</h1>
+                <p className="text-muted font-serif text-sm italic">@{data.creator.username}</p>
               </div>
             </div>
 
@@ -134,18 +136,18 @@ export function CreatorProfilePage() {
 
           {data.bio && <p className="mt-3 text-sm opacity-80">{data.bio}</p>}
 
-          <div className="mt-4 grid grid-cols-3 gap-2 border-y border-[#D6CFC0] py-3 text-left dark:border-[#2F323C]">
+          <div className="mt-4 grid grid-cols-3 divide-x divide-[#DFD9CC] rounded-2xl border border-[#DFD9CC] bg-[#FAF8F3] py-3 text-center dark:divide-[#2C302C] dark:border-[#2C302C] dark:bg-[#141614]">
             <div>
-              <p className="font-mono text-xl font-extrabold">{data.creator.follower_count}</p>
-              <p className="text-muted text-xs">Followers</p>
+              <p className="font-mono text-lg font-extrabold">{data.creator.follower_count}</p>
+              <p className="text-muted text-[11px] font-medium uppercase tracking-wider">Followers</p>
             </div>
             <div>
-              <p className="font-mono text-xl font-extrabold">{data.lessons.length}</p>
-              <p className="text-muted text-xs">Creations</p>
+              <p className="font-mono text-lg font-extrabold">{data.lessons.length}</p>
+              <p className="text-muted text-[11px] font-medium uppercase tracking-wider">Creations</p>
             </div>
             <div>
-              <p className="font-mono text-xl font-extrabold">{data.public_collections.length}</p>
-              <p className="text-muted text-xs">Folders</p>
+              <p className="font-mono text-lg font-extrabold">{data.public_collections.length}</p>
+              <p className="text-muted text-[11px] font-medium uppercase tracking-wider">Folders</p>
             </div>
           </div>
 

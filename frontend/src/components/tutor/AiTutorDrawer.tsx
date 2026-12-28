@@ -127,7 +127,7 @@ export function AiTutorDrawer() {
               type="button"
               disabled={loading}
               onClick={() => sendQuestion(qa.prompt, qa.action)}
-              className="pill-muted shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold hover:bg-[#FACC15] hover:text-[#141413]"
+              className="pill-muted shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold hover:bg-[#CAD8B8] hover:text-[#181A17]"
             >
               {qa.label}
             </button>
@@ -136,8 +136,8 @@ export function AiTutorDrawer() {
 
         <div className="flex-1 space-y-3 overflow-y-auto p-4">
           {messages.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-[#D6CFC0] p-6 text-center dark:border-[#2F323C]">
-              <Sparkles className="mx-auto mb-2 h-6 w-6 text-[#1D4ED8] dark:text-[#60A5FA]" />
+            <div className="rounded-2xl border border-dashed border-[#D9D3C5] p-6 text-center dark:border-[#2C302C]">
+              <Sparkles className="mx-auto mb-2 h-6 w-6 text-[#5D7253] dark:text-[#CAD8B8]" />
               <p className="text-base font-bold">Contextual Study Help</p>
               <p className="text-muted mt-1 text-sm">Pick a chip above or ask your question below.</p>
             </div>
@@ -148,7 +148,7 @@ export function AiTutorDrawer() {
               key={idx}
               className={`rounded-2xl p-4 text-[15px] ${
                 msg.role === 'user'
-                  ? 'ml-8 bg-[#1D4ED8] font-medium text-white dark:bg-[#2563EB]'
+                  ? 'ml-8 border border-[#AAB996] bg-[#CAD8B8] font-medium text-[#181A17]'
                   : 'glass-card mr-4'
               }`}
             >
@@ -172,7 +172,7 @@ export function AiTutorDrawer() {
                   )}
 
                   {msg.response.practice_prompt && (
-                    <div className="rounded-xl border border-[#FACC15]/50 bg-[#FACC15]/15 p-2.5 text-[#141413] dark:text-[#FDE047]">
+                    <div className="rounded-xl border border-[#AAB996]/60 bg-[#CAD8B8]/20 p-2.5 text-[#181A17] dark:text-[#E5ECE0]">
                       {msg.response.practice_prompt}
                     </div>
                   )}
@@ -189,7 +189,7 @@ export function AiTutorDrawer() {
                           }}
                           className="pill-muted inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold"
                         >
-                          <BookOpen className="h-3 w-3 text-[#1D4ED8] dark:text-[#FACC15]" />
+                          <BookOpen className="h-3 w-3 text-[#5D7253] dark:text-[#CAD8B8]" />
                           {sl.title}
                         </button>
                       ))}
@@ -200,7 +200,7 @@ export function AiTutorDrawer() {
                     <button
                       type="button"
                       onClick={() => handleSaveNote(msg.text)}
-                      className="inline-flex items-center gap-1 pt-1 font-bold text-[#1D4ED8] dark:text-[#FACC15]"
+                      className="inline-flex items-center gap-1 pt-1 font-bold text-[#4A627A] dark:text-[#CAD8B8]"
                     >
                       <BookmarkPlus className="h-3.5 w-3.5" />
                       Save note

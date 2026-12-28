@@ -1,6 +1,28 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api'
 const TOKEN_KEY = 'curio_auth_token'
 
+export function resolveMediaUrl(uri?: string | null): string {
+  const raw = (uri || '').trim()
+  if (!raw) return ''
+  if (raw.startsWith('/media/')) {
+    const base = API_BASE.replace(/\/api\/?$/, '')
+    return base ? `${base}${raw}` : raw
+  }
+  return raw
+}
+
+export function isVideoUri(uri?: string | null): boolean {
+  if (!uri) return false
+  const clean = uri.split('?')[0].split('#')[0].toLowerCase()
+  return (
+    clean.endsWith('.mp4') ||
+    clean.endsWith('.webm') ||
+    clean.endsWith('.mov') ||
+    clean.endsWith('.m4v') ||
+    clean.includes('/media/')
+  )
+}
+
 export class ApiError extends Error {
   status: number
   constructor(message: string, status: number) {

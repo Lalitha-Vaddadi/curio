@@ -5,42 +5,43 @@ export interface LessonPalette {
   accentHex: string
 }
 
+// Calm muted matte & pastel tones aligned with Curio's dot-grid aesthetic
 const FORMAT_PALETTES: Record<string, LessonPalette> = {
   animated: {
-    cardBg: 'from-[#1D4ED8] via-[#1E40AF] to-[#0F172A]',
-    thumbBg: 'from-[#2563EB] via-[#1D4ED8] to-[#1E293B]',
-    badgeBg: 'bg-white/20 text-white',
-    accentHex: '#2563EB',
+    cardBg: 'from-[#2A302B] to-[#1D211E]',
+    thumbBg: 'from-[#343C35] to-[#212622]',
+    badgeBg: 'bg-white/15 text-[#F3F1EB]',
+    accentHex: '#CAD8B8',
   },
   interactive: {
-    cardBg: 'from-[#15803D] via-[#166534] to-[#052E16]',
-    thumbBg: 'from-[#16A34A] via-[#15803D] to-[#14532D]',
-    badgeBg: 'bg-white/20 text-white',
-    accentHex: '#15803D',
+    cardBg: 'from-[#272D34] to-[#1C2025]',
+    thumbBg: 'from-[#323A43] to-[#20252B]',
+    badgeBg: 'bg-white/15 text-[#F3F1EB]',
+    accentHex: '#B8C7D8',
   },
   diagram: {
-    cardBg: 'from-[#334155] via-[#1E293B] to-[#0F172A]',
-    thumbBg: 'from-[#475569] via-[#334155] to-[#1E293B]',
-    badgeBg: 'bg-white/20 text-white',
-    accentHex: '#FACC15',
+    cardBg: 'from-[#2D2B27] to-[#1F1E1B]',
+    thumbBg: 'from-[#3B3832] to-[#25231F]',
+    badgeBg: 'bg-white/15 text-[#F3F1EB]',
+    accentHex: '#DDD2BD',
   },
   short_video: {
-    cardBg: 'from-[#EA580C] via-[#C2410C] to-[#431407]',
-    thumbBg: 'from-[#F97316] via-[#EA580C] to-[#9A3412]',
-    badgeBg: 'bg-white/20 text-white',
-    accentHex: '#EA580C',
+    cardBg: 'from-[#2F2826] to-[#201B19]',
+    thumbBg: 'from-[#3E3431] to-[#27211F]',
+    badgeBg: 'bg-white/15 text-[#F3F1EB]',
+    accentHex: '#DEC2B6',
   },
   text_visual: {
-    cardBg: 'from-[#CA8A04] via-[#A16207] to-[#422006]',
-    thumbBg: 'from-[#EAB308] via-[#CA8A04] to-[#854D0E]',
-    badgeBg: 'bg-black/25 text-white',
-    accentHex: '#FACC15',
+    cardBg: 'from-[#2B2D28] to-[#1D1F1B]',
+    thumbBg: 'from-[#383B33] to-[#23251F]',
+    badgeBg: 'bg-white/15 text-[#F3F1EB]',
+    accentHex: '#D1D8C5',
   },
   audio: {
-    cardBg: 'from-[#0F766E] via-[#115E59] to-[#042F2E]',
-    thumbBg: 'from-[#14B8A6] via-[#0F766E] to-[#134E4A]',
-    badgeBg: 'bg-black/25 text-white',
-    accentHex: '#0F766E',
+    cardBg: 'from-[#252E2C] to-[#19201E]',
+    thumbBg: 'from-[#2E3A37] to-[#1E2624]',
+    badgeBg: 'bg-white/15 text-[#F3F1EB]',
+    accentHex: '#B9D0CA',
   },
 }
 
@@ -48,7 +49,7 @@ export function getLessonPalette(format: string): LessonPalette {
   return FORMAT_PALETTES[format] || FORMAT_PALETTES.animated
 }
 
-// Tactile stationery manila & ink folder themes for Library
+// Muted stationery folder colors
 export interface FolderTheme {
   body: string
   tab: string
@@ -58,12 +59,12 @@ export interface FolderTheme {
 }
 
 export const FOLDER_THEMES: FolderTheme[] = [
-  { body: '#FACC15', tab: '#EAB308', text: '#141413', subtext: 'rgba(20,20,19,0.7)', badgeBg: '#141413' },
-  { body: '#2563EB', tab: '#1D4ED8', text: '#FFFFFF', subtext: 'rgba(255,255,255,0.82)', badgeBg: '#1E3A8A' },
-  { body: '#EA580C', tab: '#C2410C', text: '#FFFFFF', subtext: 'rgba(255,255,255,0.85)', badgeBg: '#7C2D12' },
-  { body: '#EDE7D9', tab: '#D6CFC0', text: '#141413', subtext: 'rgba(20,20,19,0.68)', badgeBg: '#141413' },
-  { body: '#DC2626', tab: '#B91C1C', text: '#FFFFFF', subtext: 'rgba(255,255,255,0.85)', badgeBg: '#7F1D1D' },
-  { body: '#15803D', tab: '#166534', text: '#FFFFFF', subtext: 'rgba(255,255,255,0.85)', badgeBg: '#14532D' },
+  { body: '#E9DFC8', tab: '#D9CCA9', text: '#1C1B17', subtext: 'rgba(28,27,23,0.68)', badgeBg: '#3A372F' },
+  { body: '#D2DFD0', tab: '#BACBB7', text: '#171E16', subtext: 'rgba(23,30,22,0.68)', badgeBg: '#2F3E2D' },
+  { body: '#D4DEE9', tab: '#BAC9DA', text: '#171D24', subtext: 'rgba(23,29,36,0.68)', badgeBg: '#303F4E' },
+  { body: '#E8D5CD', tab: '#D6BCB1', text: '#241A16', subtext: 'rgba(36,26,22,0.68)', badgeBg: '#4E362D' },
+  { body: '#DFDAE7', tab: '#CBC4D8', text: '#1D1A24', subtext: 'rgba(29,26,36,0.68)', badgeBg: '#3E384D' },
+  { body: '#D1E0DC', tab: '#B8CEC8', text: '#16211E', subtext: 'rgba(22,33,30,0.68)', badgeBg: '#2B423D' },
 ]
 
 export function getFolderTheme(index: number): FolderTheme {

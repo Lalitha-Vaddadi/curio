@@ -43,18 +43,18 @@ export function KnowledgeCheckCard({
     <section className="glass-card rounded-[24px] p-5">
       <div className="mb-4 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#141413]/15 bg-[#FACC15] text-[#141413]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#AAB996] bg-[#CAD8B8] text-[#181A17]">
             <HelpCircle className="h-5 w-5" />
           </div>
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#4A627A] dark:text-[#B4C5D8]">
               Quick Check
             </p>
             <h3 className="text-base font-bold">{quiz.title}</h3>
           </div>
         </div>
         {result && (
-          <span className="rounded-full border border-[#141413]/15 bg-[#FACC15] px-3 py-1 font-mono text-xs font-extrabold text-[#141413]">
+          <span className="rounded-full border border-[#AAB996] bg-[#CAD8B8] px-3 py-1 font-mono text-xs font-extrabold text-[#181A17]">
             {result.correct_count}/{result.total_count}
           </span>
         )}
@@ -87,7 +87,7 @@ export function KnowledgeCheckCard({
                     }
                   } else if (selected) {
                     optStyle =
-                      'border-[#141413] bg-[#FACC15]/25 font-bold dark:border-[#FACC15] dark:bg-[#FACC15]/20 dark:text-[#FDE047]'
+                      'border-[#6E8B64] bg-[#CAD8B8]/30 font-bold dark:border-[#CAD8B8] dark:bg-[#CAD8B8]/20 dark:text-[#E5ECE0]'
                   }
 
                   return (

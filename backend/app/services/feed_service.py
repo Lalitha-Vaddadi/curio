@@ -19,6 +19,7 @@ from app.models import (
     UserFollow,
     UserInterest,
 )
+from app.services.storage_service import resolve_accessible_media_url
 from app.schemas import (
     CategoryOut,
     CollectionItemOut,
@@ -200,7 +201,7 @@ def serialize_lesson_card(
             LessonAssetOut(
                 id=a.id,
                 asset_type=a.asset_type,
-                storage_uri=a.storage_uri,
+                storage_uri=resolve_accessible_media_url(a.storage_uri),
                 asset_metadata=dict(a.asset_metadata or {}),
             )
             for a in lesson.assets

@@ -1,6 +1,7 @@
 import hashlib
 from pathlib import Path
 import time
+from urllib.parse import urlparse
 import uuid
 
 from fastapi import HTTPException, UploadFile, status
@@ -12,6 +13,71 @@ UPLOAD_DIR = Path(__file__).resolve().parents[2] / "uploads"
 ALLOWED_MEDIA_EXTS = {".mp4", ".webm", ".mov", ".m4v", ".jpg", ".jpeg", ".png", ".webp"}
 VIDEO_EXTS = {".mp4", ".webm", ".mov", ".m4v"}
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
+
+CONTENT_TYPE_BY_EXT = {
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+    ".mov": "video/quicktime",
+    ".m4v": "video/x-m4v",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".webp": "image/webp",
+}
+
+_s3_client_cache = None
+
+
+def _get_s3_client():
+    global _s3_client_cache
+    if _s3_client_cache is not None:
+        return _s3_client_cache
+    import boto3
+
+    settings = get_settings()
+    client_kwargs = {"region_name": settings.s3_region}
+    if settings.s3_endpoint_url:
+        client_kwargs["endpoint_url"] = settings.s3_endpoint_url
+    if settings.aws_access_key_id and settings.aws_secret_access_key:
+        client_kwargs["aws_access_key_id"] = settings.aws_access_key_id
+        client_kwargs["aws_secret_access_key"] = settings.aws_secret_access_key
+    _s3_client_cache = boto3.client("s3", **client_kwargs)
+    return _s3_client_cache
+
+
+def resolve_accessible_media_url(storage_uri: str) -> str:
+    """Return a browser-playable URL, signing private S3 object URLs on demand."""
+    uri = (storage_uri or "").strip()
+    if not uri or uri.startswith("/") or "X-Amz-Signature=" in uri:
+        return uri
+
+    settings = get_settings()
+    if settings.storage_backend != "s3" or not settings.s3_bucket or settings.media_cdn_url:
+        return uri
+
+    parsed = urlparse(uri)
+    host = parsed.netloc.lower()
+    path = parsed.path.lstrip("/")
+    bucket = settings.s3_bucket
+
+    object_key = ""
+    if host.startswith(f"{bucket.lower()}.s3"):
+        object_key = path
+    elif path.startswith(f"{bucket}/"):
+        object_key = path[len(bucket) + 1 :]
+
+    if not object_key:
+        return uri
+
+    try:
+        s3 = _get_s3_client()
+        return s3.generate_presigned_url(
+            "get_object",
+            Params={"Bucket": bucket, "Key": object_key},
+            ExpiresIn=3600,
+        )
+    except Exception:
+        return uri
 
 
 def _validate_magic_bytes(ext: str, data: bytes) -> bool:
@@ -52,9 +118,10 @@ async def store_uploaded_media(file: UploadFile, user_id: str) -> str:
             detail="File signature does not match declared media format.",
         )
 
+    content_type = CONTENT_TYPE_BY_EXT.get(ext, "application/octet-stream")
     object_key = f"reels/{user_id[:8]}/{uuid.uuid4().hex}{ext}"
 
-    # 1. Cloudinary (free 25 credits/mo, NO credit card required)
+    # 1. Cloudinary
     if (
         settings.storage_backend == "cloudinary"
         and settings.cloudinary_cloud_name
@@ -77,7 +144,7 @@ async def store_uploaded_media(file: UploadFile, user_id: str) -> str:
                     "folder": folder,
                     "signature": signature,
                 },
-                files={"file": (f"{uuid.uuid4().hex}{ext}", data, file.content_type or "application/octet-stream")},
+                files={"file": (f"{uuid.uuid4().hex}{ext}", data, content_type)},
             )
             if resp.status_code >= 400:
                 raise HTTPException(
@@ -86,23 +153,14 @@ async def store_uploaded_media(file: UploadFile, user_id: str) -> str:
                 )
             return resp.json()["secure_url"]
 
-    # 2. S3-compatible storage (Supabase Storage S3 / AWS S3 / Cloudflare R2)
+    # 2. S3-compatible storage (AWS S3 / Supabase / Cloudflare R2)
     if settings.storage_backend == "s3" and settings.s3_bucket:
-        import boto3
-
-        client_kwargs = {"region_name": settings.s3_region}
-        if settings.s3_endpoint_url:
-            client_kwargs["endpoint_url"] = settings.s3_endpoint_url
-        if settings.aws_access_key_id and settings.aws_secret_access_key:
-            client_kwargs["aws_access_key_id"] = settings.aws_access_key_id
-            client_kwargs["aws_secret_access_key"] = settings.aws_secret_access_key
-
-        s3 = boto3.client("s3", **client_kwargs)
+        s3 = _get_s3_client()
         s3.put_object(
             Bucket=settings.s3_bucket,
             Key=object_key,
             Body=data,
-            ContentType=file.content_type or "application/octet-stream",
+            ContentType=content_type,
             CacheControl="public, max-age=31536000, immutable",
         )
         if settings.media_cdn_url:

@@ -73,14 +73,14 @@ export function CommunityPage() {
           />
         </button>
 
-        {/* Segmented Notebook Tab Toggle */}
+        {/* Segmented Tab Toggle */}
         <div className="pill-muted flex rounded-full p-1">
           <button
             type="button"
             onClick={() => setSegment('creators')}
             className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${
               segment === 'creators'
-                ? 'bg-[#FACC15] text-[#141413] shadow-sm'
+                ? 'bg-[#CAD8B8] text-[#181A17] shadow-sm'
                 : 'opacity-70'
             }`}
           >
@@ -91,7 +91,7 @@ export function CommunityPage() {
             onClick={() => setSegment('collections')}
             className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${
               segment === 'collections'
-                ? 'bg-[#FACC15] text-[#141413] shadow-sm'
+                ? 'bg-[#CAD8B8] text-[#181A17] shadow-sm'
                 : 'opacity-70'
             }`}
           >
@@ -117,7 +117,7 @@ export function CommunityPage() {
           {spotlight && (
             <div
               onClick={() => navigate(`/creators/${spotlight.username}`)}
-              className="relative cursor-pointer overflow-hidden rounded-[26px] border-[1.5px] border-[#141413]/20 bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#0F172A] p-5 text-white shadow-xl"
+              className="relative cursor-pointer overflow-hidden rounded-[26px] border border-[#2C302C] bg-[#1E211E] p-5 text-[#F3F1EB] shadow-md transition hover:border-[#4A5446]"
             >
               <div className="flex items-center justify-between">
                 <div className="flex -space-x-2">
@@ -126,25 +126,25 @@ export function CommunityPage() {
                       key={c.id}
                       src={c.avatar_url}
                       alt={c.display_name}
-                      className="h-9 w-9 rounded-full border-2 border-[#FACC15]"
+                      className="h-9 w-9 rounded-full border-2 border-[#CAD8B8]"
                     />
                   ))}
                 </div>
-                <span className="rounded-full bg-[#FACC15] px-3.5 py-1 font-mono text-xs font-extrabold text-[#141413]">
+                <span className="rounded-full bg-[#CAD8B8] px-3.5 py-1 font-mono text-xs font-extrabold text-[#181A17]">
                   Featured
                 </span>
               </div>
 
               <div className="mt-8">
                 <h2 className="text-[26px] font-extrabold leading-tight">{spotlight.display_name}</h2>
-                <p className="mt-1 text-sm text-white/85">
+                <p className="mt-1 text-sm text-[#C8C5BC]">
                   {spotlight.expertise_areas.slice(0, 2).join(' • ')}
                 </p>
               </div>
 
-              <div className="mt-5 flex items-center justify-between font-mono text-xs font-bold">
+              <div className="mt-5 flex items-center justify-between font-mono text-xs font-bold text-[#C8C5BC]">
                 <span>{spotlight.follower_count} followers</span>
-                <span className="inline-flex items-center gap-1">
+                <span className="inline-flex items-center gap-1 text-[#CAD8B8]">
                   Open <ChevronRight className="h-4 w-4" />
                 </span>
               </div>

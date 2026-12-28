@@ -248,29 +248,23 @@ export function ProfilePage() {
         </form>
       )}
 
-      {/* Notebook Index Profile Card */}
-      <div className="glass-card relative overflow-hidden rounded-[28px]">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-44 opacity-45"
-          style={{
-            background:
-              'radial-gradient(circle at 75% 15%, rgba(250,204,21,0.22), rgba(29,78,216,0.1), transparent 70%)',
-          }}
-        />
-
-        <div className="relative space-y-5 p-5">
+      {/* Curated Editorial Profile Header & Card */}
+      <div className="glass-card relative overflow-hidden rounded-[26px]">
+        <div className="space-y-5 p-5">
           <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <img
-                src={user.avatar_url}
-                alt={user.display_name}
-                className="h-16 w-16 rounded-full border-2 border-[#D6CFC0] object-cover dark:border-[#2F323C]"
-              />
+            <div className="flex items-center gap-3.5">
+              <div className="rounded-full bg-gradient-to-tr from-[#CAD8B8] to-[#B4C5D8] p-[2px]">
+                <img
+                  src={user.avatar_url}
+                  alt={user.display_name}
+                  className="h-16 w-16 rounded-full border-2 border-[#FFFFFF] object-cover dark:border-[#1B1D1B]"
+                />
+              </div>
               <div>
-                <h1 className="text-[26px] font-extrabold leading-none tracking-tight">
+                <h1 className="text-[24px] font-extrabold leading-none tracking-tight">
                   {user.display_name}
                 </h1>
-                <p className="text-muted mt-1 font-mono text-xs font-medium">@{user.username}</p>
+                <p className="text-muted mt-1 font-serif text-sm italic">@{user.username}</p>
               </div>
             </div>
 
@@ -279,7 +273,7 @@ export function ProfilePage() {
                 type="button"
                 onClick={() => setShowStatsSheet(true)}
                 aria-label="Learning stats"
-                className="icon-btn h-9 w-9 text-[#1D4ED8] dark:text-[#60A5FA]"
+                className="icon-btn h-9 w-9 text-[#4A627A] dark:text-[#B4C5D8]"
               >
                 <BarChart3 className="h-4 w-4" />
               </button>
@@ -295,40 +289,40 @@ export function ProfilePage() {
                 type="button"
                 onClick={logout}
                 aria-label="Sign out"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#DC2626]/12 text-[#DC2626] dark:bg-[#DC2626]/20 dark:text-[#F87171]"
+                className="icon-btn h-9 w-9 text-[#9B5546] dark:text-[#DFB0A6]"
               >
                 <LogOut className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          {user.bio && <p className="text-sm leading-snug opacity-85">{user.bio}</p>}
+          {user.bio && <p className="text-sm leading-relaxed opacity-85">{user.bio}</p>}
 
-          <div className="grid grid-cols-3 gap-2 border-y border-[#D6CFC0] py-3.5 text-left dark:border-[#2F323C]">
+          <div className="grid grid-cols-3 divide-x divide-[#DFD9CC] rounded-2xl border border-[#DFD9CC] bg-[#FAF8F3] py-3 text-center dark:divide-[#2C302C] dark:border-[#2C302C] dark:bg-[#141614]">
             <div>
-              <p className="font-mono text-[22px] font-extrabold leading-none">{user.followers_count}</p>
-              <p className="text-muted mt-1 text-xs">Followers</p>
+              <p className="font-mono text-lg font-extrabold leading-none">{user.followers_count}</p>
+              <p className="text-muted mt-1 text-[11px] font-medium uppercase tracking-wider">Followers</p>
             </div>
             <div>
-              <p className="font-mono text-[22px] font-extrabold leading-none">{user.following_count}</p>
-              <p className="text-muted mt-1 text-xs">Following</p>
+              <p className="font-mono text-lg font-extrabold leading-none">{user.following_count}</p>
+              <p className="text-muted mt-1 text-[11px] font-medium uppercase tracking-wider">Following</p>
             </div>
             <div>
-              <p className="font-mono text-[22px] font-extrabold leading-none">{creations.length}</p>
-              <p className="text-muted mt-1 text-xs">Creations</p>
+              <p className="font-mono text-lg font-extrabold leading-none">{creations.length}</p>
+              <p className="text-muted mt-1 text-[11px] font-medium uppercase tracking-wider">Creations</p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-1.5">
             {displayTags.map((tag) => (
-              <span key={tag} className="pill-muted rounded-full px-3 py-1 font-mono text-xs font-semibold">
+              <span key={tag} className="pill-muted rounded-full px-3 py-1 font-mono text-[11px] font-medium">
                 {tag}
               </span>
             ))}
           </div>
 
-          <div className="flex items-center justify-between pt-1">
-            <h2 className="text-base font-bold">Creations</h2>
+          <div className="flex items-center justify-between border-t border-[#DFD9CC] pt-4 dark:border-[#2C302C]">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#5C5950] dark:text-[#A3A095]">Creations</h2>
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
@@ -345,9 +339,9 @@ export function ProfilePage() {
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-[#D6CFC0] py-8 text-center hover:border-[#1D4ED8] dark:border-[#2F323C] dark:hover:border-[#FACC15]"
+              className="flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-[#D9D3C5] py-8 text-center transition hover:border-[#6E8B64] dark:border-[#2C302C] dark:hover:border-[#CAD8B8]"
             >
-              <Plus className="mb-2 h-6 w-6 text-[#1D4ED8] dark:text-[#FACC15]" />
+              <Plus className="mb-2 h-6 w-6 text-[#5D7253] dark:text-[#CAD8B8]" />
               <p className="text-sm font-bold">Create your first Reel</p>
               <p className="text-muted mt-0.5 text-xs">Share a concept or upload a short video</p>
             </button>
@@ -358,10 +352,10 @@ export function ProfilePage() {
                   key={post.id}
                   type="button"
                   onClick={() => setReelOpenLessonId(post.id)}
-                  className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#D6CFC0] bg-[#141517] text-left text-white dark:border-[#2F323C]"
+                  className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#DFD9CC] bg-[#1D211E] text-left text-white dark:border-[#2C302C]"
                 >
                   <ReelVideoCanvas lesson={post} active={false} compact />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                   <div className="absolute bottom-1.5 left-1.5 right-1.5 space-y-0.5">
                     <p className="line-clamp-1 text-[11px] font-bold">{post.title}</p>
                     <div className="flex items-center gap-2 font-mono text-[10px] font-bold text-white/80">
@@ -384,20 +378,20 @@ export function ProfilePage() {
             <button
               type="button"
               onClick={() => setShowStatsSheet(true)}
-              className="flex w-full items-center justify-between rounded-2xl border border-[#D6CFC0] bg-[#FAF7F0] p-3.5 text-left dark:border-[#2F323C] dark:bg-[#141517]"
+              className="flex w-full items-center justify-between rounded-2xl border border-[#DFD9CC] bg-[#FAF8F3] p-3.5 text-left transition hover:border-[#B7C6A5] dark:border-[#2C302C] dark:bg-[#141614]"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1D4ED8]/12 text-[#1D4ED8] dark:bg-[#60A5FA]/15 dark:text-[#60A5FA]">
-                  <Award className="h-5 w-5" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#CAD8B8]/40 text-[#3B4C35] dark:bg-[#CAD8B8]/15 dark:text-[#CAD8B8]">
+                  <Award className="h-4 w-4" />
                 </div>
                 <div>
                   <p className="text-sm font-bold">
                     {stats.knowledge.quiz_accuracy_pct}% quiz accuracy • {stats.retention.saved_items_count} saved
                   </p>
-                  <p className="text-muted text-xs">Tap for full stats & milestones</p>
+                  <p className="text-muted text-xs">View study progress & milestones</p>
                 </div>
               </div>
-              <Sparkles className="h-4 w-4 text-[#1D4ED8] dark:text-[#FACC15]" />
+              <Sparkles className="h-4 w-4 text-[#5D7253] dark:text-[#CAD8B8]" />
             </button>
           )}
         </div>
@@ -478,38 +472,38 @@ export function ProfilePage() {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="glass-card rounded-2xl p-4">
-                <p className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#60A5FA]">Knowledge</p>
-                <p className="mt-1 font-mono text-2xl font-extrabold">{stats.knowledge.quiz_accuracy_pct}%</p>
+            <div className="grid grid-cols-2 divide-x divide-y divide-[#DFD9CC] overflow-hidden rounded-2xl border border-[#DFD9CC] bg-[#FFFFFF] dark:divide-[#2C302C] dark:border-[#2C302C] dark:bg-[#1B1D1B]">
+              <div className="p-4">
+                <p className="text-muted font-mono text-[11px] font-semibold uppercase tracking-wider">Knowledge</p>
+                <p className="mt-1 font-serif text-3xl font-bold">{stats.knowledge.quiz_accuracy_pct}%</p>
                 <p className="text-muted text-xs">{stats.knowledge.quizzes_completed} quizzes</p>
               </div>
-              <div className="glass-card rounded-2xl p-4">
-                <p className="font-mono text-xs font-bold text-[#15803D] dark:text-[#4ADE80]">Saved</p>
-                <p className="mt-1 font-mono text-2xl font-extrabold">{stats.retention.saved_items_count}</p>
+              <div className="p-4">
+                <p className="text-muted font-mono text-[11px] font-semibold uppercase tracking-wider">Saved</p>
+                <p className="mt-1 font-serif text-3xl font-bold">{stats.retention.saved_items_count}</p>
                 <p className="text-muted text-xs">items in library</p>
               </div>
-              <div className="glass-card rounded-2xl p-4">
-                <p className="font-mono text-xs font-bold text-[#EA580C] dark:text-[#FB923C]">Focus</p>
-                <p className="mt-1 font-mono text-2xl font-extrabold">{stats.focus.total_focus_minutes}m</p>
+              <div className="p-4">
+                <p className="text-muted font-mono text-[11px] font-semibold uppercase tracking-wider">Focus</p>
+                <p className="mt-1 font-serif text-3xl font-bold">{stats.focus.total_focus_minutes}m</p>
                 <p className="text-muted text-xs">{stats.focus.completed_sessions} sprints</p>
               </div>
-              <div className="glass-card rounded-2xl p-4">
-                <p className="font-mono text-xs font-bold text-[#DC2626] dark:text-[#F87171]">Explored</p>
-                <p className="mt-1 font-mono text-2xl font-extrabold">{stats.exploration.topics_explored}</p>
+              <div className="p-4">
+                <p className="text-muted font-mono text-[11px] font-semibold uppercase tracking-wider">Explored</p>
+                <p className="mt-1 font-serif text-3xl font-bold">{stats.exploration.topics_explored}</p>
                 <p className="text-muted text-xs">topics</p>
               </div>
             </div>
 
-            <div className="space-y-2">
-              <p className="text-sm font-bold">Milestones</p>
+            <div className="space-y-2.5 pt-1">
+              <p className="text-muted font-mono text-xs font-semibold uppercase tracking-wider">Milestones</p>
               <div className="flex flex-wrap gap-2">
                 {stats.achievements.map((ach) => (
                   <span
                     key={ach.key}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-bold ${
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                       ach.unlocked
-                        ? 'border border-[#141413]/15 bg-[#FACC15] text-[#141413]'
+                        ? 'border border-[#AAB996] bg-[#CAD8B8] text-[#181A17]'
                         : 'pill-muted opacity-55'
                     }`}
                   >

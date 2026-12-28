@@ -242,7 +242,7 @@ export function LibraryPage() {
             type="button"
             onClick={() => setShowNewModal(true)}
             aria-label="Create new folder"
-            className="icon-btn hover:bg-[#FACC15] hover:text-[#141413]"
+            className="icon-btn hover:bg-[#CAD8B8] hover:text-[#181A17]"
           >
             <Plus className="h-5 w-5" />
           </button>
@@ -327,7 +327,7 @@ export function LibraryPage() {
                     >
                       <div className={`h-12 w-12 shrink-0 rounded-xl bg-gradient-to-br ${pal.thumbBg}`} />
                       <div className="min-w-0">
-                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA]">
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#4A627A] dark:text-[#B4C5D8]">
                           {si.concept ? 'Concept' : 'Lesson'}
                         </span>
                         <p className="truncate text-base font-bold">{title}</p>
@@ -344,7 +344,7 @@ export function LibraryPage() {
                         })
                       }
                       aria-label="Ask AI"
-                      className="icon-btn shrink-0 text-[#1D4ED8] dark:text-[#60A5FA]"
+                      className="icon-btn shrink-0 text-[#5D7253] dark:text-[#CAD8B8]"
                     >
                       <Sparkles className="h-4 w-4" />
                     </button>
@@ -414,7 +414,7 @@ export function LibraryPage() {
                 type="checkbox"
                 checked={newColPublic}
                 onChange={(e) => setNewColPublic(e.target.checked)}
-                className="accent-[#1D4ED8]"
+                className="accent-[#6E8B64]"
               />
               Public folder
             </label>
@@ -519,7 +519,7 @@ export function LibraryPage() {
                         }}
                         className="min-w-0 flex-1 text-left"
                       >
-                        <span className="font-mono text-[11px] font-bold uppercase text-[#1D4ED8] dark:text-[#60A5FA]">
+                        <span className="font-mono text-[11px] font-bold uppercase text-[#4A627A] dark:text-[#B4C5D8]">
                           {si.concept ? 'Concept' : 'Lesson'}
                         </span>
                         <p className="truncate text-base font-bold">{title}</p>

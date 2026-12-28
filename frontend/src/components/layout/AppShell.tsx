@@ -3,7 +3,6 @@ import { NavLink } from 'react-router-dom'
 import { Bookmark, Compass, Download, Timer, User, Users, X } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { OfflineBanner } from '../common/States'
-import { SpiralBinding } from './SpiralBinding'
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
@@ -62,15 +61,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen w-full bg-[#121211]">
       {/* Mobile-first Pixel 7 optimized Dot Notebook frame (412px native, centered up to 430px) */}
       <div
-        className={`notebook-paper relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col overflow-x-hidden shadow-[0_0_50px_rgba(0,0,0,0.65)] ${
-          dark ? 'border-x border-[#262830]' : 'border-x border-[#2A2A27]'
+        className={`notebook-paper relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col overflow-x-hidden shadow-[0_0_50px_rgba(0,0,0,0.6)] ${
+          dark ? 'border-x border-[#262926]' : 'border-x border-[#2E302C]'
         }`}
       >
-        <SpiralBinding />
         <OfflineBanner online={online} />
 
         {installPrompt && !dismissInstall && (
-          <div className="glass-card mx-4 mt-2 flex items-center justify-between gap-2 rounded-2xl border-[#FACC15] px-3.5 py-2.5 text-xs">
+          <div className="glass-card mx-4 mt-3 flex items-center justify-between gap-2 rounded-2xl border-[#CAD8B8] px-3.5 py-2.5 text-xs">
             <div className="flex items-center gap-2">
               <img src="/icon.svg" alt="Curio" className="h-6 w-6 rounded-lg" />
               <span className="font-bold">Install Curio notebook</span>
@@ -120,10 +118,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className={({ isActive }) =>
                     `flex h-12 w-12 items-center justify-center rounded-full transition-all duration-200 ${
                       isActive
-                        ? 'scale-105 border border-[#141413]/20 bg-[#FACC15] text-[#141413] shadow-sm'
+                        ? 'scale-105 border border-[#AAB996] bg-[#CAD8B8] text-[#181A17] shadow-sm'
                         : dark
-                        ? 'text-[#A8A49B] hover:bg-white/10 hover:text-[#F5F2EA]'
-                        : 'text-[#545149] hover:bg-black/5 hover:text-[#141413]'
+                        ? 'text-[#A3A095] hover:bg-white/10 hover:text-[#F3F1EB]'
+                        : 'text-[#5C5950] hover:bg-black/5 hover:text-[#181A17]'
                     }`
                   }
                 >

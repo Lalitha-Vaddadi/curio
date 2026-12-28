@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
+import { isVideoUri, resolveMediaUrl } from '../../lib/api'
 import type { LessonCard } from '../../types/api'
 
 interface ReelVideoCanvasProps {
@@ -8,23 +9,11 @@ interface ReelVideoCanvasProps {
   compact?: boolean
 }
 
-function isVideoUri(uri: string): boolean {
-  if (!uri) return false
-  const lower = uri.toLowerCase()
-  return (
-    lower.endsWith('.mp4') ||
-    lower.endsWith('.webm') ||
-    lower.endsWith('.mov') ||
-    lower.endsWith('.m4v') ||
-    lower.startsWith('/media/')
-  )
-}
-
 const NOTEBOOK_CANVAS_BACKDROPS = [
-  ['#121826', '#1E293B'], // Prussian Slate
-  ['#141517', '#23262F'], // Chalkboard Charcoal
-  ['#122119', '#193326'], // Botanical Blackboard
-  ['#241610', '#382117'], // Espresso Terracotta
+  ['#242925', '#191C19'], // Sage Slate
+  ['#1E2226', '#15171A'], // Deep Graphite
+  ['#272521', '#1B1A17'], // Warm Espresso
+  ['#22282B', '#171B1E'], // Muted Steel
 ]
 
 export function ReelVideoCanvas({ lesson, active, compact = false }: ReelVideoCanvasProps) {
@@ -33,11 +22,18 @@ export function ReelVideoCanvas({ lesson, active, compact = false }: ReelVideoCa
   const [paused, setPaused] = useState(false)
   const [muted, setMuted] = useState(true)
   const [progress, setProgress] = useState(0)
+  const [videoFailed, setVideoFailed] = useState(false)
 
   const asset = lesson.assets[0]
-  const storageUri = asset?.storage_uri || ''
-  const hasRealVideo = isVideoUri(storageUri)
+  const rawUri = asset?.storage_uri || ''
+  const resolvedUri = resolveMediaUrl(rawUri)
+  const hasRealVideo = isVideoUri(rawUri) && !videoFailed
+  const videoSrc = compact && resolvedUri && !resolvedUri.includes('#') ? `${resolvedUri}#t=0.1` : resolvedUri
   const meta = asset?.asset_metadata || {}
+
+  useEffect(() => {
+    setVideoFailed(false)
+  }, [rawUri, lesson.id])
 
   const rawScenes: Array<{ time: string; caption: string }> =
     meta.scenes && meta.scenes.length > 0
@@ -108,21 +104,21 @@ export function ReelVideoCanvas({ lesson, active, compact = false }: ReelVideoCa
         }
       }
 
-      // Soft warm study lamp & cobalt glow
+      // Subtle muted sage & slate ambient glow
       const lamp1 = ctx.createRadialGradient(w * 0.25, h * 0.2, 8, w * 0.25, h * 0.2, w * 0.55)
-      lamp1.addColorStop(0, 'rgba(250, 204, 21, 0.16)')
+      lamp1.addColorStop(0, 'rgba(202, 216, 184, 0.14)')
       lamp1.addColorStop(1, 'rgba(0, 0, 0, 0)')
       ctx.fillStyle = lamp1
       ctx.fillRect(0, 0, w, h)
 
       const lamp2 = ctx.createRadialGradient(w * 0.8, h * 0.65, 8, w * 0.8, h * 0.65, w * 0.55)
-      lamp2.addColorStop(0, 'rgba(37, 99, 235, 0.22)')
+      lamp2.addColorStop(0, 'rgba(180, 197, 216, 0.14)')
       lamp2.addColorStop(1, 'rgba(0, 0, 0, 0)')
       ctx.fillStyle = lamp2
       ctx.fillRect(0, 0, w, h)
 
       // Orbiting geometric compass arcs
-      ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)'
+      ctx.strokeStyle = 'rgba(202, 216, 184, 0.3)'
       ctx.lineWidth = 2
       ctx.beginPath()
       const cx = w / 2
@@ -131,17 +127,17 @@ export function ReelVideoCanvas({ lesson, active, compact = false }: ReelVideoCa
       ctx.arc(cx, cy, ringR, elapsed * 0.55, elapsed * 0.55 + Math.PI * 1.4)
       ctx.stroke()
 
-      ctx.strokeStyle = 'rgba(96, 165, 250, 0.28)'
+      ctx.strokeStyle = 'rgba(180, 197, 216, 0.24)'
       ctx.lineWidth = 1.5
       ctx.beginPath()
       ctx.arc(cx, cy, ringR * 1.32, -elapsed * 0.4, -elapsed * 0.4 + Math.PI * 1.15)
       ctx.stroke()
 
-      // Subtle chalk dust particles
+      // Subtle dust particles
       for (let p = 0; p < 12; p++) {
         const px = ((w * ((p * 73) % 100)) / 100 + elapsed * (10 + (p % 5) * 3)) % w
         const py = (h * ((p * 41) % 100)) / 100 + Math.sin(elapsed * 1.4 + p) * 10
-        ctx.fillStyle = p % 3 === 0 ? 'rgba(250, 204, 21, 0.55)' : 'rgba(245, 242, 234, 0.3)'
+        ctx.fillStyle = p % 3 === 0 ? 'rgba(202, 216, 184, 0.45)' : 'rgba(245, 242, 234, 0.24)'
         ctx.beginPath()
         ctx.arc(px, py, (p % 2) + 1.4, 0, Math.PI * 2)
         ctx.fill()
@@ -151,8 +147,8 @@ export function ReelVideoCanvas({ lesson, active, compact = false }: ReelVideoCa
         const sceneIdx = Math.min(rawScenes.length - 1, Math.floor((t / cycle) * rawScenes.length))
         const scene = rawScenes[sceneIdx]
 
-        // Highlighter Yellow Topic Pill
-        ctx.fillStyle = '#FACC15'
+        // Muted Sage Topic Pill
+        ctx.fillStyle = '#CAD8B8'
         const pillText = lesson.topic_name.toUpperCase()
         ctx.font = '700 12px "JetBrains Mono", monospace'
         const pillW = ctx.measureText(pillText).width + 28
@@ -162,7 +158,7 @@ export function ReelVideoCanvas({ lesson, active, compact = false }: ReelVideoCa
         ctx.roundRect(pillX, pillY, pillW, 28, 14)
         ctx.fill()
 
-        ctx.fillStyle = '#141413'
+        ctx.fillStyle = '#181A17'
         ctx.textAlign = 'center'
         ctx.fillText(pillText, cx, pillY + 18)
 
@@ -200,15 +196,17 @@ export function ReelVideoCanvas({ lesson, active, compact = false }: ReelVideoCa
   }, [active, paused, hasRealVideo, compact, lesson.id, lesson.topic_name, lesson.title])
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#141517]">
+    <div className="relative h-full w-full overflow-hidden bg-[#181A17]">
       {hasRealVideo ? (
         <video
           ref={videoRef}
-          src={storageUri}
+          src={videoSrc}
+          preload="metadata"
           playsInline
           autoPlay={active}
           loop
           muted={muted}
+          onError={() => setVideoFailed(true)}
           onTimeUpdate={(e) => {
             const v = e.currentTarget
             if (v.duration) setProgress((v.currentTime / v.duration) * 100)
@@ -255,7 +253,7 @@ export function ReelVideoCanvas({ lesson, active, compact = false }: ReelVideoCa
 
           <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 h-1 bg-white/20">
             <div
-              className="h-full bg-[#FACC15] transition-[width] duration-150"
+              className="h-full bg-[#CAD8B8] transition-[width] duration-150"
               style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
             />
           </div>

@@ -121,7 +121,7 @@ export function CreatePostModal({ open, onClose, onCreated }: CreatePostModalPro
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Film className="h-5 w-5 text-[#1D4ED8] dark:text-[#FACC15]" />
+            <Film className="h-5 w-5 text-[#5D7253] dark:text-[#CAD8B8]" />
             <h3 className="text-lg font-bold">Create Reel / Lesson</h3>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className="icon-btn h-9 w-9">
@@ -221,8 +221,8 @@ export function CreatePostModal({ open, onClose, onCreated }: CreatePostModalPro
           />
         </div>
 
-        <div className="space-y-2 rounded-2xl border border-dashed border-[#D6CFC0] p-3 dark:border-[#2F323C]">
-          <label className="flex cursor-pointer items-center justify-center gap-2 text-xs font-bold text-[#1D4ED8] dark:text-[#60A5FA]">
+        <div className="space-y-2 rounded-2xl border border-dashed border-[#D9D3C5] p-3 dark:border-[#2C302C]">
+          <label className="flex cursor-pointer items-center justify-center gap-2 text-xs font-bold text-[#4A627A] dark:text-[#B4C5D8]">
             <Upload className="h-4 w-4" />
             <span>{uploading ? 'Uploading video...' : 'Upload MP4 / WebM video (optional)'}</span>
             <input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={handleFileUpload} className="hidden" />

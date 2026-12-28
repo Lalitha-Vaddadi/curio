@@ -9,112 +9,112 @@
   }
 
   body {
-    background-color: #121211;
-    color: #141413;
+    background-color: #141513;
+    color: #181a17;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   html.dark body {
-    background-color: #0b0b0c;
-    color: #f5f2ea;
+    background-color: #0d0e0d;
+    color: #f3f1eb;
   }
 }
 
-/* Warm Cream Dot-Grid Notebook Paper (Light Default) */
+/* Warm Cream Dot-Grid Canvas (No Notepad Rings) */
 .notebook-paper {
-  background-color: #faf7f0;
-  background-image: radial-gradient(rgba(20, 20, 19, 0.16) 1.15px, transparent 1.15px);
-  background-size: 18px 18px;
-  color: #141413;
+  background-color: #faf8f3;
+  background-image: radial-gradient(rgba(24, 26, 23, 0.13) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #181a17;
 }
 
-/* Dark Chalkboard Dot-Grid Notebook Paper */
+/* Dark Charcoal Dot-Grid Canvas */
 html.dark .notebook-paper {
-  background-color: #141517;
-  background-image: radial-gradient(rgba(245, 242, 234, 0.14) 1.15px, transparent 1.15px);
-  background-size: 18px 18px;
-  color: #f5f2ea;
+  background-color: #141614;
+  background-image: radial-gradient(rgba(243, 241, 235, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #f3f1eb;
 }
 
-/* Library Graph / Dot Margin Grid */
+/* Subtle Graph Grid for Library Folders */
 .library-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(20, 20, 19, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 19, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(24, 26, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 26, 23, 0.045) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 html.dark .library-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(245, 242, 234, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 242, 234, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(243, 241, 235, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 241, 235, 0.04) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
-/* Tactile Stationery Index Cards */
+/* Editorial Cards */
 .glass-card {
-  background-color: #fffefa;
-  border: 1.5px solid #d6cfc0;
-  color: #141413;
-  box-shadow: 0 3px 0 rgba(20, 20, 19, 0.07), 0 8px 20px rgba(20, 20, 19, 0.05);
+  background-color: #ffffff;
+  border: 1px solid #dfd9cc;
+  color: #181a17;
+  box-shadow: 0 2px 10px rgba(20, 22, 19, 0.045);
 }
 
 html.dark .glass-card {
-  background-color: #1d1f24;
-  border: 1.5px solid #2f323c;
-  color: #f5f2ea;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  background-color: #1b1d1b;
+  border: 1px solid #2c302c;
+  color: #f3f1eb;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
 }
 
 /* Bottom Sheets & Drawers */
 .sheet-panel {
-  background-color: #faf7f0;
-  border: 1.5px solid #d6cfc0;
-  color: #141413;
-  box-shadow: 0 -10px 35px rgba(18, 18, 17, 0.28);
+  background-color: #faf8f3;
+  border: 1px solid #dfd9cc;
+  color: #181a17;
+  box-shadow: 0 -10px 32px rgba(18, 19, 17, 0.22);
 }
 
 html.dark .sheet-panel {
-  background-color: #191b20;
-  border: 1.5px solid #2f323c;
-  color: #f5f2ea;
-  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6);
+  background-color: #181a18;
+  border: 1px solid #2c302c;
+  color: #f3f1eb;
+  box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.55);
 }
 
-/* Crisp Notebook Form Inputs */
+/* Crisp Form Inputs */
 .input-field {
   width: 100%;
   border-radius: 0.9rem;
-  border: 1.5px solid #d6cfc0;
+  border: 1.5px solid #d9d3c5;
   background-color: #ffffff;
   padding: 0.75rem 1rem;
   font-size: 1rem;
-  color: #141413;
+  color: #181a17;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .input-field::placeholder {
-  color: #787368;
+  color: #7d796f;
 }
 .input-field:focus {
-  border-color: #1d4ed8;
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  border-color: #5d7253;
+  box-shadow: 0 0 0 3px rgba(169, 189, 152, 0.25);
 }
 
 html.dark .input-field {
-  border: 1.5px solid #2f323c;
-  background-color: #121317;
-  color: #f5f2ea;
+  border: 1.5px solid #2e322e;
+  background-color: #121412;
+  color: #f3f1eb;
 }
 html.dark .input-field::placeholder {
-  color: #7f7b72;
+  color: #7b7a73;
 }
 html.dark .input-field:focus {
-  border-color: #facc15;
-  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.15);
+  border-color: #cad8b8;
+  box-shadow: 0 0 0 3px rgba(202, 216, 184, 0.18);
 }
 
-/* Tactile Round Stationery Icon Button */
+/* Round Stationery Icon Button */
 .icon-btn {
   display: flex;
   height: 2.5rem;
@@ -122,73 +122,73 @@ html.dark .input-field:focus {
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 1.5px solid #d6cfc0;
-  background-color: #fffefa;
-  color: #141413;
-  box-shadow: 0 2px 0 rgba(20, 20, 19, 0.08);
+  border: 1px solid #dcd6c8;
+  background-color: #ffffff;
+  color: #181a17;
+  box-shadow: 0 1px 4px rgba(20, 22, 19, 0.06);
   transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
 .icon-btn:hover {
-  background-color: #f3ede0;
-  border-color: #1e1e1c;
+  background-color: #f2eee4;
+  border-color: #b7c6a5;
 }
 
 html.dark .icon-btn {
-  border: 1.5px solid #2f323c;
-  background-color: #1d1f24;
-  color: #f5f2ea;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  border: 1px solid #2e322e;
+  background-color: #1c1e1c;
+  color: #f3f1eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 html.dark .icon-btn:hover {
-  background-color: #272a31;
-  border-color: #464a58;
+  background-color: #252825;
+  border-color: #4a5446;
 }
 
 /* Muted Paper Tab / Chip */
 .pill-muted {
-  background-color: #efe9dc;
-  border: 1px solid #d6cfc0;
-  color: #2c2b27;
+  background-color: #f0ece2;
+  border: 1px solid #dcd6c8;
+  color: #2c2e29;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .pill-muted:hover {
-  background-color: #e5decb;
-  border-color: #bfb6a3;
+  background-color: #e6e0d2;
+  border-color: #c7bfae;
 }
 
 html.dark .pill-muted {
-  background-color: #22252b;
-  border: 1px solid #323640;
-  color: #e6e2d8;
+  background-color: #222522;
+  border: 1px solid #313631;
+  color: #e5e2d8;
 }
 html.dark .pill-muted:hover {
-  background-color: #2c3038;
+  background-color: #2a2e2a;
 }
 
 /* Secondary Graphite / Chalk Text */
 .text-muted {
-  color: #545149;
+  color: #5c5950;
 }
 html.dark .text-muted {
-  color: #a8a49b;
+  color: #a3a095;
 }
 
-/* Highlighter Marker Underline Accent */
+/* Muted Pastel Sage Underline Accent */
 .highlighter-mark {
-  background: linear-gradient(180deg, transparent 58%, rgba(250, 204, 21, 0.55) 58%);
+  background: linear-gradient(180deg, transparent 62%, rgba(202, 216, 184, 0.65) 62%);
   padding: 0 2px;
 }
 
-/* Primary Highlighter CTA Helper */
+/* Primary Muted Pastel Sage CTA */
 .btn-highlighter {
-  background-color: #facc15;
-  color: #141413;
-  border: 1.5px solid rgba(20, 20, 19, 0.18);
-  box-shadow: 0 2px 0 rgba(20, 20, 19, 0.16);
+  background-color: #cad8b8;
+  color: #181a17;
+  border: 1px solid #aab996;
+  box-shadow: 0 1px 3px rgba(20, 22, 19, 0.08);
   transition: transform 0.12s ease, background-color 0.15s ease;
 }
 .btn-highlighter:hover {
-  background-color: #fde047;
+  background-color: #bfd0aa;
 }
 .btn-highlighter:active {
   transform: translateY(1px);

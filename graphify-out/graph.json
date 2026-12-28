@@ -14,9 +14,9 @@
     }
   },
   "stats": {
-    "files": 287,
-    "nodes": 825,
-    "edges": 719,
+    "files": 289,
+    "nodes": 832,
+    "edges": 723,
     "communities": 8
   },
   "communities": {
@@ -248,6 +248,8 @@
       "backend/app/services/ai_tutor_service.py::_call_openai",
       "backend/app/services/ai_tutor_service.py::ask_contextual_tutor",
       "file:backend/app/services/email_service.py",
+      "backend/app/services/email_service.py::_extract_provider_error",
+      "backend/app/services/email_service.py::send_verification_email_with_status",
       "backend/app/services/email_service.py::send_verification_email",
       "file:backend/app/services/feed_service.py",
       "backend/app/services/feed_service.py::serialize_user_summary",
@@ -278,6 +280,8 @@
       "file:backend/app/services/profile_service.py",
       "backend/app/services/profile_service.py::get_profile_stats",
       "file:backend/app/services/storage_service.py",
+      "backend/app/services/storage_service.py::_get_s3_client",
+      "backend/app/services/storage_service.py::resolve_accessible_media_url",
       "backend/app/services/storage_service.py::_validate_magic_bytes",
       "backend/app/services/storage_service.py::store_uploaded_media"
     ],
@@ -323,8 +327,6 @@
       "frontend/src/components/layout/AppShell.tsx::NavDestination",
       "frontend/src/components/layout/AppShell.tsx::PRIMARY_NAV_ITEMS",
       "frontend/src/components/layout/AppShell.tsx::AppShell",
-      "file:frontend/src/components/layout/SpiralBinding.tsx",
-      "frontend/src/components/layout/SpiralBinding.tsx::SpiralBinding",
       "file:frontend/src/components/library/SaveSheet.tsx",
       "frontend/src/components/library/SaveSheet.tsx::SaveSheet",
       "file:frontend/src/components/tutor/AiTutorDrawer.tsx",
@@ -354,6 +356,8 @@
       "frontend/src/context/TutorContext.tsx::useTutor",
       "file:frontend/src/index.css",
       "file:frontend/src/lib/api.ts",
+      "frontend/src/lib/api.ts::resolveMediaUrl",
+      "frontend/src/lib/api.ts::isVideoUri",
       "frontend/src/lib/api.ts::ApiError",
       "frontend/src/lib/api.ts::getStoredToken",
       "frontend/src/lib/api.ts::setStoredToken",
@@ -853,7 +857,10 @@
       "file:.agents/skills/security-audit-18/SKILL.md"
     ],
     "infra_docs": [
+      "file:.env.local",
       "file:.gitignore",
+      "file:.vercel/project.json",
+      "file:.vercel/README.txt",
       "file:DEPLOY.md",
       "file:docker-compose.prod.yml",
       "file:docs/SECURITY_AUDIT_18.md",
@@ -4400,12 +4407,36 @@
       "ext": ".md"
     },
     {
+      "id": "file:.env.local",
+      "label": ".env.local",
+      "type": "file",
+      "file": ".env.local",
+      "community": "infra_docs",
+      "ext": ".local"
+    },
+    {
       "id": "file:.gitignore",
       "label": ".gitignore",
       "type": "file",
       "file": ".gitignore",
       "community": "infra_docs",
       "ext": ""
+    },
+    {
+      "id": "file:.vercel/project.json",
+      "label": "project.json",
+      "type": "file",
+      "file": ".vercel/project.json",
+      "community": "infra_docs",
+      "ext": ".json"
+    },
+    {
+      "id": "file:.vercel/README.txt",
+      "label": "README.txt",
+      "type": "file",
+      "file": ".vercel/README.txt",
+      "community": "infra_docs",
+      "ext": ".txt"
     },
     {
       "id": "file:backend/.env.example",
@@ -4877,7 +4908,7 @@
       "type": "function",
       "file": "backend/app/routers/auth.py",
       "community": "backend_routers",
-      "line": 115
+      "line": 116
     },
     {
       "id": "backend/app/routers/auth.py::resend_verification",
@@ -4885,7 +4916,7 @@
       "type": "function",
       "file": "backend/app/routers/auth.py",
       "community": "backend_routers",
-      "line": 150
+      "line": 151
     },
     {
       "id": "backend/app/routers/auth.py::login",
@@ -4893,7 +4924,7 @@
       "type": "function",
       "file": "backend/app/routers/auth.py",
       "community": "backend_routers",
-      "line": 174
+      "line": 176
     },
     {
       "id": "backend/app/routers/auth.py::get_me",
@@ -4901,7 +4932,7 @@
       "type": "function",
       "file": "backend/app/routers/auth.py",
       "community": "backend_routers",
-      "line": 204
+      "line": 206
     },
     {
       "id": "file:backend/app/routers/discover.py",
@@ -5405,7 +5436,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 138
+      "line": 139
     },
     {
       "id": "backend/app/schemas.py::UpdateInterestsRequest",
@@ -5413,7 +5444,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 148
+      "line": 149
     },
     {
       "id": "backend/app/schemas.py::CategoryOut",
@@ -5421,7 +5452,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 154
+      "line": 155
     },
     {
       "id": "backend/app/schemas.py::TopicOut",
@@ -5429,7 +5460,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 163
+      "line": 164
     },
     {
       "id": "backend/app/schemas.py::ConceptSummary",
@@ -5437,7 +5468,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 172
+      "line": 173
     },
     {
       "id": "backend/app/schemas.py::ConceptRelationOut",
@@ -5445,7 +5476,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 184
+      "line": 185
     },
     {
       "id": "backend/app/schemas.py::LessonSourceOut",
@@ -5453,7 +5484,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 196
+      "line": 197
     },
     {
       "id": "backend/app/schemas.py::LessonAssetOut",
@@ -5461,7 +5492,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 204
+      "line": 205
     },
     {
       "id": "backend/app/schemas.py::QuestionOut",
@@ -5469,7 +5500,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 211
+      "line": 212
     },
     {
       "id": "backend/app/schemas.py::QuizOut",
@@ -5477,7 +5508,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 219
+      "line": 220
     },
     {
       "id": "backend/app/schemas.py::LessonCard",
@@ -5485,7 +5516,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 228
+      "line": 229
     },
     {
       "id": "backend/app/schemas.py::LessonCommentOut",
@@ -5493,7 +5524,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 260
+      "line": 261
     },
     {
       "id": "backend/app/schemas.py::LessonCommentCreateRequest",
@@ -5501,7 +5532,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 268
+      "line": 269
     },
     {
       "id": "backend/app/schemas.py::LessonCreateRequest",
@@ -5509,7 +5540,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 272
+      "line": 273
     },
     {
       "id": "backend/app/schemas.py::ViewResponse",
@@ -5517,7 +5548,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 285
+      "line": 286
     },
     {
       "id": "backend/app/schemas.py::FeedEntry",
@@ -5525,7 +5556,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 290
+      "line": 291
     },
     {
       "id": "backend/app/schemas.py::FeedResponse",
@@ -5533,7 +5564,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 297
+      "line": 298
     },
     {
       "id": "backend/app/schemas.py::ConceptDetailOut",
@@ -5541,7 +5572,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 304
+      "line": 305
     },
     {
       "id": "backend/app/schemas.py::LessonProgressRequest",
@@ -5549,7 +5580,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 311
+      "line": 312
     },
     {
       "id": "backend/app/schemas.py::ReactionResponse",
@@ -5557,7 +5588,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 316
+      "line": 317
     },
     {
       "id": "backend/app/schemas.py::ShareResponse",
@@ -5565,7 +5596,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 322
+      "line": 323
     },
     {
       "id": "backend/app/schemas.py::DismissLessonRequest",
@@ -5573,7 +5604,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 328
+      "line": 329
     },
     {
       "id": "backend/app/schemas.py::ReportContentRequest",
@@ -5581,7 +5612,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 332
+      "line": 333
     },
     {
       "id": "backend/app/schemas.py::QuizAttemptRequest",
@@ -5589,7 +5620,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 337
+      "line": 338
     },
     {
       "id": "backend/app/schemas.py::QuestionFeedback",
@@ -5597,7 +5628,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 342
+      "line": 343
     },
     {
       "id": "backend/app/schemas.py::QuizAttemptResponse",
@@ -5605,7 +5636,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 351
+      "line": 352
     },
     {
       "id": "backend/app/schemas.py::SaveItemRequest",
@@ -5613,7 +5644,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 362
+      "line": 363
     },
     {
       "id": "backend/app/schemas.py::SavedItemOut",
@@ -5621,7 +5652,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 370
+      "line": 371
     },
     {
       "id": "backend/app/schemas.py::SaveItemResponse",
@@ -5629,7 +5660,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 379
+      "line": 380
     },
     {
       "id": "backend/app/schemas.py::CollectionCreateRequest",
@@ -5637,7 +5668,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 384
+      "line": 385
     },
     {
       "id": "backend/app/schemas.py::CollectionUpdateRequest",
@@ -5645,7 +5676,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 390
+      "line": 391
     },
     {
       "id": "backend/app/schemas.py::CollectionItemOut",
@@ -5653,7 +5684,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 396
+      "line": 397
     },
     {
       "id": "backend/app/schemas.py::CollectionOut",
@@ -5661,7 +5692,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 403
+      "line": 404
     },
     {
       "id": "backend/app/schemas.py::CollectionAddItemRequest",
@@ -5669,7 +5700,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 417
+      "line": 418
     },
     {
       "id": "backend/app/schemas.py::MoveCollectionItemRequest",
@@ -5677,7 +5708,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 421
+      "line": 422
     },
     {
       "id": "backend/app/schemas.py::NoteCreateRequest",
@@ -5685,7 +5716,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 425
+      "line": 426
     },
     {
       "id": "backend/app/schemas.py::NoteOut",
@@ -5693,7 +5724,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 431
+      "line": 432
     },
     {
       "id": "backend/app/schemas.py::LearningHistoryOut",
@@ -5701,7 +5732,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 440
+      "line": 441
     },
     {
       "id": "backend/app/schemas.py::LibraryOverviewResponse",
@@ -5709,7 +5740,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 448
+      "line": 449
     },
     {
       "id": "backend/app/schemas.py::SearchResponse",
@@ -5717,7 +5748,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 458
+      "line": 459
     },
     {
       "id": "backend/app/schemas.py::CreatorProfileResponse",
@@ -5725,7 +5756,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 466
+      "line": 467
     },
     {
       "id": "backend/app/schemas.py::TutorMessageTurn",
@@ -5733,7 +5764,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 475
+      "line": 476
     },
     {
       "id": "backend/app/schemas.py::TutorAskRequest",
@@ -5741,7 +5772,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 480
+      "line": 481
     },
     {
       "id": "backend/app/schemas.py::TutorSuggestedLesson",
@@ -5749,7 +5780,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 497
+      "line": 498
     },
     {
       "id": "backend/app/schemas.py::TutorAskResponse",
@@ -5757,7 +5788,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 504
+      "line": 505
     },
     {
       "id": "backend/app/schemas.py::AchievementOut",
@@ -5765,7 +5796,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 516
+      "line": 517
     },
     {
       "id": "backend/app/schemas.py::ProfileStatsResponse",
@@ -5773,7 +5804,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 523
+      "line": 524
     },
     {
       "id": "backend/app/schemas.py::FocusSessionStartRequest",
@@ -5781,7 +5812,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 533
+      "line": 534
     },
     {
       "id": "backend/app/schemas.py::FocusSessionItemOut",
@@ -5789,7 +5820,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 539
+      "line": 540
     },
     {
       "id": "backend/app/schemas.py::FocusSessionOut",
@@ -5797,7 +5828,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 546
+      "line": 547
     },
     {
       "id": "backend/app/schemas.py::FocusSummaryResponse",
@@ -5805,7 +5836,7 @@
       "type": "class",
       "file": "backend/app/schemas.py",
       "community": "backend_core",
-      "line": 556
+      "line": 557
     },
     {
       "id": "file:backend/app/security.py",
@@ -6016,12 +6047,28 @@
       "ext": ".py"
     },
     {
+      "id": "backend/app/services/email_service.py::_extract_provider_error",
+      "label": "_extract_provider_error",
+      "type": "function",
+      "file": "backend/app/services/email_service.py",
+      "community": "backend_services",
+      "line": 14
+    },
+    {
+      "id": "backend/app/services/email_service.py::send_verification_email_with_status",
+      "label": "send_verification_email_with_status",
+      "type": "function",
+      "file": "backend/app/services/email_service.py",
+      "community": "backend_services",
+      "line": 37
+    },
+    {
       "id": "backend/app/services/email_service.py::send_verification_email",
       "label": "send_verification_email",
       "type": "function",
       "file": "backend/app/services/email_service.py",
       "community": "backend_services",
-      "line": 13
+      "line": 145
     },
     {
       "id": "file:backend/app/services/feed_service.py",
@@ -6037,7 +6084,7 @@
       "type": "function",
       "file": "backend/app/services/feed_service.py",
       "community": "backend_services",
-      "line": 41
+      "line": 42
     },
     {
       "id": "backend/app/services/feed_service.py::serialize_concept_summary",
@@ -6045,7 +6092,7 @@
       "type": "function",
       "file": "backend/app/services/feed_service.py",
       "community": "backend_services",
-      "line": 73
+      "line": 74
     },
     {
       "id": "backend/app/services/feed_service.py::serialize_quiz",
@@ -6053,7 +6100,7 @@
       "type": "function",
       "file": "backend/app/services/feed_service.py",
       "community": "backend_services",
-      "line": 92
+      "line": 93
     },
     {
       "id": "backend/app/services/feed_service.py::get_user_context_sets",
@@ -6061,7 +6108,7 @@
       "type": "function",
       "file": "backend/app/services/feed_service.py",
       "community": "backend_services",
-      "line": 112
+      "line": 113
     },
     {
       "id": "backend/app/services/feed_service.py::serialize_lesson_card",
@@ -6069,7 +6116,7 @@
       "type": "function",
       "file": "backend/app/services/feed_service.py",
       "community": "backend_services",
-      "line": 154
+      "line": 155
     },
     {
       "id": "backend/app/services/feed_service.py::list_categories",
@@ -6077,7 +6124,7 @@
       "type": "function",
       "file": "backend/app/services/feed_service.py",
       "community": "backend_services",
-      "line": 232
+      "line": 233
     },
     {
       "id": "backend/app/services/feed_service.py::list_topics",
@@ -6085,7 +6132,7 @@
       "type": "function",
       "file": "backend/app/services/feed_service.py",
       "community": "backend_services",
-      "line": 252
+      "line": 253
     },
     {
       "id": "backend/app/services/feed_service.py::get_feed",
@@ -6093,7 +6140,7 @@
       "type": "function",
       "file": "backend/app/services/feed_service.py",
       "community": "backend_services",
-      "line": 272
+      "line": 273
     },
     {
       "id": "backend/app/services/feed_service.py::search_catalog",
@@ -6101,7 +6148,7 @@
       "type": "function",
       "file": "backend/app/services/feed_service.py",
       "community": "backend_services",
-      "line": 397
+      "line": 398
     },
     {
       "id": "backend/app/services/feed_service.py::serialize_collection",
@@ -6109,7 +6156,7 @@
       "type": "function",
       "file": "backend/app/services/feed_service.py",
       "community": "backend_services",
-      "line": 487
+      "line": 488
     },
     {
       "id": "backend/app/services/feed_service.py::get_concept_detail",
@@ -6117,7 +6164,7 @@
       "type": "function",
       "file": "backend/app/services/feed_service.py",
       "community": "backend_services",
-      "line": 535
+      "line": 536
     },
     {
       "id": "file:backend/app/services/library_service.py",
@@ -6256,12 +6303,28 @@
       "ext": ".py"
     },
     {
+      "id": "backend/app/services/storage_service.py::_get_s3_client",
+      "label": "_get_s3_client",
+      "type": "function",
+      "file": "backend/app/services/storage_service.py",
+      "community": "backend_services",
+      "line": 31
+    },
+    {
+      "id": "backend/app/services/storage_service.py::resolve_accessible_media_url",
+      "label": "resolve_accessible_media_url",
+      "type": "function",
+      "file": "backend/app/services/storage_service.py",
+      "community": "backend_services",
+      "line": 48
+    },
+    {
       "id": "backend/app/services/storage_service.py::_validate_magic_bytes",
       "label": "_validate_magic_bytes",
       "type": "function",
       "file": "backend/app/services/storage_service.py",
       "community": "backend_services",
-      "line": 17
+      "line": 83
     },
     {
       "id": "backend/app/services/storage_service.py::store_uploaded_media",
@@ -6269,7 +6332,7 @@
       "type": "function",
       "file": "backend/app/services/storage_service.py",
       "community": "backend_services",
-      "line": 33
+      "line": 99
     },
     {
       "id": "file:backend/Dockerfile",
@@ -6730,21 +6793,6 @@
       "community": "frontend_components"
     },
     {
-      "id": "file:frontend/src/components/layout/SpiralBinding.tsx",
-      "label": "SpiralBinding.tsx",
-      "type": "file",
-      "file": "frontend/src/components/layout/SpiralBinding.tsx",
-      "community": "frontend_components",
-      "ext": ".tsx"
-    },
-    {
-      "id": "frontend/src/components/layout/SpiralBinding.tsx::SpiralBinding",
-      "label": "SpiralBinding",
-      "type": "symbol",
-      "file": "frontend/src/components/layout/SpiralBinding.tsx",
-      "community": "frontend_components"
-    },
-    {
       "id": "file:frontend/src/components/library/SaveSheet.tsx",
       "label": "SaveSheet.tsx",
       "type": "file",
@@ -6862,6 +6910,20 @@
       "file": "frontend/src/lib/api.ts",
       "community": "frontend_state",
       "ext": ".ts"
+    },
+    {
+      "id": "frontend/src/lib/api.ts::resolveMediaUrl",
+      "label": "resolveMediaUrl",
+      "type": "symbol",
+      "file": "frontend/src/lib/api.ts",
+      "community": "frontend_state"
+    },
+    {
+      "id": "frontend/src/lib/api.ts::isVideoUri",
+      "label": "isVideoUri",
+      "type": "symbol",
+      "file": "frontend/src/lib/api.ts",
+      "community": "frontend_state"
     },
     {
       "id": "frontend/src/lib/api.ts::ApiError",
@@ -10295,6 +10357,18 @@
     },
     {
       "source": "file:backend/app/services/email_service.py",
+      "target": "backend/app/services/email_service.py::_extract_provider_error",
+      "relation": "defines",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:backend/app/services/email_service.py",
+      "target": "backend/app/services/email_service.py::send_verification_email_with_status",
+      "relation": "defines",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:backend/app/services/email_service.py",
       "target": "backend/app/services/email_service.py::send_verification_email",
       "relation": "defines",
       "confidence": "EXTRACTED"
@@ -10302,6 +10376,12 @@
     {
       "source": "file:backend/app/services/feed_service.py",
       "target": "app.models",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:backend/app/services/feed_service.py",
+      "target": "app.services.storage_service",
       "relation": "imports_from",
       "confidence": "EXTRACTED"
     },
@@ -10495,6 +10575,18 @@
       "source": "file:backend/app/services/storage_service.py",
       "target": "app.config",
       "relation": "imports_from",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:backend/app/services/storage_service.py",
+      "target": "backend/app/services/storage_service.py::_get_s3_client",
+      "relation": "defines",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:backend/app/services/storage_service.py",
+      "target": "backend/app/services/storage_service.py::resolve_accessible_media_url",
+      "relation": "defines",
       "confidence": "EXTRACTED"
     },
     {
@@ -10702,12 +10794,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "source": "file:frontend/src/components/common/SplashScreen.tsx",
-      "target": "../layout/SpiralBinding",
-      "relation": "imports_from",
-      "confidence": "EXTRACTED"
-    },
-    {
       "source": "file:frontend/src/components/common/States.tsx",
       "target": "frontend/src/components/common/States.tsx::SkeletonCard",
       "relation": "exports",
@@ -10877,6 +10963,12 @@
     },
     {
       "source": "file:frontend/src/components/discover/ReelVideoCanvas.tsx",
+      "target": "../../lib/api",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:frontend/src/components/discover/ReelVideoCanvas.tsx",
       "target": "../../types/api",
       "relation": "imports_from",
       "confidence": "EXTRACTED"
@@ -10909,18 +11001,6 @@
       "source": "file:frontend/src/components/layout/AppShell.tsx",
       "target": "../common/States",
       "relation": "imports_from",
-      "confidence": "EXTRACTED"
-    },
-    {
-      "source": "file:frontend/src/components/layout/AppShell.tsx",
-      "target": "./SpiralBinding",
-      "relation": "imports_from",
-      "confidence": "EXTRACTED"
-    },
-    {
-      "source": "file:frontend/src/components/layout/SpiralBinding.tsx",
-      "target": "frontend/src/components/layout/SpiralBinding.tsx::SpiralBinding",
-      "relation": "exports",
       "confidence": "EXTRACTED"
     },
     {
@@ -11033,6 +11113,18 @@
     },
     {
       "source": "file:frontend/src/lib/api.ts",
+      "target": "frontend/src/lib/api.ts::resolveMediaUrl",
+      "relation": "exports",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:frontend/src/lib/api.ts",
+      "target": "frontend/src/lib/api.ts::isVideoUri",
+      "relation": "exports",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:frontend/src/lib/api.ts",
       "target": "frontend/src/lib/api.ts::ApiError",
       "relation": "exports",
       "confidence": "EXTRACTED"
@@ -11101,12 +11193,6 @@
       "source": "file:frontend/src/pages/AuthPage.tsx",
       "target": "frontend/src/pages/AuthPage.tsx::AuthPage",
       "relation": "exports",
-      "confidence": "EXTRACTED"
-    },
-    {
-      "source": "file:frontend/src/pages/AuthPage.tsx",
-      "target": "../components/layout/SpiralBinding",
-      "relation": "imports_from",
       "confidence": "EXTRACTED"
     },
     {
