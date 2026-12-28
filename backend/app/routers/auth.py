@@ -24,7 +24,7 @@ from app.security import (
     verify_password,
     verify_verification_code,
 )
-from app.services.email_service import send_verification_email
+from app.services.email_service import send_verification_email_with_status
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -99,7 +99,7 @@ def register(req: RegisterRequest, db: Session = Depends(get_db)):
     db.refresh(user)
 
     settings = get_settings()
-    email_sent, dev_code = send_verification_email(user.email, user.display_name, code)
+    email_sent, dev_code, email_error = send_verification_email_with_status(user.email, user.display_name, code)
     token = create_access_token(user.id)
     return AuthResponse(
         access_token=token,
@@ -108,6 +108,7 @@ def register(req: RegisterRequest, db: Session = Depends(get_db)):
         email_sent=email_sent,
         email_delivery_configured=settings.email_provider_configured,
         dev_verification_code=dev_code,
+        email_error=email_error,
     )
 
 
@@ -160,13 +161,14 @@ def resend_verification(req: ResendVerificationRequest, db: Session = Depends(ge
     user.verification_code_hash = hash_verification_code(code)
     user.verification_expires_at = datetime.now(timezone.utc) + timedelta(minutes=15)
     db.commit()
-    email_sent, dev_code = send_verification_email(user.email, user.display_name, code)
+    email_sent, dev_code, email_error = send_verification_email_with_status(user.email, user.display_name, code)
     return {
         "email_verified": False,
         "email_sent": email_sent,
         "email_delivery_configured": settings.email_provider_configured,
-        "message": "Verification code sent." if email_sent else "Email provider not configured yet.",
+        "message": "Verification code sent." if email_sent else (email_error or "Email provider not configured yet."),
         "dev_verification_code": dev_code,
+        "email_error": email_error,
     }
 
 

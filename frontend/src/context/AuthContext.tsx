@@ -10,7 +10,7 @@ interface AuthContextValue {
   login: (identifier: string, password: string) => Promise<AuthResponse>
   register: (username: string, email: string, password: string, displayName: string) => Promise<AuthResponse>
   verifyEmail: (email: string, code: string) => Promise<AuthResponse>
-  resendVerification: (email: string) => Promise<{ emailSent: boolean; devCode: string | null }>
+  resendVerification: (email: string) => Promise<{ emailSent: boolean; devCode: string | null; message?: string | null }>
   logout: () => void
   refreshUser: () => Promise<void>
   setUser: React.Dispatch<React.SetStateAction<UserProfile | null>>
@@ -63,10 +63,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       method: 'POST',
       body: JSON.stringify({ username, email, password, display_name: displayName }),
     })
-    setStoredToken(res.access_token)
-    setUser(res.user)
     setEmailDeliveryConfigured(Boolean(res.email_delivery_configured))
     setDevVerificationCode(res.dev_verification_code || null)
+    // Stay on AuthPage for email verification when verification is pending
+    if (!res.verification_required || res.user.email_verified) {
+      setStoredToken(res.access_token)
+      setUser(res.user)
+    }
     return res
   }
 
@@ -87,6 +90,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       email_sent?: boolean
       email_delivery_configured?: boolean
       dev_verification_code?: string | null
+      message?: string | null
+      email_error?: string | null
     }>('/auth/resend-verification', {
       method: 'POST',
       body: JSON.stringify({ email }),
@@ -96,7 +101,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     const devCode = res.dev_verification_code || null
     setDevVerificationCode(devCode)
-    return { emailSent: Boolean(res.email_sent), devCode }
+    return { emailSent: Boolean(res.email_sent), devCode, message: res.email_error || res.message || null }
   }
 
   const logout = () => {

@@ -56,6 +56,7 @@ export interface AuthResponse {
   email_sent?: boolean
   email_delivery_configured?: boolean
   dev_verification_code?: string | null
+  email_error?: string | null
 }
 
 export interface Category {

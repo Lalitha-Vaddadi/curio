@@ -133,6 +133,7 @@ class AuthResponse(BaseModel):
     email_sent: bool = False
     email_delivery_configured: bool = False
     dev_verification_code: Optional[str] = None
+    email_error: Optional[str] = None
 
 
 class UpdateProfileRequest(BaseModel):

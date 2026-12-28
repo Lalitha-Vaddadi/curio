@@ -221,11 +221,23 @@ export function ProfilePage() {
             </button>
             <button
               type="button"
-              onClick={() =>
-                void resendVerification(user.email).then((r) =>
-                  setVerifyMsg(r.emailSent ? 'Code sent!' : 'Check email config.')
-                )
-              }
+              onClick={() => {
+                setVerifyErr(null)
+                setVerifyMsg(null)
+                void resendVerification(user.email)
+                  .then((r) => {
+                    if (r.emailSent) {
+                      setVerifyMsg('Code sent! Check Inbox or Spam.')
+                    } else if (r.devCode) {
+                      setVerifyMsg('Dev code refreshed above.')
+                    } else {
+                      setVerifyErr(r.message || 'Email provider not configured.')
+                    }
+                  })
+                  .catch((err) => {
+                    setVerifyErr(err instanceof Error ? err.message : 'Failed to send code.')
+                  })
+              }}
               className="pill-muted rounded-xl px-3 py-2 text-xs font-bold"
             >
               Resend

@@ -43,13 +43,20 @@ export function AuthPage() {
         await login(identifier, password)
       } else if (mode === 'register') {
         const res = await register(username, email, password, displayName)
-        if (res.verification_required && (res.email_sent || res.dev_verification_code)) {
+        if (res.verification_required && !res.user.email_verified) {
+          setEmail(res.user.email)
           setMode('verify')
-          setVerifyHint(
-            res.email_sent
-              ? `We sent a 6-digit code to ${res.user.email}.`
-              : 'Enter your verification code below.'
-          )
+          if (res.email_sent) {
+            setVerifyHint(`We sent a 6-digit code to ${res.user.email}. Check Spam/Promotions if not in Inbox.`)
+          } else if (res.dev_verification_code) {
+            setVerifyHint('Enter your dev verification code below.')
+          } else {
+            setVerifyHint(null)
+            setError(
+              res.email_error ||
+                'Account created, but verification email could not be delivered. Check server email settings.'
+            )
+          }
         }
       }
     } catch (err) {
@@ -144,11 +151,23 @@ export function AuthPage() {
                 <div className="flex justify-between text-xs font-bold">
                   <button
                     type="button"
-                    onClick={() =>
-                      void resendVerification(email).then((r) =>
-                        setVerifyHint(r.emailSent ? 'Code resent!' : 'Check email config.')
-                      )
-                    }
+                    onClick={() => {
+                      setError(null)
+                      void resendVerification(email)
+                        .then((r) => {
+                          if (r.emailSent) {
+                            setVerifyHint('Code resent! Check Inbox or Spam.')
+                          } else if (r.devCode) {
+                            setVerifyHint('Dev code refreshed below.')
+                          } else {
+                            setVerifyHint(null)
+                            setError(r.message || 'Verification email could not be sent.')
+                          }
+                        })
+                        .catch((err) => {
+                          setError(err instanceof Error ? err.message : 'Failed to resend verification code.')
+                        })
+                    }}
                     className="text-[#1D4ED8] hover:underline dark:text-[#60A5FA]"
                   >
                     Resend code
