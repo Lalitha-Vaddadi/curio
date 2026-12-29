@@ -166,6 +166,14 @@ export function DiscoverPage() {
     showToast('Link copied')
   }
 
+  const handleDeleteLesson = async (lessonId: string) => {
+    await apiRequest(`/lessons/${lessonId}`, { method: 'DELETE' })
+    setEntries((prev) => prev.filter((e) => !(e.entry_type === 'lesson' && e.lesson?.id === lessonId)))
+    setDetailLesson((curr) => (curr?.id === lessonId ? null : curr))
+    setReelOpenLessonId((curr) => (curr === lessonId ? null : curr))
+    showToast('Reel deleted')
+  }
+
   const handleToggleFollow = async (creatorId: string) => {
     if (!user) {
       navigate('/profile')
@@ -565,6 +573,7 @@ export function DiscoverPage() {
         onViewRecorded={(lid, vc) =>
           updateLessonInFeed(lid, (l) => ({ ...l, view_count: vc }))
         }
+        onDelete={handleDeleteLesson}
       />
 
       <LessonDetailModal
@@ -588,6 +597,7 @@ export function DiscoverPage() {
           updateLessonInFeed(id, (l) => ({ ...l, completed: true, progress_percent: 100 }))
           showToast('Completed!')
         }}
+        onDelete={handleDeleteLesson}
       />
 
       <CommentsSheet

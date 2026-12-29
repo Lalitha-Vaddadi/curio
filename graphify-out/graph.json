@@ -15,8 +15,8 @@
   },
   "stats": {
     "files": 289,
-    "nodes": 832,
-    "edges": 723,
+    "nodes": 835,
+    "edges": 727,
     "communities": 8
   },
   "communities": {
@@ -249,6 +249,7 @@
       "backend/app/services/ai_tutor_service.py::ask_contextual_tutor",
       "file:backend/app/services/email_service.py",
       "backend/app/services/email_service.py::_extract_provider_error",
+      "backend/app/services/email_service.py::_post_with_retry",
       "backend/app/services/email_service.py::send_verification_email_with_status",
       "backend/app/services/email_service.py::send_verification_email",
       "file:backend/app/services/feed_service.py",
@@ -281,7 +282,9 @@
       "backend/app/services/profile_service.py::get_profile_stats",
       "file:backend/app/services/storage_service.py",
       "backend/app/services/storage_service.py::_get_s3_client",
+      "backend/app/services/storage_service.py::_extract_s3_key",
       "backend/app/services/storage_service.py::resolve_accessible_media_url",
+      "backend/app/services/storage_service.py::delete_stored_media",
       "backend/app/services/storage_service.py::_validate_magic_bytes",
       "backend/app/services/storage_service.py::store_uploaded_media"
     ],
@@ -5076,7 +5079,7 @@
       "type": "function",
       "file": "backend/app/routers/lessons.py",
       "community": "backend_routers",
-      "line": 184
+      "line": 192
     },
     {
       "id": "backend/app/routers/lessons.py::toggle_lesson_like",
@@ -5084,7 +5087,7 @@
       "type": "function",
       "file": "backend/app/routers/lessons.py",
       "community": "backend_routers",
-      "line": 198
+      "line": 206
     },
     {
       "id": "backend/app/routers/lessons.py::share_lesson",
@@ -5092,7 +5095,7 @@
       "type": "function",
       "file": "backend/app/routers/lessons.py",
       "community": "backend_routers",
-      "line": 226
+      "line": 234
     },
     {
       "id": "backend/app/routers/lessons.py::record_lesson_view",
@@ -5100,7 +5103,7 @@
       "type": "function",
       "file": "backend/app/routers/lessons.py",
       "community": "backend_routers",
-      "line": 240
+      "line": 248
     },
     {
       "id": "backend/app/routers/lessons.py::list_lesson_comments",
@@ -5108,7 +5111,7 @@
       "type": "function",
       "file": "backend/app/routers/lessons.py",
       "community": "backend_routers",
-      "line": 253
+      "line": 261
     },
     {
       "id": "backend/app/routers/lessons.py::add_lesson_comment",
@@ -5116,7 +5119,7 @@
       "type": "function",
       "file": "backend/app/routers/lessons.py",
       "community": "backend_routers",
-      "line": 286
+      "line": 294
     },
     {
       "id": "backend/app/routers/lessons.py::delete_lesson_comment",
@@ -5124,7 +5127,7 @@
       "type": "function",
       "file": "backend/app/routers/lessons.py",
       "community": "backend_routers",
-      "line": 315
+      "line": 323
     },
     {
       "id": "backend/app/routers/lessons.py::dismiss_lesson",
@@ -5132,7 +5135,7 @@
       "type": "function",
       "file": "backend/app/routers/lessons.py",
       "community": "backend_routers",
-      "line": 343
+      "line": 351
     },
     {
       "id": "backend/app/routers/lessons.py::report_lesson",
@@ -5140,7 +5143,7 @@
       "type": "function",
       "file": "backend/app/routers/lessons.py",
       "community": "backend_routers",
-      "line": 364
+      "line": 372
     },
     {
       "id": "backend/app/routers/lessons.py::get_concept",
@@ -5148,7 +5151,7 @@
       "type": "function",
       "file": "backend/app/routers/lessons.py",
       "community": "backend_routers",
-      "line": 386
+      "line": 394
     },
     {
       "id": "file:backend/app/routers/library.py",
@@ -6052,7 +6055,15 @@
       "type": "function",
       "file": "backend/app/services/email_service.py",
       "community": "backend_services",
-      "line": 14
+      "line": 15
+    },
+    {
+      "id": "backend/app/services/email_service.py::_post_with_retry",
+      "label": "_post_with_retry",
+      "type": "function",
+      "file": "backend/app/services/email_service.py",
+      "community": "backend_services",
+      "line": 38
     },
     {
       "id": "backend/app/services/email_service.py::send_verification_email_with_status",
@@ -6060,7 +6071,7 @@
       "type": "function",
       "file": "backend/app/services/email_service.py",
       "community": "backend_services",
-      "line": 37
+      "line": 57
     },
     {
       "id": "backend/app/services/email_service.py::send_verification_email",
@@ -6068,7 +6079,7 @@
       "type": "function",
       "file": "backend/app/services/email_service.py",
       "community": "backend_services",
-      "line": 145
+      "line": 163
     },
     {
       "id": "file:backend/app/services/feed_service.py",
@@ -6311,12 +6322,28 @@
       "line": 31
     },
     {
+      "id": "backend/app/services/storage_service.py::_extract_s3_key",
+      "label": "_extract_s3_key",
+      "type": "function",
+      "file": "backend/app/services/storage_service.py",
+      "community": "backend_services",
+      "line": 48
+    },
+    {
       "id": "backend/app/services/storage_service.py::resolve_accessible_media_url",
       "label": "resolve_accessible_media_url",
       "type": "function",
       "file": "backend/app/services/storage_service.py",
       "community": "backend_services",
-      "line": 48
+      "line": 59
+    },
+    {
+      "id": "backend/app/services/storage_service.py::delete_stored_media",
+      "label": "delete_stored_media",
+      "type": "function",
+      "file": "backend/app/services/storage_service.py",
+      "community": "backend_services",
+      "line": 84
     },
     {
       "id": "backend/app/services/storage_service.py::_validate_magic_bytes",
@@ -6324,7 +6351,7 @@
       "type": "function",
       "file": "backend/app/services/storage_service.py",
       "community": "backend_services",
-      "line": 83
+      "line": 109
     },
     {
       "id": "backend/app/services/storage_service.py::store_uploaded_media",
@@ -6332,7 +6359,7 @@
       "type": "function",
       "file": "backend/app/services/storage_service.py",
       "community": "backend_services",
-      "line": 99
+      "line": 125
     },
     {
       "id": "file:backend/Dockerfile",
@@ -10363,6 +10390,12 @@
     },
     {
       "source": "file:backend/app/services/email_service.py",
+      "target": "backend/app/services/email_service.py::_post_with_retry",
+      "relation": "defines",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:backend/app/services/email_service.py",
       "target": "backend/app/services/email_service.py::send_verification_email_with_status",
       "relation": "defines",
       "confidence": "EXTRACTED"
@@ -10585,7 +10618,19 @@
     },
     {
       "source": "file:backend/app/services/storage_service.py",
+      "target": "backend/app/services/storage_service.py::_extract_s3_key",
+      "relation": "defines",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:backend/app/services/storage_service.py",
       "target": "backend/app/services/storage_service.py::resolve_accessible_media_url",
+      "relation": "defines",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:backend/app/services/storage_service.py",
+      "target": "backend/app/services/storage_service.py::delete_stored_media",
       "relation": "defines",
       "confidence": "EXTRACTED"
     },
@@ -10923,6 +10968,12 @@
       "source": "file:frontend/src/components/discover/ReelPlayerOverlay.tsx",
       "target": "frontend/src/components/discover/ReelPlayerOverlay.tsx::ReelPlayerOverlay",
       "relation": "exports",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:frontend/src/components/discover/ReelPlayerOverlay.tsx",
+      "target": "../../context/AuthContext",
+      "relation": "imports_from",
       "confidence": "EXTRACTED"
     },
     {

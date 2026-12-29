@@ -45,6 +45,17 @@ def _get_s3_client():
     return _s3_client_cache
 
 
+def _extract_s3_key(storage_uri: str, bucket: str) -> str:
+    parsed = urlparse(storage_uri)
+    host = parsed.netloc.lower()
+    path = parsed.path.lstrip("/")
+    if host.startswith(f"{bucket.lower()}.s3"):
+        return path
+    if path.startswith(f"{bucket}/"):
+        return path[len(bucket) + 1 :]
+    return ""
+
+
 def resolve_accessible_media_url(storage_uri: str) -> str:
     """Return a browser-playable URL, signing private S3 object URLs on demand."""
     uri = (storage_uri or "").strip()
@@ -55,17 +66,7 @@ def resolve_accessible_media_url(storage_uri: str) -> str:
     if settings.storage_backend != "s3" or not settings.s3_bucket or settings.media_cdn_url:
         return uri
 
-    parsed = urlparse(uri)
-    host = parsed.netloc.lower()
-    path = parsed.path.lstrip("/")
-    bucket = settings.s3_bucket
-
-    object_key = ""
-    if host.startswith(f"{bucket.lower()}.s3"):
-        object_key = path
-    elif path.startswith(f"{bucket}/"):
-        object_key = path[len(bucket) + 1 :]
-
+    object_key = _extract_s3_key(uri, settings.s3_bucket)
     if not object_key:
         return uri
 
@@ -73,11 +74,36 @@ def resolve_accessible_media_url(storage_uri: str) -> str:
         s3 = _get_s3_client()
         return s3.generate_presigned_url(
             "get_object",
-            Params={"Bucket": bucket, "Key": object_key},
+            Params={"Bucket": settings.s3_bucket, "Key": object_key},
             ExpiresIn=3600,
         )
     except Exception:
         return uri
+
+
+def delete_stored_media(storage_uri: str) -> None:
+    """Best-effort cleanup of uploaded local or S3 media when an owner deletes a reel."""
+    uri = (storage_uri or "").strip()
+    if not uri:
+        return
+
+    if uri.startswith("/media/"):
+        try:
+            target = (UPLOAD_DIR / Path(uri).name).resolve()
+            if target.parent == UPLOAD_DIR.resolve():
+                target.unlink(missing_ok=True)
+        except Exception:
+            pass
+        return
+
+    settings = get_settings()
+    if settings.storage_backend == "s3" and settings.s3_bucket:
+        object_key = _extract_s3_key(uri.split("?")[0], settings.s3_bucket)
+        if object_key:
+            try:
+                _get_s3_client().delete_object(Bucket=settings.s3_bucket, Key=object_key)
+            except Exception:
+                pass
 
 
 def _validate_magic_bytes(ext: str, data: bytes) -> bool:

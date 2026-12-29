@@ -13,6 +13,7 @@ import {
   Plus,
   Sparkles,
   Sun,
+  Trash2,
   X,
 } from 'lucide-react'
 import { SkeletonCard } from '../components/common/States'
@@ -65,6 +66,8 @@ export function ProfilePage() {
   const [detailLesson, setDetailLesson] = useState<LessonCard | null>(null)
   const [commentsLesson, setCommentsLesson] = useState<LessonCard | null>(null)
   const [saveTarget, setSaveTarget] = useState<{ lesson: LessonCard | null; concept?: ConceptSummary | null } | null>(null)
+  const [confirmDeleteLesson, setConfirmDeleteLesson] = useState<LessonCard | null>(null)
+  const [deletingLesson, setDeletingLesson] = useState(false)
 
   useEffect(() => {
     apiRequest<Category[]>('/discover/categories').then(setCategories).catch(() => {})
@@ -155,6 +158,14 @@ export function ProfilePage() {
   const handleShare = async (lessonId: string) => {
     const res = await apiRequest<{ share_count: number }>(`/lessons/${lessonId}/share`, { method: 'POST' })
     updateLessonInCreations(lessonId, (l) => ({ ...l, share_count: res.share_count }))
+  }
+
+  const handleDeleteLesson = async (lessonId: string) => {
+    await apiRequest(`/lessons/${lessonId}`, { method: 'DELETE' })
+    setCreations((prev) => prev.filter((l) => l.id !== lessonId))
+    setDetailLesson((curr) => (curr?.id === lessonId ? null : curr))
+    setReelOpenLessonId((curr) => (curr === lessonId ? null : curr))
+    void refreshUser()
   }
 
   const tagLabels = categories
@@ -348,28 +359,43 @@ export function ProfilePage() {
           ) : (
             <div className="grid grid-cols-3 gap-2">
               {creations.map((post) => (
-                <button
+                <div
                   key={post.id}
-                  type="button"
-                  onClick={() => setReelOpenLessonId(post.id)}
-                  className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#DFD9CC] bg-[#1D211E] text-left text-white dark:border-[#2C302C]"
+                  className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#DFD9CC] bg-[#1D211E] text-white dark:border-[#2C302C]"
                 >
-                  <ReelVideoCanvas lesson={post} active={false} compact />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-1.5 left-1.5 right-1.5 space-y-0.5">
-                    <p className="line-clamp-1 text-[11px] font-bold">{post.title}</p>
-                    <div className="flex items-center gap-2 font-mono text-[10px] font-bold text-white/80">
-                      <span className="inline-flex items-center gap-0.5">
-                        <Eye className="h-2.5 w-2.5" />
-                        {formatCompactCount(post.view_count)}
-                      </span>
-                      <span className="inline-flex items-center gap-0.5">
-                        <Heart className="h-2.5 w-2.5" />
-                        {formatCompactCount(post.like_count)}
-                      </span>
+                  <button
+                    type="button"
+                    onClick={() => setReelOpenLessonId(post.id)}
+                    className="h-full w-full text-left"
+                  >
+                    <ReelVideoCanvas lesson={post} active={false} compact />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-1.5 left-1.5 right-1.5 space-y-0.5">
+                      <p className="line-clamp-1 text-[11px] font-bold">{post.title}</p>
+                      <div className="flex items-center gap-2 font-mono text-[10px] font-bold text-white/80">
+                        <span className="inline-flex items-center gap-0.5">
+                          <Eye className="h-2.5 w-2.5" />
+                          {formatCompactCount(post.view_count)}
+                        </span>
+                        <span className="inline-flex items-center gap-0.5">
+                          <Heart className="h-2.5 w-2.5" />
+                          {formatCompactCount(post.like_count)}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </button>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setConfirmDeleteLesson(post)
+                    }}
+                    aria-label={`Delete ${post.title}`}
+                    className="absolute left-1.5 top-1.5 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-[#DFB0A6] backdrop-blur-md transition hover:bg-[#9B5546] hover:text-white"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               ))}
             </div>
           )}
@@ -543,6 +569,7 @@ export function ProfilePage() {
         onViewRecorded={(lid, vc) =>
           updateLessonInCreations(lid, (l) => ({ ...l, view_count: vc }))
         }
+        onDelete={handleDeleteLesson}
       />
 
       <LessonDetailModal
@@ -554,7 +581,53 @@ export function ProfilePage() {
         onOpenSave={(l, c) => setSaveTarget({ lesson: l, concept: c })}
         onShare={handleShare}
         onAskTutor={(l) => openTutor({ lessonId: l.id, lessonTitle: l.title })}
+        onDelete={handleDeleteLesson}
       />
+
+      {confirmDeleteLesson && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 px-5 backdrop-blur-sm">
+          <div className="sheet-panel w-full max-w-[360px] space-y-4 rounded-[24px] p-5 shadow-2xl">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#C98A7C]/20 text-[#9B5546] dark:text-[#DFB0A6]">
+                <Trash2 className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold">Delete uploaded reel?</h3>
+                <p className="text-muted line-clamp-1 text-xs">{confirmDeleteLesson.title}</p>
+              </div>
+            </div>
+            <p className="text-muted text-sm">
+              This permanently removes your reel and uploaded video from Curio.
+            </p>
+            <div className="flex gap-2.5">
+              <button
+                type="button"
+                disabled={deletingLesson}
+                onClick={() => setConfirmDeleteLesson(null)}
+                className="pill-muted flex-1 rounded-full py-2.5 text-sm font-bold"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={deletingLesson}
+                onClick={async () => {
+                  setDeletingLesson(true)
+                  try {
+                    await handleDeleteLesson(confirmDeleteLesson.id)
+                    setConfirmDeleteLesson(null)
+                  } finally {
+                    setDeletingLesson(false)
+                  }
+                }}
+                className="flex-1 rounded-full bg-[#9B5546] py-2.5 text-sm font-bold text-white"
+              >
+                {deletingLesson ? 'Deleting...' : 'Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <CommentsSheet
         lessonId={commentsLesson?.id || null}

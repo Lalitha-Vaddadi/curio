@@ -12,6 +12,7 @@ import {
   Play,
   Share2,
   Sparkles,
+  Trash2,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { apiRequest, isVideoUri, resolveMediaUrl } from '../../lib/api'
@@ -29,6 +30,7 @@ interface LessonDetailModalProps {
   onShare: (lessonId: string) => void
   onAskTutor: (lesson: LessonCard) => void
   onMarkedComplete?: (lessonId: string) => void
+  onDelete?: (lessonId: string) => Promise<void> | void
 }
 
 function HeroVisualPlayer({ lesson }: { lesson: LessonCard }) {
@@ -212,12 +214,17 @@ export function LessonDetailModal({
   onShare,
   onAskTutor,
   onMarkedComplete,
+  onDelete,
 }: LessonDetailModalProps) {
   const { user } = useAuth()
   const [expandedText, setExpandedText] = useState(false)
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     setExpandedText(false)
+    setConfirmDelete(false)
+    setDeleting(false)
     if (!lesson || !user) return
     apiRequest(`/lessons/${lesson.id}`).catch(() => {})
   }, [lesson?.id, user])
@@ -388,6 +395,51 @@ export function LessonDetailModal({
               <CheckCircle2 className="h-5 w-5" />
               Complete Lesson
             </button>
+          )}
+
+          {user && user.id === lesson.creator.id && onDelete && (
+            <div className="pt-1">
+              {!confirmDelete ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(true)}
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#C98A7C]/45 bg-[#C98A7C]/10 py-3 text-sm font-bold text-[#9B5546] transition hover:bg-[#C98A7C]/20 dark:text-[#DFB0A6]"
+                >
+                  <Trash2 className="h-4 w-4" />
+                  Delete Uploaded Reel
+                </button>
+              ) : (
+                <div className="glass-card flex items-center justify-between gap-2 rounded-2xl border-[#C98A7C]/50 p-3">
+                  <span className="text-xs font-bold">Remove this video &amp; post?</span>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      disabled={deleting}
+                      onClick={() => setConfirmDelete(false)}
+                      className="pill-muted rounded-full px-3 py-1.5 text-xs font-bold"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      disabled={deleting}
+                      onClick={async () => {
+                        setDeleting(true)
+                        try {
+                          await onDelete(lesson.id)
+                          onClose()
+                        } finally {
+                          setDeleting(false)
+                        }
+                      }}
+                      className="rounded-full bg-[#9B5546] px-3.5 py-1.5 text-xs font-bold text-white"
+                    >
+                      {deleting ? 'Deleting...' : 'Delete'}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           )}
         </div>
       </div>

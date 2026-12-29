@@ -9,9 +9,11 @@ import {
   MessageCircle,
   Share2,
   Sparkles,
+  Trash2,
   UserCheck,
   UserPlus,
 } from 'lucide-react'
+import { useAuth } from '../../context/AuthContext'
 import { apiRequest } from '../../lib/api'
 import { formatCompactCount } from '../../lib/visuals'
 import type { LessonCard, Quiz } from '../../types/api'
@@ -31,6 +33,7 @@ interface ReelPlayerOverlayProps {
   onToggleFollow: (creatorId: string) => void
   onAskTutor: (lesson: LessonCard) => void
   onViewRecorded: (lessonId: string, viewCount: number) => void
+  onDelete?: (lessonId: string) => Promise<void> | void
 }
 
 type ReelSlide =
@@ -50,10 +53,14 @@ export function ReelPlayerOverlay({
   onToggleFollow,
   onAskTutor,
   onViewRecorded,
+  onDelete,
 }: ReelPlayerOverlayProps) {
+  const { user } = useAuth()
   const containerRef = useRef<HTMLDivElement | null>(null)
   const itemRefs = useRef<Record<string, HTMLDivElement | null>>({})
   const [activeId, setActiveId] = useState<string | null>(initialLessonId)
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
+  const [deletingId, setDeletingId] = useState<string | null>(null)
   const viewedSet = useRef<Set<string>>(new Set())
 
   // Hold-and-slide-up gesture state
@@ -217,7 +224,7 @@ export function ReelPlayerOverlay({
         {/* Hold-to-slide-up Visual Feedback Banner */}
         {holdArmed && (
           <div
-            className="pointer-events-none fixed left-1/2 top-16 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-[#141413]/20 bg-[#FACC15] px-4 py-1.5 text-xs font-extrabold text-[#141413] shadow-xl transition-transform"
+            className="pointer-events-none fixed left-1/2 top-16 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-[#AAB996] bg-[#CAD8B8] px-4 py-1.5 text-xs font-extrabold text-[#181A17] shadow-xl transition-transform"
             style={{ transform: `translate(-50%, ${Math.max(-24, slideDelta * 0.4)}px)` }}
           >
             <ChevronUp className="h-4 w-4 animate-bounce" />
@@ -288,7 +295,7 @@ export function ReelPlayerOverlay({
                     className="flex flex-col items-center gap-1"
                   >
                     <div className="flex h-11 w-11 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
-                      <Heart className={`h-6 w-6 ${lesson.is_liked ? 'fill-[#DC2626] text-[#DC2626]' : 'text-white'}`} />
+                      <Heart className={`h-6 w-6 ${lesson.is_liked ? 'fill-[#C98A7C] text-[#C98A7C]' : 'text-white'}`} />
                     </div>
                     <span className="font-mono text-xs font-bold">{formatCompactCount(lesson.like_count)}</span>
                   </button>
@@ -310,7 +317,7 @@ export function ReelPlayerOverlay({
                     className="flex flex-col items-center gap-1"
                   >
                     <div className="flex h-11 w-11 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
-                      <Bookmark className={`h-6 w-6 ${lesson.is_saved ? 'fill-[#FACC15] text-[#FACC15]' : 'text-white'}`} />
+                      <Bookmark className={`h-6 w-6 ${lesson.is_saved ? 'fill-[#CAD8B8] text-[#CAD8B8]' : 'text-white'}`} />
                     </div>
                     <span className="font-mono text-xs font-bold">{formatCompactCount(lesson.save_count)}</span>
                   </button>
@@ -331,11 +338,50 @@ export function ReelPlayerOverlay({
                     onClick={() => onAskTutor(lesson)}
                     className="flex flex-col items-center gap-1"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-lg">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#AAB996] bg-[#CAD8B8] text-[#181A17] shadow-lg">
                       <Sparkles className="h-5 w-5" />
                     </div>
-                    <span className="text-[11px] font-bold text-[#93C5FD]">Ask AI</span>
+                    <span className="text-[11px] font-bold text-[#CAD8B8]">Ask AI</span>
                   </button>
+
+                  {user && user.id === lesson.creator.id && onDelete && (
+                    <button
+                      type="button"
+                      disabled={deletingId === lesson.id}
+                      onClick={async () => {
+                        if (confirmDeleteId !== lesson.id) {
+                          setConfirmDeleteId(lesson.id)
+                          return
+                        }
+                        setDeletingId(lesson.id)
+                        try {
+                          await onDelete(lesson.id)
+                          setConfirmDeleteId(null)
+                        } finally {
+                          setDeletingId(null)
+                        }
+                      }}
+                      aria-label={confirmDeleteId === lesson.id ? 'Confirm delete reel' : 'Delete reel'}
+                      className="flex flex-col items-center gap-1"
+                    >
+                      <div
+                        className={`flex h-11 w-11 items-center justify-center rounded-full backdrop-blur-md ${
+                          confirmDeleteId === lesson.id
+                            ? 'bg-[#9B5546] text-white'
+                            : 'bg-black/45 text-[#DFB0A6]'
+                        }`}
+                      >
+                        <Trash2 className="h-5 w-5" />
+                      </div>
+                      <span className="text-[10px] font-bold text-[#DFB0A6]">
+                        {deletingId === lesson.id
+                          ? '...'
+                          : confirmDeleteId === lesson.id
+                          ? 'Tap again'
+                          : 'Delete'}
+                      </span>
+                    </button>
+                  )}
                 </div>
 
                 {/* Bottom-Left Creator + Title + Views + Hold-Slide-Up Hint */}
@@ -359,7 +405,7 @@ export function ReelPlayerOverlay({
                       className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
                         lesson.creator.is_following
                           ? 'bg-white/20 text-white'
-                          : 'bg-[#FACC15] text-[#141413]'
+                          : 'bg-[#CAD8B8] text-[#181A17]'
                       }`}
                     >
                       {lesson.creator.is_following ? (
@@ -378,7 +424,7 @@ export function ReelPlayerOverlay({
 
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 font-mono text-xs font-semibold backdrop-blur-md">
-                      <Eye className="h-3.5 w-3.5 text-[#FACC15]" />
+                      <Eye className="h-3.5 w-3.5 text-[#CAD8B8]" />
                       {formatCompactCount(lesson.view_count)} views
                     </span>
 

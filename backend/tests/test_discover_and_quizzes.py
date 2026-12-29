@@ -149,3 +149,12 @@ def test_views_comments_and_user_create_post(client):
         ).status_code
         == 204
     )
+
+    # Bob cannot delete Alice's uploaded reel
+    assert client.delete(f"/api/lessons/{created['id']}", headers=bob_hdrs).status_code == 403
+
+    # Alice deletes her own reel and it disappears from detail & profile count
+    assert client.delete(f"/api/lessons/{created['id']}", headers=alice_hdrs).status_code == 204
+    assert client.get(f"/api/lessons/{created['id']}", headers=alice_hdrs).status_code == 404
+    me_after = client.get("/api/auth/me", headers=alice_hdrs).json()
+    assert me_after["creations_count"] == 0

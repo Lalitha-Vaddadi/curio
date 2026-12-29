@@ -42,7 +42,7 @@ from app.services.feed_service import (
     serialize_user_summary,
 )
 from app.services.library_service import record_learning_history
-from app.services.storage_service import store_uploaded_media
+from app.services.storage_service import delete_stored_media, store_uploaded_media
 
 router = APIRouter(prefix="/api", tags=["lessons"])
 
@@ -171,13 +171,21 @@ def delete_lesson_post(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    lesson = db.query(Lesson).filter(Lesson.id == lesson_id, Lesson.deleted_at.is_(None)).first()
+    lesson = (
+        db.query(Lesson)
+        .options(joinedload(Lesson.assets))
+        .filter(Lesson.id == lesson_id, Lesson.deleted_at.is_(None))
+        .first()
+    )
     if not lesson:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found.")
     if lesson.creator_id != current_user.id:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Cannot delete another user's reel.")
+    asset_uris = [a.storage_uri for a in lesson.assets if a.storage_uri]
     lesson.deleted_at = datetime.now(timezone.utc)
     db.commit()
+    for uri in asset_uris:
+        delete_stored_media(uri)
 
 
 @router.post("/lessons/{lesson_id}/progress")
