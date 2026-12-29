@@ -62,8 +62,22 @@ export function AuthPage() {
       const msg = err instanceof Error ? err.message : 'Authentication failed'
       setError(msg)
       if (msg.toLowerCase().includes('verify your email') && identifier.includes('@')) {
-        setEmail(identifier)
+        const cleanEmail = identifier.trim()
+        setEmail(cleanEmail)
         setMode('verify')
+        void resendVerification(cleanEmail)
+          .then((r) => {
+            if (r.emailSent) {
+              setError(null)
+              setVerifyHint(`We sent a fresh 6-digit code to ${cleanEmail}. Check Inbox or Spam.`)
+            } else if (r.devCode) {
+              setError(null)
+              setVerifyHint('Enter your dev verification code below.')
+            } else if (r.message) {
+              setError(r.message)
+            }
+          })
+          .catch(() => {})
       }
     } finally {
       setSubmitting(false)

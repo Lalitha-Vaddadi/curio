@@ -2,6 +2,7 @@ from email.message import EmailMessage
 from email.utils import parseaddr
 import logging
 import smtplib
+import time
 from typing import Optional, Tuple
 
 import httpx
@@ -34,6 +35,25 @@ def _extract_provider_error(resp: httpx.Response, provider: str) -> str:
     return f"{provider} rejected delivery (HTTP {resp.status_code}): {detail[:140]}".strip()
 
 
+def _post_with_retry(url: str, headers: dict, json_payload: dict) -> httpx.Response:
+    """Retry once on transient network timeouts, 429 rate limits, or 5xx upstream errors."""
+    last_exc: Optional[Exception] = None
+    for attempt in range(2):
+        try:
+            resp = httpx.post(url, headers=headers, json=json_payload, timeout=15.0)
+            if resp.status_code not in {429, 500, 502, 503, 504} or attempt == 1:
+                return resp
+            time.sleep(0.8)
+        except (httpx.TimeoutException, httpx.TransportError) as exc:
+            last_exc = exc
+            if attempt == 0:
+                time.sleep(0.8)
+                continue
+            raise
+    assert last_exc is not None
+    raise last_exc
+
+
 def send_verification_email_with_status(
     to_email: str, display_name: str, code: str
 ) -> Tuple[bool, Optional[str], Optional[str]]:
@@ -63,20 +83,19 @@ def send_verification_email_with_status(
     # 1. Resend HTTP API (works over HTTPS port 443 on Render free tier)
     if settings.resend_api_key:
         try:
-            resp = httpx.post(
+            resp = _post_with_retry(
                 "https://api.resend.com/emails",
                 headers={
                     "Authorization": f"Bearer {settings.resend_api_key}",
                     "Content-Type": "application/json",
                 },
-                json={
+                json_payload={
                     "from": settings.smtp_from or "Curio <onboarding@resend.dev>",
                     "to": [to_email],
                     "subject": subject,
                     "html": html_body,
                     "text": text_body,
                 },
-                timeout=10.0,
             )
             if resp.is_success:
                 return True, None, None
@@ -92,20 +111,19 @@ def send_verification_email_with_status(
             parsed_name, parsed_email = parseaddr(settings.smtp_from or "")
             sender_email = parsed_email if "@" in parsed_email else "noreply@curio.app"
             sender_name = parsed_name or "Curio"
-            resp = httpx.post(
+            resp = _post_with_retry(
                 "https://api.brevo.com/v3/smtp/email",
                 headers={
                     "api-key": settings.brevo_api_key,
                     "Content-Type": "application/json",
                 },
-                json={
+                json_payload={
                     "sender": {"name": sender_name, "email": sender_email},
                     "to": [{"email": to_email, "name": display_name}],
                     "subject": subject,
                     "htmlContent": html_body,
                     "textContent": text_body,
                 },
-                timeout=10.0,
             )
             if resp.is_success:
                 return True, None, None
